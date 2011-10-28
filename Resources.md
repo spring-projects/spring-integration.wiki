@@ -16,3 +16,8 @@ Where do I find examples and the documentation?
 #### Spring Integration Samples
 
 https://github.com/SpringSource/spring-integration-samples
+
+#### Monitoring Spring Integration Applications using Spring Insight
+
+https://github.com/SpringSource/spring-insight-plugins/tree/master/collection-plugins/spring-integration
+
