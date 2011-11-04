@@ -21,3 +21,7 @@ https://github.com/SpringSource/spring-integration-samples
 
 https://github.com/SpringSource/spring-insight-plugins/tree/master/collection-plugins/spring-integration
 
+#### Spring Inegration Presentations
+
+
+
