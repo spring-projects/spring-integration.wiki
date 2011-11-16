@@ -1,5 +1,14 @@
 # Contributor Guidelines
 
+## Sign the contributor license agreement
+
+Very important, before we can accept your Spring Integration sample, we will need you to sign the S2 contributor license agreement (CLA). Signing the contributor's agreement does not grant anyone commit rights to the main repository, but it does mean that we can accept your contributions, and you will get an author credit if we do. Active contributors might be asked to join the core team, and given the ability to merge pull requests. In order to read and sign the CLA, please go to:
+
+* https://support.springsource.com/spring_committer_signup
+
+As **Project**, please select **Spring Integration**. The **Project Lead** is **Mark Fisher**.
+
+
 ## Fork the Repository
 1. go to [https://github.com/SpringSource/spring-integration](https://github.com/SpringSource/spring-integration)
 2. hit the "fork" button and choose your own github account as the target
