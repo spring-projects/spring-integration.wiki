@@ -25,7 +25,7 @@ https://github.com/SpringSource/spring-insight-plugins/tree/master/collection-pl
 
 https://github.com/garyrussell/spring-integration-ha-demo
 
-#### Spring Inegration Presentations
+#### Spring Integration Presentations
 
 http://portal.sliderocket.com/vmware/ImplementingHAArchitecturesWithSpringIntegration
 
