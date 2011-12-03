@@ -21,6 +21,10 @@ https://github.com/SpringSource/spring-integration-samples
 
 https://github.com/SpringSource/spring-insight-plugins/tree/master/collection-plugins/spring-integration
 
+#### Implementing HA Architecture with Spring Integration
+
+https://github.com/garyrussell/spring-integration-ha-demo
+
 #### Spring Inegration Presentations
 
 http://portal.sliderocket.com/vmware/ImplementingHAArchitecturesWithSpringIntegration
