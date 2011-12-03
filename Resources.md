@@ -23,5 +23,7 @@ https://github.com/SpringSource/spring-insight-plugins/tree/master/collection-pl
 
 #### Spring Inegration Presentations
 
+http://portal.sliderocket.com/vmware/ImplementingHAArchitecturesWithSpringIntegration
+
 
 
