@@ -44,14 +44,14 @@ Example of a version-less Schema declaration:
 
 ### Poller Changes
 
-The following previously deprecated attributes were removed in Spring Integration 2.1:
+The following previously deprecated XML attributes were **removed** in Spring Integration 2.1:
 
 * cron-trigger
 * interval-trigger
 
 ### Channel Changes
 
-The **dispatcher** attribute is **DEPRECATED**. Please use the dispatcher sub-element instead.
+The **dispatcher attribute** is **deprecated**. Please use the **dispatcher sub-element** instead.
 
 ### FTP and SFTP Module Changes
 
@@ -59,27 +59,23 @@ The **cache-sessions** XML attribute has been **deprecated**. Consider wrapping 
 
 ### HTTP Module Changes
 
-For the **inbound-channel-adapter** the **name** XML attribute has been **deprecated**. Use the **path** attribute if you want to specify the path or the **id** attribute if you simply want to identify this component instead.
+For the **inbound-channel-adapter** the **name** XML attribute has been **deprecated**. Use the **path** attribute, if you want to specify the path. Alternatively, use the **id** attribute, if you simply want to identify this component.
 
 ### JMS Module Changes
  
-The **delivery-mode** XML attribute is **deprecated** and maybe removed in future Spring Integration versions. Please use the *delivery-persistent* XML attribute instead.
+The **delivery-mode** XML attribute is **deprecated** and may be removed in future Spring Integration versions. Please use the **delivery-persistent** XML attribute instead.
 
 ### Mail Module
 
-On the "imap-idle-channel-adapter" component, the **task-executor** attribute was **removed**.   
+On the **imap-idle-channel-adapter** component, the **task-executor** attribute was **removed**.   
 
 ### XML Module
 
-The **xpath-selector** element is deprecated as of Spring Integration 2.1. Please use an **xpath-filter** instead.
+The **xpath-selector** element is **deprecated** as of Spring Integration 2.1. Please use an **xpath-filter** instead.
 
 ## Removed Module
 
-The 'spring-integration-httpinvoker' module, which was deprecated in version 2.0, has been removed with Spring Integration 2.1.
-
-## Removed Classes
-
-## Removed and/or renamed Methods
+The **spring-integration-httpinvoker** module, which was deprecated in version 2.0, has been **removed** with Spring Integration 2.1.
 
 ## Deprecations
 
@@ -96,20 +92,21 @@ In *org.springframework.integration.xmpp.XmppHeaders* the following 2 constants 
 
 ### Routers
 
-Since Spring Integration 2.1 the *ignore-channel-name-resolution-failures* attribute is **removed** in favor of consolidating its behavior with the *resolution-required* attribute. Also, the *resolution-required* attribute now defaults to *true*.
-Prior to these changes, the *resolution-required* attribute defaulted to *false* causing messages to be silently dropped when no channel was resolved and no *default-output-channel* was set. The new behavior will require at least one resolved channel and by default will throw a *MessageDeliveryException* if no channel was determined (or an attempt to send was not successful).
+Since Spring Integration 2.1 the **ignore-channel-name-resolution-failures** attribute is **removed** in favor of consolidating its behavior with the **resolution-required** attribute. Also, the **resolution-required** attribute now defaults to **true**.
 
-#### Other Router Changes
+Prior to these changes, the **resolution-required** attribute defaulted to **false**, causing messages to be silently dropped when no channel was resolved and no **default-output-channel** was set. The new behavior will require at least one resolved channel and by default will throw a *MessageDeliveryException*, if no channel was determined (or an attempt to send was not successful).
 
-Anyone extending AbstractMessageRouter might need to modify code now that there is a new level for AbstractMappingMessageRouter which also renamed getChannelIdentifiers() to getChannelMappings(). That method is now only needed for mapping router extensions though.
-
-Routers that are not mapping routers (That do not extend *org.springframework.integration.router.AbstractMappingMessageRouter*), need to implement determineTargetChannels (returning null if the desire is to route to the discard channel).
-
-If you desire to drop messages silently simply set:
+If you desire to drop messages silently simply set: 
 
     default-output-channel="nullChannel"
 
-#### Deprecations
+#### Other Router Changes
+
+Anyone extending *org.springframework.integration.router.AbstractMessageRouter* might need to modify code, as there is a new level for *AbstractMappingMessageRouter*, which also renamed *getChannelIdentifiers()* to *getChannelMappings()*. That method is now only needed for mapping router extensions.
+
+Routers that are not mapping routers (That do not extend  *org.springframework.integration.router.AbstractMappingMessageRouter*), need to implement **determineTargetChannels** (returning null if the desire is to route to the discard channel).
+
+#### Router Deprecations
 
 The **channel-resolver** XML attribute has been **deprecated** and may be removed in a future version. However, please be aware that the underlying property on the *org.springframework.integration.router.AbstractMappingMessageRouter* is NOT deprecated. It is considered an infrastructural configuration option and as of 2.1. Therefore, it has only been deprecated as a configuration-driven attribute.
 
