@@ -13,6 +13,10 @@ Where do I find examples and the documentation?
 
 [PDF](http://static.springsource.org/spring-integration/reference/pdf/spring-integration-reference.pdf)
 
+#### Migration Guides
+
+[[Spring Integration 2.1 Migration Guide]]
+
 #### Spring Integration Samples
 
 https://github.com/SpringSource/spring-integration-samples
