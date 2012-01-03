@@ -15,9 +15,9 @@ Where do I find examples and the documentation?
 
 #### Migration Guides
 
-[[Spring Integration 2.1 Migration Guide]]
+[[Spring Integration 2.0 to 2.1 Migration Guide]]
 
-[Spring Integration 1.0 TO 2.0 Migration Guide](http://www.springsource.org/node/2976)
+[Spring Integration 1.0 to 2.0 Migration Guide](http://www.springsource.org/node/2976)
 
 #### Spring Integration Samples
 
