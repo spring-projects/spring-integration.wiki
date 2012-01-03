@@ -66,9 +66,18 @@ The 'spring-integration-httpinvoker' module, which was deprecated in version 2.0
 
 ## Removed Classes
 
-## Removed and/or removed Methods
+## Removed and/or renamed Methods
 
 ## Deprecations
+
+### XMPP Module
+
+In *org.springframework.integration.xmpp.core.AbstractXmppConnectionAwareEndpoint* the setter **setRequestChannel** is **deprecated** and will be removed in future versions. Please use **setOutputChannel** instead.
+
+In *org.springframework.integration.xmpp.XmppHeaders* the following 2 constants are deprecated:
+
+* Constant **CHAT_TO** is deprecated. Use the **TO** Header Constant instead.
+* Constant **CHAT_THREAD_ID** is deprecated. Use the **THREAD Header Constant instead.
 
 ## Functional Changes 
 
