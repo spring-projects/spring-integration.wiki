@@ -29,6 +29,19 @@ The Spring Integration Twitter Module now uses **Spring Social 1.0.1.RELEASE**, 
 
 Spring Integration 2.1 ships with an updated **version 2.1 XML Schema**. Users must make sure to use either version-less XML Spring Integration namespaces or to use the 2.1 XML namespace. If you try to use a Spring Integration 2.1 based application with the old 2.0 or 1.0 XML namespace, an exception will be thrown:
 
+Example of a version-less Schema declaration:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <beans xmlns="http://www.springframework.org/schema/beans"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:int="http://www.springframework.org/schema/integration"
+        xsi:schemaLocation="http://www.springframework.org/schema/integration                   
+                                http://www.springframework.org/schema/integration/spring-integration.xsd
+                                http://www.springframework.org/schema/beans 
+                                http://www.springframework.org/schema/beans/spring-beans.xsd">
+    ...
+    </beans>
+
 ### Poller Changes
 
 The following previously deprecated attributes were removed in Spring Integration 2.1:
