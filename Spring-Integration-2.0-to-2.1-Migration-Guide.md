@@ -7,7 +7,7 @@ For reference see: https://jira.springsource.org/browse/INT-2324
 
 ### Spring
 
-Spring Integration 2.1 now depends (As a minimum) on Spring 3.0.7.RELEASE. Spring Integration 2.1 will also work with Spring 3.1.0.RELEASE. 
+Spring Integration 2.1 now depends (As a minimum) on **Spring 3.0.7.RELEASE**. Spring Integration 2.1 will also work with Spring 3.1.0.RELEASE. 
 
 ### Dependency Changes Matrix
 
