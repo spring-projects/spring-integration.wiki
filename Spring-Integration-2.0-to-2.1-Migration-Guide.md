@@ -1,7 +1,8 @@
 Spring Integration 2.0 to 2.1 Migration Guide
 =============================================
-
 For reference see: https://jira.springsource.org/browse/INT-2324
+
+This migration guide explicitly covers the changes between [Spring Integration](http://www.springsource.org/spring-integration) 2.0 to 2.1. For earlier versions please see: the [Spring Integration 1.0 to 2.0 Migration Guide](http://www.springsource.org/node/2976).
 
 ## Dependencies
 
@@ -13,19 +14,19 @@ Spring Integration 2.1 now depends by default on Spring 3.0.7.RELEASE. However, 
 
 The following dependencies were updated between Spring Integration 2.0.5.RELEASE and 2.1:
 
-| **Dependency**       |**Old Version**|**New Version** |
-|:---------------------|:--------------|:---------------|
-| Commons Net          | 2.0           | 3.0.1          |
-| Jackson              | 1.4.3         | 1.8.3          | 
-| Spring               | 3.0.5.RELEASE | 3.0.7.RELEASE* |
-| Spring Security      | 3.0.5.RELEASE | 3.1.0.RELEASE  |
-| Spring Web Services  | 2.0.2.RELEASE | 2.0.3.RELEASE  |
-| Groovy               | 1.7.5         | 1.8.4          |
-| JSch                 | 0.1.42        | 0.1.45         |
+| **Dependency**                                                         |**Old Version**|**New Version** |
+|:-----------------------------------------------------------------------|:--------------|:---------------|
+| [Apache Commons Net](http://commons.apache.org/net/)                   | 2.0           | 3.0.1          |
+| [Jackson](http://jackson.codehaus.org/)                                | 1.4.3         | 1.8.3          | 
+| [Spring](http://www.springsource.org/spring-framework)                 | 3.0.5.RELEASE | 3.0.7.RELEASE* |
+| [Spring Security](http://www.springsource.org/spring-security)         | 3.0.5.RELEASE | 3.1.0.RELEASE  |
+| [Spring Web Services](http://static.springsource.org/spring-ws/site/)  | 2.0.2.RELEASE | 2.0.3.RELEASE  |
+| [Groovy](http://groovy.codehaus.org/)                                  | 1.7.5         | 1.8.4          |
+| [JSch](http://www.jcraft.com/jsch/)                                    | 0.1.42        | 0.1.45         |
 
 *Spring 3.0.5.RELEASE will still work, though.
 
-The Spring Integration Twitter Module now uses **Spring Social 1.0.1.RELEASE**, instead of Twitter4j.
+The Spring Integration Twitter Module now uses **[Spring Social 1.0.1.RELEASE](http://www.springsource.org/spring-social)**, instead of Twitter4j.
 
 ## XML Schema Changes
 
