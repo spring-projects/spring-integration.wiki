@@ -102,7 +102,7 @@ If you desire to drop messages silently simply set:
 
 #### Other Router Changes
 
-Anyone extending *org.springframework.integration.router.AbstractMessageRouter* might need to modify code, as there is a new level for *AbstractMappingMessageRouter*, which also renamed *getChannelIdentifiers()* to *getChannelMappings()*. That method is now only needed for mapping router extensions.
+Anyone extending *org.springframework.integration.router.AbstractMessageRouter* might need to modify code, as there is a new subclass *AbstractMappingMessageRouter*, that encapsulates the channel mapping, and also renamed *getChannelIdentifiers()* to *getChannelMappings()*. That method is now only needed for mapping router extensions.
 
 Routers that are not mapping routers (That do not extend  *org.springframework.integration.router.AbstractMappingMessageRouter*), need to implement **determineTargetChannels** (returning null if the desire is to route to the discard channel).
 
