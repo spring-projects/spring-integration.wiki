@@ -48,10 +48,8 @@ Example of a version-less Schema declaration:
 
 The following previously deprecated XML sub-elements were **removed** in Spring Integration 2.1:
 
-* **cron-trigger**
-  Please use the 'cron' attribute instead.
-* **interval-trigger** 
-  Please use one of the interval trigger attributes such as **fixed-delay** or **fixed-rate**.
+* **cron-trigger** - Please use the **cron** attribute instead.
+* **interval-trigger** - Please use one of the interval trigger attributes such as **fixed-delay** or **fixed-rate**.
 
 ### Channel Changes
 
