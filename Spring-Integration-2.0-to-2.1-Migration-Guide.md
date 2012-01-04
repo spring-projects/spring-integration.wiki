@@ -7,21 +7,23 @@ For reference see: https://jira.springsource.org/browse/INT-2324
 
 ### Spring
 
-Spring Integration 2.1 now depends (As a minimum) on **Spring 3.0.7.RELEASE**. Spring Integration 2.1 will also work with Spring 3.1.0.RELEASE. 
+Spring Integration 2.1 now depends by default on Spring 3.0.7.RELEASE. However, Spring Integration will still work with **Spring 3.0.5**. Furthermore, Spring Integration has been tested with Spring 3.1.0.RELEASE as well.
 
-### Dependency Changes Matrix
+### Dependency Change Matrix
 
 The following dependencies were updated between Spring Integration 2.0.5.RELEASE and 2.1:
 
-| **Dependency**       |**Old Version**|**New Version**|
-|:---------------------|:--------------|:--------------|
-| Commons Net          | 2.0           | 3.0.1         |
-| Jackson              | 1.4.3         | 1.8.3         |
-| Spring               | 3.0.5.RELEASE | 3.0.7.RELEASE |
-| Spring Security      | 3.0.5.RELEASE | 3.1.0.RELEASE |
-| Spring Web Services  | 2.0.2.RELEASE | 2.0.3.RELEASE |
-| Groovy               | 1.7.5         | 1.8.4         |
-| JSch                 | 0.1.42        | 0.1.45        |
+| **Dependency**       |**Old Version**|**New Version** |
+|:---------------------|:--------------|:---------------|
+| Commons Net          | 2.0           | 3.0.1          |
+| Jackson              | 1.4.3         | 1.8.3          | 
+| Spring               | 3.0.5.RELEASE | 3.0.7.RELEASE* |
+| Spring Security      | 3.0.5.RELEASE | 3.1.0.RELEASE  |
+| Spring Web Services  | 2.0.2.RELEASE | 2.0.3.RELEASE  |
+| Groovy               | 1.7.5         | 1.8.4          |
+| JSch                 | 0.1.42        | 0.1.45         |
+
+*Spring 3.0.5.RELEASE will still work, though.
 
 The Spring Integration Twitter Module now uses **Spring Social 1.0.1.RELEASE**, instead of Twitter4j.
 
@@ -44,10 +46,12 @@ Example of a version-less Schema declaration:
 
 ### Poller Changes
 
-The following previously deprecated XML attributes were **removed** in Spring Integration 2.1:
+The following previously deprecated XML sub-elements were **removed** in Spring Integration 2.1:
 
-* cron-trigger
-* interval-trigger
+* **cron-trigger**
+  Please use the 'cron' attribute instead.
+* **interval-trigger** 
+  Please use one of the interval trigger attributes such as **fixed-delay** or **fixed-rate**.
 
 ### Channel Changes
 
