@@ -17,14 +17,15 @@ The following dependencies were updated between Spring Integration 2.0.5.RELEASE
 | **Dependency**                                                         |**Old Version**|**New Version** |
 |:-----------------------------------------------------------------------|:--------------|:---------------|
 | [Apache Commons Net](http://commons.apache.org/net/)                   | 2.0           | 3.0.1          |
-| [Jackson](http://jackson.codehaus.org/)                                | 1.4.3         | 1.8.3          | 
+| [Jackson](http://jackson.codehaus.org/)                                | 1.4.3         | 1.9.2          | 
 | [Spring](http://www.springsource.org/spring-framework)                 | 3.0.5.RELEASE | 3.0.7.RELEASE* |
 | [Spring Security](http://www.springsource.org/spring-security)         | 3.0.5.RELEASE | 3.1.0.RELEASE  |
 | [Spring Web Services](http://static.springsource.org/spring-ws/site/)  | 2.0.2.RELEASE | 2.0.3.RELEASE  |
-| [Groovy](http://groovy.codehaus.org/)                                  | 1.7.5         | 1.8.4          |
+| [Groovy](http://groovy.codehaus.org/)                                  | 1.7.5         | 1.8.5          |
 | [JSch](http://www.jcraft.com/jsch/)                                    | 0.1.42        | 0.1.45         |
+| [Smack](http://www.igniterealtime.org/projects/smack/)                 | 3.1.0         | 3.2.1          |
 
-*Spring 3.0.5.RELEASE will still work, though.
+These upgrades does not necessarily mean that a particular version is required. It only means that Spring Integration 2.1.GA builds on a particular version. In most cases previous version of a given API would still work. For example: Spring 3.0.5.RELEASE will still work.
 
 The Spring Integration Twitter Module now uses **[Spring Social 1.0.1.RELEASE](http://www.springsource.org/spring-social)**, instead of Twitter4j.
 
