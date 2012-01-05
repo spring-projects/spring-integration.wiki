@@ -180,4 +180,4 @@ Besides re-factoring its implementations there were some structural changes to t
 
     Collection<Message<?>> getUnmarked();
 
-Collection<Message<?>> getMarked();
+    Collection<Message<?>> getMarked();
