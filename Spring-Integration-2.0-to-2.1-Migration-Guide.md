@@ -158,3 +158,26 @@ Besides re-factoring its implementations there were some structural changes to t
      MessageGroup markMessageFromGroup(Object key, Message<?> messageToMark);
 
 The removed methods are no longer needed since they were only used to maintain the state of the MessageGroup in the resequencer case where released messages were marked. Later we realized that we only need to keep the sequence number of the last message, hence the added method setLastReleasedSequenceNumberForGroup(int)
+
+### org.springframework.integration.store.MessageGroup
+
+Besides re-factoring its implementations there were some structural changes to the strategy itself
+
+##### Added methods:
+
+     /**
+    * @return the timestamp (milliseconds since epoch) associated with the time this group was last updated
+    */
+    long getLastModified();
+
+
+    /**
+    * Sets the complete flag for this message group
+    */
+    void complete();
+
+#### Removed methods:
+
+    Collection<Message<?>> getUnmarked();
+
+Collection<Message<?>> getMarked();
