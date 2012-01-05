@@ -14,16 +14,18 @@ Spring Integration 2.1 now depends by default on Spring 3.0.7.RELEASE. However, 
 
 The following dependencies were updated between Spring Integration 2.0.5.RELEASE and 2.1:
 
-| **Dependency**                                                         |**Old Version**|**New Version** |
-|:-----------------------------------------------------------------------|:--------------|:---------------|
-| [Apache Commons Net](http://commons.apache.org/net/)                   | 2.0           | 3.0.1          |
-| [Jackson](http://jackson.codehaus.org/)                                | 1.4.3         | 1.9.2          | 
-| [Spring](http://www.springsource.org/spring-framework)                 | 3.0.5.RELEASE | 3.0.7.RELEASE* |
-| [Spring Security](http://www.springsource.org/spring-security)         | 3.0.5.RELEASE | 3.1.0.RELEASE  |
-| [Spring Web Services](http://static.springsource.org/spring-ws/site/)  | 2.0.2.RELEASE | 2.0.3.RELEASE  |
-| [Groovy](http://groovy.codehaus.org/)                                  | 1.7.5         | 1.8.5          |
-| [JSch](http://www.jcraft.com/jsch/)                                    | 0.1.42        | 0.1.45         |
-| [Smack](http://www.igniterealtime.org/projects/smack/)                 | 3.1.0         | 3.2.1          |
+| **Dependency**                                                         |**Old Version**|**New Version** |**Notes**|
+|:-----------------------------------------------------------------------|:--------------|:---------------|:------|
+| [Apache Commons Net](http://commons.apache.org/net/)                   | 2.0           | 3.0.1          | |
+| [Jackson](http://jackson.codehaus.org/)                                | 1.4.3         | 1.9.2          | | 
+| [Spring](http://www.springsource.org/spring-framework)                 | 3.0.5.RELEASE | 3.0.7.RELEASE* | |
+| [Spring Security](http://www.springsource.org/spring-security)         | 3.0.5.RELEASE | 3.1.0.RELEASE  | |
+| [Spring Web Services](http://static.springsource.org/spring-ws/site/)  | 2.0.2.RELEASE | 2.0.3.RELEASE  | |
+| [Groovy](http://groovy.codehaus.org/)                                  | 1.7.5         | 1.8.5          | |
+| [JSch](http://www.jcraft.com/jsch/)                                    | 0.1.42        | 0.1.45         | |
+| [Smack](http://www.igniterealtime.org/projects/smack/)                 | 3.1.0         | 3.2.1          |   One thing we've observed with upgrading to Smack 3.2.1 is that the default service name is no longer NULL. Its default value has changed to 'localhost'
+  |
+
 
 These upgrades does not necessarily mean that a particular version is required. It only means that Spring Integration 2.1.GA builds on a particular version. In most cases previous version of a given API would still work. For example: Spring 3.0.5.RELEASE will still work.
 
