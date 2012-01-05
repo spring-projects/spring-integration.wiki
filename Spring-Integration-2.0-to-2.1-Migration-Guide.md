@@ -23,6 +23,7 @@ The following dependencies were updated between Spring Integration 2.0.5.RELEASE
 | [Spring Web Services](http://static.springsource.org/spring-ws/site/)  | 2.0.2.RELEASE | 2.0.3.RELEASE  | |
 | [Groovy](http://groovy.codehaus.org/)                                  | 1.7.5         | 1.8.5          | |
 | [JSch](http://www.jcraft.com/jsch/)                                    | 0.1.42        | 0.1.45         | |
+| [Mockito](http://code.google.com/p/mockito/)                           | 1.8.4         | 1.9.0          | |
 | [Smack](http://www.igniterealtime.org/projects/smack/)                 | 3.1.0         | 3.2.1          |   One thing we've observed with upgrading to Smack 3.2.1 is that the default service name is no longer NULL. Its default value has changed to 'localhost'
   |
 
