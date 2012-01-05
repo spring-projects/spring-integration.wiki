@@ -124,3 +124,26 @@ Handlers within a chain are no longer registered as beans, and therefore would n
 ## API Changes 
 
 ### org.springframework.integration.store.MessageGroupStore
+
+Besides re-factoring its implementations there were some structural changes to the strategy itself
+
+#### Added methods:
+
+     /**
+     * Completes this MessageGroup. Completion of the MessageGroup generally means 
+     * that this group should not be allowing any more mutating operation to be performed on it. 
+     * For example any attempt to add/remove new Message form the group should not be allowed.
+     */
+     void completeGroup(Object groupId);
+
+     /**
+     * Polls Message from this {@link MessageGroup} (in FIFO style if supported by the implementation)
+     * while also removing the polled {@link Message}
+     */
+     Message<?> pollMessageFromGroup(Object groupId);
+
+     /**
+     * Allows you to set the sequence number of the last released Message. Used for Resequencing use cases
+     * @param sequenceNumber
+     */
+     void setLastReleasedSequenceNumberForGroup(Object groupId, int sequenceNumber);
