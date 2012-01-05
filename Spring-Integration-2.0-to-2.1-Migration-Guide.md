@@ -147,3 +147,14 @@ Besides re-factoring its implementations there were some structural changes to t
      * @param sequenceNumber
      */
      void setLastReleasedSequenceNumberForGroup(Object groupId, int sequenceNumber);
+
+##### Removed Methods:
+
+     @ManagedAttribute
+     int getMarkedMessageCountForAllMessageGroups();
+
+     MessageGroup markMessageGroup(MessageGroup group);
+
+     MessageGroup markMessageFromGroup(Object key, Message<?> messageToMark);
+
+The removed methods are no longer needed since they were only used to maintain the state of the MessageGroup in the resequencer case where released messages were marked. Later we realized that we only need to keep the sequence number of the last message, hence the added method setLastReleasedSequenceNumberForGroup(int)
