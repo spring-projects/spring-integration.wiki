@@ -120,3 +120,7 @@ The **channel-resolver** XML attribute has been **deprecated** and may be remove
 ### Chain
 
 Handlers within a chain are no longer registered as beans, and therefore would not be exposed directly as MBeans (the chain is effectively a black box)
+
+## API Changes 
+
+### org.springframework.integration.store.MessageGroupStore
