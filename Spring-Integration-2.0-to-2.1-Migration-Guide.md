@@ -128,6 +128,12 @@ Handlers within a chain are no longer registered as beans, and therefore would n
 Besides re-factoring its implementations there were some structural changes to the strategy itself
 
 #### Added methods:
+     /**
+     * Returns the size of this MessageGroup
+     * @param groupId
+     */
+     @ManagedAttribute
+     int messageGroupSize(Object groupId);
 
      /**
      * Completes this MessageGroup. Completion of the MessageGroup generally means 
@@ -181,3 +187,7 @@ Besides re-factoring its implementations there were some structural changes to t
     Collection<Message<?>> getUnmarked();
 
     Collection<Message<?>> getMarked();
+
+## Aggregator and Resequencer refactoring
+
+In previous versions of Spring Integration both Aggregator and Resequencer were implemented by *org.springframework.integration.aggregator.CorrelatingMessageHandler*
