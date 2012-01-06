@@ -124,7 +124,7 @@ Handlers within a chain are no longer registered as beans, and therefore would n
 
 ### org.springframework.integration.store.MessageGroupStore
 
-Besides re-factoring its implementations there were some structural changes to the strategy itself
+Besides re-factoring its implementations there were some structural changes to the strategy itself:
 
 #### Added methods:
      /**
