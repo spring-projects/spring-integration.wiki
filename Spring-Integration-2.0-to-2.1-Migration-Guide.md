@@ -218,9 +218,9 @@ Also, *org.springframework.integration.file.remote.session.Session* is now param
 In previous versions of Spring Integration both Aggregator and Resequencer were implemented by *org.springframework.integration.aggregator.CorrelatingMessageHandler*. Since version 2.1 *org.springframework.integration.aggregator.CorrelatingMessageHandler* was turned into an abstract class:
 ### *org.springframework.integration.aggregator.AbstractCorrelatingMessageHandler* 
 and we introduced two new subclasses: 
-### *org.springframework.integration.aggregator.AggregatingMessageHandler* 
+### *[org.springframework.integration.aggregator.AggregatingMessageHandler](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/aggregator/AggregatingMessageHandler.html)* 
 and 
-### *org.springframework.integration.aggregator.ResequencingMessageHandler* 
+### *[org.springframework.integration.aggregator.ResequencingMessageHandler](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/aggregator/ResequencingMessageHandler.html)* 
 to support some of the more advanced use cases described in EIP (e.g., unbounded resequencer, aggregator receiving messages correlated to the group that has already been released etc.)
 
 This effort also resulted in a few new attributes added to both *aggregator* and *resequencer* elements:
