@@ -199,7 +199,10 @@ Besides re-factoring its implementations there were some structural changes to t
     */
     boolean exists(String path) throws IOException;
   
-#### Changed methods (the previous method would return void):  
+#### Changed methods 
+
+the previous method would return void  
+
     /**
     * Creates new directory 
     */
