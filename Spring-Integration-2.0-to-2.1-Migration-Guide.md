@@ -188,6 +188,6 @@ Besides re-factoring its implementations there were some structural changes to t
 
     Collection<Message<?>> getMarked();
 
-## Aggregator and Resequencer refactoring
+### Aggregator and Resequencer refactoring
 
-In previous versions of Spring Integration both Aggregator and Resequencer were implemented by *org.springframework.integration.aggregator.CorrelatingMessageHandler*
+In previous versions of Spring Integration both Aggregator and Resequencer were implemented by *org.springframework.integration.aggregator.CorrelatingMessageHandler*. Since version 2.1 *org.springframework.integration.aggregator.CorrelatingMessageHandler* was turned into an abstract class *org.springframework.integration.aggregator.AbstractCorrelatingMessageHandler* and we introduced two new subclasses *org.springframework.integration.aggregator.AggregatingMessageHandler* and *org.springframework.integration.aggregator.ResequencingMessageHandler* to support some of the more advanced use cases described in EIP (e.g., unbounded resequencer, aggregator receiving messages correlated to the group that has already been released etc.)
