@@ -198,12 +198,18 @@ Besides re-factoring its implementations there were some structural changes to t
     * Validates if path exists in the file system
     */
     boolean exists(String path) throws IOException;
-    
+  
+#### Changed methods (the previous method would return void):  
     /**
     * Creates new directory 
     */
     boolean mkdir(String directory) throws IOException;
 
+Also, *org.springframework.integration.file.remote.session.Session* is now parameterized:
+
+    public interface Session<T> {
+     . . .
+    }
 
 ### Aggregator and Resequencer refactoring
 
