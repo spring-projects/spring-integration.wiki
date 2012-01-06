@@ -28,7 +28,7 @@ The following dependencies were updated between Spring Integration 2.0.5.RELEASE
   |
 
 
-These upgrades does not necessarily mean that a particular version is required. It only means that Spring Integration 2.1.GA builds on a particular version. In most cases previous version of a given API would still work. For example: Spring 3.0.5.RELEASE will still work.
+These upgrades do not necessarily mean that a particular version is required. It only means that Spring Integration 2.1.GA builds on a particular version. In most cases previous version of a given API would still work. For example: Spring 3.0.5.RELEASE will still work.
 
 The Spring Integration Twitter Module now uses **[Spring Social 1.0.1.RELEASE](http://www.springsource.org/spring-social)**, instead of Twitter4j.
 
