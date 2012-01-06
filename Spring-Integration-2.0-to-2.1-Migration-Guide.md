@@ -214,3 +214,9 @@ and we introduced two new subclasses:
 and 
 ### *org.springframework.integration.aggregator.ResequencingMessageHandler* 
 to support some of the more advanced use cases described in EIP (e.g., unbounded resequencer, aggregator receiving messages correlated to the group that has already been released etc.)
+
+This effort also resulted in a few new attributes added to both *aggregator* and *resequencer* elements:
+
+**expire-groups-upon-completion** (only *aggregator*) - _Boolean flag specifying if MessageGroup should be removed once completed. Useful for handling late arrival use cases where messages arriving with the correlationKey that is the same as the completed MessageGroup will be discarded. Default is 'false'_
+
+**keep-released-messages** (both *aggregator* and *resequencer*) - _Will store messages after their release. Mainly used for monitoring purposes. Default is 'true'_
