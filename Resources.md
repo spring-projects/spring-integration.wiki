@@ -9,31 +9,33 @@ Where do I find examples and the documentation?
 
 #### Reference Documentation
 
-[HTML] (http://static.springsource.org/spring-integration/reference/htmlsingle/)
+* [HTML] (http://static.springsource.org/spring-integration/reference/htmlsingle/)
+* [PDF](http://static.springsource.org/spring-integration/reference/pdf/spring-integration-reference.pdf)
 
-[PDF](http://static.springsource.org/spring-integration/reference/pdf/spring-integration-reference.pdf)
+#### Java Docs
+
+* http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/
 
 #### Migration Guides
 
-[[Spring Integration 2.0 to 2.1 Migration Guide]]
-
-[Spring Integration 1.0 to 2.0 Migration Guide](http://www.springsource.org/node/2976)
+* [[Spring Integration 2.0 to 2.1 Migration Guide]]
+* [Spring Integration 1.0 to 2.0 Migration Guide](http://www.springsource.org/node/2976)
 
 #### Spring Integration Samples
 
-https://github.com/SpringSource/spring-integration-samples
+* https://github.com/SpringSource/spring-integration-samples
 
 #### Monitoring Spring Integration Applications using Spring Insight
 
-https://github.com/SpringSource/spring-insight-plugins/tree/master/collection-plugins/spring-integration
+* https://github.com/SpringSource/spring-insight-plugins/tree/master/collection-plugins/spring-integration
 
 #### Implementing HA Architectures with Spring Integration
 
-https://github.com/garyrussell/spring-integration-ha-demo
+* https://github.com/garyrussell/spring-integration-ha-demo
 
 #### Spring Integration Presentations
 
-http://portal.sliderocket.com/vmware/ImplementingHAArchitecturesWithSpringIntegration
+* http://portal.sliderocket.com/vmware/ImplementingHAArchitecturesWithSpringIntegration
 
 
 
