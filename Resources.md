@@ -36,6 +36,7 @@ Where do I find examples and the documentation?
 #### Spring Integration Presentations
 
 * http://portal.sliderocket.com/vmware/ImplementingHAArchitecturesWithSpringIntegration
+* http://www.infoq.com/presentations/Enterprise-Integration
 
 
 
