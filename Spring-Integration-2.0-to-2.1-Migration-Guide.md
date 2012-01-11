@@ -61,7 +61,7 @@ The **dispatcher attribute** is **deprecated**. Please use the **dispatcher sub-
 
 ### FTP and SFTP Module Changes
 
-The **cache-sessions** XML attribute has been **deprecated**. Consider wrapping your SessionFactory in an instance of *[org.springframework.integration.file.remote.session.CachingSessionFactory](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/file/remote/session/CachingSessionFactory.html)* instead.
+The **cache-sessions** XML attribute has been **deprecated**. Consider wrapping your SessionFactory in an instance of *[org.springframework.integration.file.remote.session.CachingSessionFactory](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/file/remote/session/CachingSessionFactory.html)* instead.
 
 ### HTTP Module Changes
 
@@ -87,9 +87,9 @@ The **spring-integration-httpinvoker** module, which was deprecated in version 2
 
 ### XMPP Module
 
-In *[org.springframework.integration.xmpp.core.AbstractXmppConnectionAwareEndpoint](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/xmpp/core/AbstractXmppConnectionAwareEndpoint.html)* the setter **setRequestChannel** is **deprecated** and will be removed in future versions. Please use **setOutputChannel** instead.
+In *[org.springframework.integration.xmpp.core.AbstractXmppConnectionAwareEndpoint](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/xmpp/core/AbstractXmppConnectionAwareEndpoint.html)* the setter **setRequestChannel** is **deprecated** and will be removed in future versions. Please use **setOutputChannel** instead.
 
-In *[org.springframework.integration.xmpp.XmppHeaders](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/xmpp/XmppHeaders.html)* the following 2 constants are deprecated:
+In *[org.springframework.integration.xmpp.XmppHeaders](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/xmpp/XmppHeaders.html)* the following 2 constants are deprecated:
 
 * Constant **CHAT_TO** is deprecated. Use the **TO** Header Constant instead.
 * Constant **CHAT_THREAD_ID** is deprecated. Use the **THREAD Header Constant instead.
@@ -100,7 +100,7 @@ In *[org.springframework.integration.xmpp.XmppHeaders](http://static.springsourc
 
 Since Spring Integration 2.1 the **ignore-channel-name-resolution-failures** attribute is **removed** in favor of consolidating its behavior with the **resolution-required** attribute. Also, the **resolution-required** attribute now defaults to **true**.
 
-Prior to these changes, the **resolution-required** attribute defaulted to **false**, causing messages to be silently dropped when no channel was resolved and no **default-output-channel** was set. The new behavior will require at least one resolved channel and by default will throw a *[MessageDeliveryException](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/MessageDeliveryException.html)*, if no channel was determined (or an attempt to send was not successful).
+Prior to these changes, the **resolution-required** attribute defaulted to **false**, causing messages to be silently dropped when no channel was resolved and no **default-output-channel** was set. The new behavior will require at least one resolved channel and by default will throw a *[MessageDeliveryException](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/MessageDeliveryException.html)*, if no channel was determined (or an attempt to send was not successful).
 
 If you desire to drop messages silently simply set: 
 
@@ -108,7 +108,7 @@ If you desire to drop messages silently simply set:
 
 #### Other Router Changes
 
-Anyone extending *[org.springframework.integration.router.AbstractMessageRouter](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/router/AbstractMessageRouter.html)* might need to modify code, as there is a new subclass *[AbstractMappingMessageRouter](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/router/AbstractMappingMessageRouter.html)*, that encapsulates the channel mapping, and also renamed *getChannelIdentifiers()* to *getChannelMappings()*. That method is now only needed for mapping router extensions.
+Anyone extending *[org.springframework.integration.router.AbstractMessageRouter](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/router/AbstractMessageRouter.html)* might need to modify code, as there is a new subclass *[AbstractMappingMessageRouter](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/router/AbstractMappingMessageRouter.html)*, that encapsulates the channel mapping, and also renamed *getChannelIdentifiers()* to *getChannelMappings()*. That method is now only needed for mapping router extensions.
 
 Routers that are not mapping routers (That do not extend  *org.springframework.integration.router.AbstractMappingMessageRouter*), need to implement **determineTargetChannels** (returning null if the desire is to route to the discard channel).
 
@@ -122,7 +122,7 @@ Handlers within a chain are no longer registered as beans, and therefore would n
 
 ## API Changes 
 
-### org.springframework.integration.store.MessageGroupStore ([JavaDoc](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/store/MessageGroupStore.html))
+### org.springframework.integration.store.MessageGroupStore ([JavaDoc](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/store/MessageGroupStore.html))
 
 Besides re-factoring its implementations there were some structural changes to the strategy itself:
 
@@ -164,7 +164,7 @@ Besides re-factoring its implementations there were some structural changes to t
 
 The removed methods are no longer needed since they were only used to maintain the state of the MessageGroup in the resequencer case where released messages were marked. Later we realized that we only need to keep the sequence number of the last message, hence the added method setLastReleasedSequenceNumberForGroup(int)
 
-### org.springframework.integration.store.MessageGroup ([JavaDoc](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/store/MessageGroup.html))
+### org.springframework.integration.store.MessageGroup ([JavaDoc](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/store/MessageGroup.html))
 
 Besides re-factoring its implementations there were some structural changes to the strategy itself
 
@@ -187,7 +187,7 @@ Besides re-factoring its implementations there were some structural changes to t
 
     Collection<Message<?>> getMarked();
 
-### org.springframework.integration.file.remote.session.Session ([JavaDoc](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/file/remote/session/Session.html))
+### org.springframework.integration.file.remote.session.Session ([JavaDoc](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/file/remote/session/Session.html))
 
 Besides re-factoring its implementations there were some structural changes to the strategy itself
 
@@ -207,7 +207,7 @@ the previous method would return void
     */
     boolean mkdir(String directory) throws IOException;
 
-Also, *[org.springframework.integration.file.remote.session.Session](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/file/remote/session/Session.html)* is now parameterized:
+Also, *[org.springframework.integration.file.remote.session.Session](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/file/remote/session/Session.html)* is now parameterized:
 
     public interface Session<T> {
      . . .
@@ -217,12 +217,12 @@ Also, *[org.springframework.integration.file.remote.session.Session](http://stat
 
 In previous versions of Spring Integration both Aggregator and Resequencer were implemented by *org.springframework.integration.aggregator.CorrelatingMessageHandler*. Since version 2.1 *org.springframework.integration.aggregator.CorrelatingMessageHandler* was turned into an abstract class:
 
-* *[org.springframework.integration.aggregator.AbstractCorrelatingMessageHandler](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/aggregator/AbstractCorrelatingMessageHandler.html)* 
+* *[org.springframework.integration.aggregator.AbstractCorrelatingMessageHandler](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/aggregator/AbstractCorrelatingMessageHandler.html)* 
 
 and we introduced two new subclasses: 
 
-* *[org.springframework.integration.aggregator.AggregatingMessageHandler](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/aggregator/AggregatingMessageHandler.html)* 
-* *[org.springframework.integration.aggregator.ResequencingMessageHandler](http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/org/springframework/integration/aggregator/ResequencingMessageHandler.html)* 
+* *[org.springframework.integration.aggregator.AggregatingMessageHandler](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/aggregator/AggregatingMessageHandler.html)* 
+* *[org.springframework.integration.aggregator.ResequencingMessageHandler](http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/org/springframework/integration/aggregator/ResequencingMessageHandler.html)* 
 
 to support some of the more advanced use cases described in EIP (e.g., unbounded resequencer, aggregator receiving messages correlated to the group that has already been released etc.)
 
