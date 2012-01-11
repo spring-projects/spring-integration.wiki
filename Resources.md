@@ -14,7 +14,7 @@ Where do I find examples and the documentation?
 
 #### Java Docs
 
-* http://static.springsource.org/spring-integration/docs/2.1.0.RC2/api/
+* http://static.springsource.org/spring-integration/docs/2.1.0.RELEASE/api/
 
 #### Migration Guides
 
