@@ -229,3 +229,14 @@ to support some of the more advanced use cases described in EIP (e.g., unbounded
 This effort also resulted in a few new attributes added to both *aggregator* and *resequencer* elements:
 
 **expire-groups-upon-completion** (only *aggregator*) - _Boolean flag specifying if MessageGroup should be removed once completed. Useful for handling late arrival use cases where messages arriving with the correlationKey that is the same as the completed MessageGroup will be discarded. Default is 'false'_
+
+### Web Services Module
+
+##### Removed Class
+
+**org.springframework.integration.ws.config.FixedUriDestinationProvider**
+
+This class was removed in Spring Integration 2.1. It is no longer necessary, since constructors were added that take a URI directly as a String, and previously it had been used simply as a way to pass a "static" URI via the DestinationProvider strategy. 
+
+The reason that those constructors were added is that we also now (as of 2.1) support "URI variables" to replace {placeholder} values within the URI at runtime with content taken from the Message payload or headers.
+
