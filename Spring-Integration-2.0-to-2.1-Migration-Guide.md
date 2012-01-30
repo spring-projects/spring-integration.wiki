@@ -234,7 +234,7 @@ This effort also resulted in a few new attributes added to both *aggregator* and
 
 ##### Removed Class
 
-**org.springframework.integration.ws.config.FixedUriDestinationProvider**
+    org.springframework.integration.ws.config.FixedUriDestinationProvider
 
 This class was removed in Spring Integration 2.1. It is no longer necessary, since constructors were added that take a URI directly as a String, and previously it had been used simply as a way to pass a "static" URI via the DestinationProvider strategy. 
 
