@@ -38,5 +38,9 @@ Where do I find examples and the documentation?
 * http://portal.sliderocket.com/vmware/ImplementingHAArchitecturesWithSpringIntegration
 * http://www.infoq.com/presentations/Enterprise-Integration
 
+#### Spring Integration Gateways - Null Handling & Timeouts
+
+* http://techiquest.blogspot.com/2012/02/spring-integration-gateways-nulls-reply.html
+
 
 
