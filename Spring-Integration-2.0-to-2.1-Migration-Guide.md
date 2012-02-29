@@ -67,6 +67,10 @@ The **cache-sessions** XML attribute has been **deprecated**. Consider wrapping 
 
 For the **inbound-channel-adapter** the **name** XML attribute has been **deprecated**. Use the **path** attribute, if you want to specify the path. Alternatively, use the **id** attribute, if you simply want to identify this component.
 
+> Keep in mind that in order to use the **path** attribute of the HTTP Inbound Gateway or the HTTP Inbound Channel Adapter you must define a *[UriPathHandlerMapping](http://static.springsource.org/spring-integration/api/org/springframework/integration/http/inbound/UriPathHandlerMapping.html)*. This particular implementation of the HandlerMapping matches against the value of the path attribute.
+
+    <bean class="org.springframework.integration.http.inbound.UriPathHandlerMapping"/>
+
 ### JMS Module Changes
  
 The **delivery-mode** XML attribute is **deprecated** and may be removed in future Spring Integration versions. Please use the **delivery-persistent** XML attribute instead.
