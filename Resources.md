@@ -25,6 +25,10 @@ Where do I find examples and the documentation?
 
 * https://github.com/SpringSource/spring-integration-samples
 
+#### Spring Integration Templates (STS and Gradle)
+
+* https://github.com/SpringSource/spring-integration-templates
+
 #### Monitoring Spring Integration Applications using Spring Insight
 
 * https://github.com/SpringSource/spring-insight-plugins/tree/master/collection-plugins/spring-integration
