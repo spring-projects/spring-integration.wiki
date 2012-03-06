@@ -1,4 +1,4 @@
-These instructions are only relevant to those with **push** rights on the upstream repository (those who are in the spring-integration-admin group). Contributors, even admin group members when _contributing code_, should consult the [Contributor Guidelines](Contributor Guidelines).
+These instructions are only relevant to those who have been granted **push** rights on the upstream repository (those who are in the spring-integration-admin group). Contributors, even admin group members when _contributing code_, should consult the [Contributor Guidelines](Contributor Guidelines).
 
 ## Merging Pull Requests
 
