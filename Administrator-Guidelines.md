@@ -38,3 +38,5 @@ git push origin master
 // push to THE upstream master
 git push upstream master
 ```
+
+After the branch has been merged, **if** that branch did require rebasing master, then it will not be automatically closed within github. If that's the case, manually close the PR in github, optionally including a comment.
