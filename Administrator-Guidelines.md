@@ -23,6 +23,9 @@ git log --oneline
 // 3 in this case (HEAD~3) being an example number of commits to squash.
 git rebase -i HEAD~3
 
+// Do a full build
+./gradlew build
+
 // go back to the local master
 git checkout master
 
@@ -39,4 +42,4 @@ git push origin master
 git push upstream master
 ```
 
-After the branch has been merged, **if** that branch did require rebasing master, then it will not be automatically closed within github. If that's the case, manually close the PR in github, optionally including a comment.
+After the branch has been merged, **if** that branch did require rebasing master, then it will not be automatically closed within github. If that's the case, manually close the PR in github, optionally including a comment. GitHub will close the PR if no rebase was required, but you should check the PR list anyway.
