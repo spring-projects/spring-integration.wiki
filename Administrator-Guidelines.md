@@ -1,5 +1,9 @@
 These instructions are only relevant to those with **push** rights on the upstream repository (those who are in the spring-integration-admin group). Contributors, even admin group members when _contributing code_, should consult the [Contributor Guidelines](Contributor Guidelines).
 
+## Merging Pull Requests
+
+The following steps indicate a typical merge of a Pull Request once its review is complete and it has been approved by at least one team member (other than the original contributor). Note that the button on github can also merge a PR (our comment below emulates the comment it would generate), but while that will only be enabled if the PR can merge cleanly, it will _not_ check if the PR is up-to-date with respect to upstream/master. In order to maintain a clean linear history (with only *merge* commits being non-linear), the following steps include a rebase (and optionally, an interactive squashing rebase as well).
+
 ```
 // sync up
 git fetch --all
