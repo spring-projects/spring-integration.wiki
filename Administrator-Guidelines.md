@@ -23,6 +23,9 @@ git log --oneline
 // 3 in this case (HEAD~3) being an example number of commits to squash.
 git rebase -i HEAD~3
 
+// Check for whitespace violations and fix or bounce back to contributor.
+git log -p --check
+
 // Do a full build
 ./gradlew build
 
