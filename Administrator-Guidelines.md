@@ -19,7 +19,8 @@ git log --oneline
 
 // At this point, you might even do some basic polishing, but typically
 // that should be handled by the original committer via PR feedback.
-// Include a check for whitespace violations and fix or bounce back to contributor.
+// - Check copyright dates
+// - Include a check for whitespace violations and fix or bounce back to contributor.
 git log -p --check
 
 // IF you want to squash (no historical value) do an interactive rebase;
