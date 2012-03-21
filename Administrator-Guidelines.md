@@ -8,6 +8,10 @@ The following steps indicate a typical merge of a Pull Request once its review i
 // sync up
 git fetch --all
 
+// make sure your local master is up to date
+git checkout master
+git merge upstream/master
+
 // grab the branch for the PR
 git checkout --track johndoe/INT-123 
 
