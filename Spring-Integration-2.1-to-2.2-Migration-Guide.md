@@ -15,3 +15,12 @@ This interface has now been removed and the method moved to
     Session<F>
 
 Any user Session implementations must implement this method, to return a simple array of Strings, containing the file names matched to the path. This method is used by the mget command.
+
+
+###TCP Default Socket Timeout
+
+Previously, when using a client connection factory with both outbound and inbound adapters, sockets created by that factory would get a default socket timeout of 10 seconds. This could be overridden by specifying a large timeout (2.0) or 0 (2.1).
+
+In 2.2 and above, these sockets now get a default timeout of 0 (infinity). If you wish to restore the previous behavior, explicitly set the _so-timeout_ attribute to 10000.
+
+Note that single-use sockets created by a server connection factory continue to be configured with the default of 10 seconds if the _so-timeout_ attribute is not configured.
