@@ -6,7 +6,7 @@ Very important, before we can accept any Spring Integration contributions, we wi
 
 * [https://support.springsource.com/spring_committer_signup](https://support.springsource.com/spring_committer_signup)
 
-As **Project**, please select **Spring Integration**. The **Project Lead** is **Mark Fisher**.
+For **Project**, please select **Spring Integration**. The **Project Lead** is **Mark Fisher**.
 
 
 ## Fork the Repository
