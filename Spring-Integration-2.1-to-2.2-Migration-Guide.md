@@ -32,4 +32,11 @@ Previously, it was possible to hit an irrecoverable deadlock when using fixed th
 
 With the 2.2. release, we have added deadlock detection which will cause a connection to eventually fail if a thread is not available to handle the request, rather than hanging indefinitely. This type of thread starvation was a rare occurrence; we only had one user experience it when he set the pool size to just 2. 
 
-However, by necessity, the deadlock detection logic causes extra threads to be used at times, and so may require users with fixed thread pools to slightly increase the pool size. Or, alternatively, use a cached thread pool, instead of a fixed thread pool.
+However, by necessity, the deadlock detection logic causes extra threads to be used at times, and so may require users with fixed thread pools, who haven't seen the issue, to slightly increase the pool size. Or, alternatively, use a cached thread pool, instead of a fixed thread pool.
+
+You will immediately know if this situation has occurred if you see the following message:
+
+````
+"Timed out writing to pipe, probably due to insufficient threads in a fixed thread pool; consider increasing this task executor pool size"
+
+````
