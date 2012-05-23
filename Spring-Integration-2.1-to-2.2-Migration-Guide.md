@@ -24,3 +24,12 @@ Previously, when using a client connection factory with both outbound and inboun
 In 2.2 and above, these sockets now get a default timeout of 0 (infinity). If you wish to restore the previous behavior, explicitly set the _so-timeout_ attribute to 10000.
 
 Note that single-use sockets created by a server connection factory continue to be configured with the default of 10 seconds if the _so-timeout_ attribute is not configured.
+
+
+###TCP Thread Pools with NIO
+
+Previously, it was possible to hit an irrecoverable deadlock when using fixed thread pools (executors) when using NIO connections. This was more likely to happen when the pool was very small (just a few threads) or under very extreme conditions.
+
+With the 2.2. release, we have added deadlock detection which will cause a connection to eventually fail if a thread is not available to handle the request, rather than hanging indefinitely. This was a rare occurrence; we only had one user experience it when he set the pool size to just 2. 
+
+However, by necessity, the deadlock detection logic causes extra threads to be used at times, and so may require users with fixed thread pools to slightly increase the pool size. Or, alternatively, use a cached thread pool, instead of a fixed thread pool.
