@@ -41,7 +41,7 @@ You will immediately know if this situation has occurred if you see the followin
 
 ````
 
-###TCP Outbound Gateway reply-timeout (M3)
+###TCP Outbound Gateway reply-timeout (Milestone 3)
 
 This attribute has been changed to be consistent with other gateways; it now reflects the time the
 gateway will wait to send the reply to the reply-channel, once it has been received. It only applies
