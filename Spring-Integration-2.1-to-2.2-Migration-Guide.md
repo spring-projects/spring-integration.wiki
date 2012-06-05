@@ -40,3 +40,15 @@ You will immediately know if this situation has occurred if you see the followin
 "Timed out writing to pipe, probably due to insufficient threads in a fixed thread pool; consider increasing this task executor pool size"
 
 ````
+
+###TCP Outbound Gateway reply-timeout (M3)
+
+This attribute has been changed to be consistent with other gateways; it now reflects the time the
+gateway will wait to send the reply to the reply-channel, once it has been received. It only applies
+when the reply-channel might block (such as a bounded queue channel that is full).
+
+A new attribute remote-timeout replaces the previous use of reply-timeout. This is the time the
+gateway will wait for a reply from the remote system.
+
+For backwards compatibility, if just the reply-timeout is set, the remote-timeout will be
+set to the same value.
