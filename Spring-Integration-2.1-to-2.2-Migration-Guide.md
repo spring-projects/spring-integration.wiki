@@ -56,3 +56,7 @@ set to the same value.
 ###ResequencingMessageGroupProcessor (Milestone 3)
 
 Removed *setComparator(..)* method. See details in https://jira.springsource.org/browse/INT-2518
+
+###HttpRequestExecutingMessageHandler (HTTP Outbound Gateway) (Milestone 3)
+
+Changed the default response type to *org.springframework.http.ResponseEntity* for more flexibility
