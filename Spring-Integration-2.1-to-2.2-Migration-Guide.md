@@ -59,4 +59,4 @@ Removed *setComparator(..)* method. See details in https://jira.springsource.org
 
 ###HttpRequestExecutingMessageHandler (HTTP Outbound Gateway) (Milestone 3)
 
-Changed the default response type to *org.springframework.http.ResponseEntity* for more flexibility
+Changed the default response type from *HttpStatus* to *org.springframework.http.ResponseEntity* for more flexibility
