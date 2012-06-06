@@ -52,3 +52,7 @@ gateway will wait for a reply from the remote system.
 
 For backwards compatibility, if just the reply-timeout is set, the remote-timeout will be
 set to the same value.
+
+###ResequencingMessageGroupProcessor (Milestone 3)
+
+Removed *setComparator(..)* method. See details in https://jira.springsource.org/browse/INT-2518
