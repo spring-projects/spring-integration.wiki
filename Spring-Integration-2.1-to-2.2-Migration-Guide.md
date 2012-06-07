@@ -60,3 +60,9 @@ Removed *setComparator(..)* method. See details in https://jira.springsource.org
 ###HttpRequestExecutingMessageHandler (HTTP Outbound Gateway) (Milestone 3)
 
 Changed the default response type from *HttpStatus* to *org.springframework.http.ResponseEntity* for more flexibility
+
+###TCP ip_connection_seq Header Removed (Milestone 3)
+
+Previously, this header (IpHeaders.CONNECTION_SEQ) was deprecated in favor of the standard sequenceNumber header, enabled by setting applySequence on the connection factory.
+
+This header has now been removed; users relying on it should set applySequence and use the sequenceNumber header.
