@@ -66,3 +66,8 @@ Changed the default response type from *HttpStatus* to *org.springframework.http
 Previously, this header (IpHeaders.CONNECTION_SEQ) was deprecated in favor of the standard sequenceNumber header, enabled by setting applySequence on the connection factory.
 
 This header has now been removed; users relying on it should set applySequence and use the sequenceNumber header.
+
+
+###Changes to LoadBalancingStrategy
+
+TBS
