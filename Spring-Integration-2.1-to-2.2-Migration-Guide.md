@@ -74,8 +74,8 @@ TBS
 
 ###Delayer's changes (Milestone 3)
 
-Now **delayer** has ability to reschedule persisted Messages after the application restart. It caused such a change:
-* **id** attribute of `<delayer>` element is required. It is used with suffix '.messageGroupId' as Message Group identificator ot store delayed Messages in the `MessageGroupStore`
+Now **delayer** has ability to reschedule persisted Messages after the application restart. It caused such changes:
+* **id** attribute of `<delayer>` element is required. It is used with suffix '.messageGroupId' as Message Group identificator to store delayed Messages in the `MessageGroupStore`
 * **default-delay** requirement was removed: it's '0' by default. However one of (or both) **default-delay** and **delay-header-name** should be declared
 * **wait-for-tasks-to-complete-on-shutdown** was remove, as it is a property of provided `ThreadPoolTaskScheduler`
 * added JMX support for `DelayHandler` to control rescheduling of delayed persisted Messages
