@@ -79,3 +79,25 @@ Now **delayer** has ability to reschedule persisted Messages after the applicati
 * **default-delay** requirement was removed: it's '0' by default. However one of (or both) **default-delay** and **delay-header-name** should be declared
 * **wait-for-tasks-to-complete-on-shutdown** was remove, as it is a property of provided `ThreadPoolTaskScheduler`
 * added JMX support for `DelayHandler` to control rescheduling of delayed persisted Messages at runtime
+
+###Gateway timeout changes (Milestone 3)
+
+Previously, the default timeouts (request/reply) on an annotated @Gateway method overrode the defaults configured
+in, say, XML. This behavior was unexpected. 
+
+Consider
+
+````
+<int:gateway ... default-request-timeout="1000" .../>
+
+public interface Foo {
+    @Gateway
+    String bar(String baz);
+}
+````
+
+The @Gateway attribute has a default value for requestTimeout of -1 (infinity), which would override
+the default. With this release, a value of -1 does NOT override the default timeout.
+
+This could be considered a breaking change for users that wish to use the annotation to explicitly override a default and use infinity. From this release forward, to revert to the old functionality, explicitly
+set the timeout on the annotation to some other negative value (e.g. -2).
