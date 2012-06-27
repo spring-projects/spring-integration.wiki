@@ -96,8 +96,7 @@ public interface Foo {
 }
 ````
 
-The @Gateway attribute has a default value for requestTimeout of -1 (infinity), which would override
-the default. With this release, a value of -1 does NOT override the default timeout.
+The @Gateway attribute had a default value for requestTimeout of -1 (infinity), which would override
+the default. With this release, the default is now Long.MIN_VALUE, and this value does NOT override the default timeout.
 
-This could be considered a breaking change for users that wish to use the annotation to explicitly override a default and use infinity. From this release forward, to revert to the old functionality, explicitly
-set the timeout on the annotation to some other negative value (e.g. -2).
+This could be considered a breaking change for users that happened to use Long.MIN_VALUE in the annotation to explicitly override a default and use infinity. From this release forward, to revert to the old functionality, explicitly set the timeout on the annotation to some other negative value (e.g. -1).
