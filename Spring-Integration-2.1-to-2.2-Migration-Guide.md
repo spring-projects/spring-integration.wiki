@@ -100,3 +100,8 @@ The @Gateway attribute had a default value for requestTimeout of -1 (infinity), 
 the default. With this release, the default is now Long.MIN_VALUE, and this value does NOT override the default timeout.
 
 This could be considered a breaking change for users that happened to use Long.MIN_VALUE in the annotation to explicitly override a default and use infinity. From this release forward, to revert to the old functionality, explicitly set the timeout on the annotation to some other negative value (e.g. -1).
+
+
+###TCP Outbound Adapter Changes (Milestone 4)
+
+Placeholder - see INT-2704 Pull Request
