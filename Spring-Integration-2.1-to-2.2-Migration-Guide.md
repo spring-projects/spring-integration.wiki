@@ -110,3 +110,7 @@ Placeholder - see INT-2704 Pull Request
 The `<delayer>` can be enriched with mutually exclusive sub-elements `<transactional>`and 
 `<advice-chain>`. The List of these AOP Advices is applied to proxy internal handler `DelayHandler.ReleaseMessageHandler`, which has responsibility to release Message after delay in the
 Thread of scheduled task.
+
+###HTTP Header Mapping
+
+Placeholder - see INT-2524
