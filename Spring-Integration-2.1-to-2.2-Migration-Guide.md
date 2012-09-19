@@ -120,8 +120,3 @@ Placeholder - see INT-2524
 
 Placeholder - document schema changes
 
-###JDBC Message Store Changes - RC1
-
-In addition, message groups were always stored under a UUID representing the group id. If the group id (often the result of a correlation strategy) is a String, then the group id is now used directly.
-
-Messages stored in earlier releases (including 2.2 Milestones) will appear in different groups.
