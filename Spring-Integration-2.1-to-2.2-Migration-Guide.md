@@ -121,12 +121,13 @@ Placeholder - see INT-2524
 Placeholder - document schema changes
 
 
-### `AmqpOutboundEndpoint`: 'exchangeName' & 'routingKey' as NULL by default
-To simplify configuration `<amqp:outbound-gateway>` & `<amqp:outbound-channel-adapter>` can be used without `exchange-name(exchange-name-expression)` attribute and even without `routing-key(routing-key-expression)`. 
-In this case for publishing of the Message will be used the values from mentioned attributes of the configured `RabbitTemplate`. E.g.:
+### `AmqpOutboundEndpoint`: 'exchangeName' & 'routingKey' are now NULL by default
+To simplify configuration, `<amqp:outbound-gateway>` & `<amqp:outbound-channel-adapter>` can be used without `exchange-name(exchange-name-expression)` and `routing-key(routing-key-expression)` attributes.
+In this case, publishing of the Message will use the values from the equivalent attributes of the configured `RabbitTemplate`. E.g.:
 ````xml
 <rabbit:template id="amqpTemplate" connection-factory="rabbitConnectionFactory"
 	exchange="default.exchange" routing-key="default.routing.key"/>
 
 <amqp:outbound-channel-adapter id="amqpDefaultOutboundChannel"/>
 ````
+Previously, omitting these attributes from the outbound endpoints overrode the template's attributes with "" . If you were relying on this behavior, you will now have to specifiy an empty string explicitly.
