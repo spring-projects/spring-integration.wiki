@@ -131,3 +131,20 @@ In this case, publishing of the Message will use the values from the equivalent 
 <amqp:outbound-channel-adapter id="amqpDefaultOutboundChannel"/>
 ````
 Previously, omitting these attributes from the outbound endpoints overrode the template's attributes with "" . If you were relying on this behavior, you will now have to specifiy an empty string explicitly.
+
+
+###object-to-json-transformer
+
+The &`<object-to-json-transformer/>` now sets the `content-type` header to `application/json`, by default. It can be overridden using the `content-type` attribute. The default behavior has a side affect - causing applications with the following sequence to fail:
+
+````
+->object-to-json-transformer->amqp-outbound-adapter---->
+
+---->amqp-inbound-adapter->json-to-object-transformer->
+````
+
+This is because the default `SimpleMessageConverter` used by the inbound adapter doesn't recognize this content type and the adapter emits a message with a `byte[]` payload instead of `String`.
+
+If you are using this pattern, the simplest work around is to add a text content type to the transformer in the sending application; for example:
+
+`<object-to-json-transformer ... content-type="text/x-json"/>`
