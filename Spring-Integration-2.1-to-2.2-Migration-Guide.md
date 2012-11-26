@@ -41,7 +41,7 @@ You will immediately know if this situation has occurred if you see the followin
 
 ````
 
-###TCP Outbound Gateway reply-timeout (Milestone 3)
+###TCP Outbound Gateway reply-timeout
 
 This attribute has been changed to be consistent with other gateways; it now reflects the time the
 gateway will wait to send the reply to the reply-channel, once it has been received. It only applies
@@ -53,7 +53,7 @@ gateway will wait for a reply from the remote system.
 For backwards compatibility, if just the reply-timeout is set, the remote-timeout will be
 set to the same value.
 
-###ResequencingMessageGroupProcessor (Milestone 3)
+###ResequencingMessageGroupProcessor
 
 Removed *setComparator(..)* method. See details in https://jira.springsource.org/browse/INT-2518
 
@@ -61,7 +61,7 @@ Removed *setComparator(..)* method. See details in https://jira.springsource.org
 
 Changed the default response type from *HttpStatus* to *org.springframework.http.ResponseEntity* for more flexibility
 
-###TCP ip_connection_seq Header Removed (Milestone 3)
+###TCP ip_connection_seq Header Removed
 
 Previously, this header (IpHeaders.CONNECTION_SEQ) was deprecated in favor of the standard sequenceNumber header, enabled by setting applySequence on the connection factory.
 
@@ -74,7 +74,7 @@ See https://jira.springsource.org/browse/INT-1141
 
 For performance reasons the LoadBalancingStrategy interface has been changed such that the getHandlers() method now returns a `Set` instead of a `List`.
 
-###Delayer's changes (Milestone 3)
+###Delayer changes
 
 Now **delayer** has ability to reschedule persisted Messages after the application restart. It caused such changes:
 * **id** attribute of `<delayer>` element is required. It is used with suffix '.messageGroupId' as Message Group identificator to store delayed Messages in the `MessageGroupStore`
@@ -82,7 +82,7 @@ Now **delayer** has ability to reschedule persisted Messages after the applicati
 * **wait-for-tasks-to-complete-on-shutdown** was remove, as it is a property of provided `ThreadPoolTaskScheduler`
 * added JMX support for `DelayHandler` to control rescheduling of delayed persisted Messages at runtime
 
-###Gateway timeout changes (Milestone 3)
+###Gateway timeout changes
 
 Previously, the default timeouts (request/reply) on an annotated @Gateway method overrode the defaults configured
 in, say, XML. This behavior was unexpected. 
@@ -104,9 +104,9 @@ the default. With this release, the default is now Long.MIN_VALUE, and this valu
 This could be considered a breaking change for users that happened to use Long.MIN_VALUE in the annotation to explicitly override a default and use infinity. From this release forward, to revert to the old functionality, explicitly set the timeout on the annotation to some other negative value (e.g. -1).
 
 
-###TCP Outbound Adapter Changes (Milestone 4)
+###TCP Outbound Adapter Changes
 
-Placeholder - see INT-2704 Pull Request
+Previously, errors sending messages to the TCP outbound adapter resulted in an ERROR log, but no exception was thrown. Starting with 2.2, a `MessageHandlingException` is thrown.
 
 ###&lt;transactional&gt; & &lt;advice-chain&gt; for &lt;delayer&gt; (Milestone 4)
 The `<delayer>` can be enriched with mutually exclusive sub-elements `<transactional>`and 
@@ -118,7 +118,7 @@ Thread of scheduled task.
 Placeholder - see INT-2524
 
 
-###JDBC Message Store Changes - Milestone 
+###JDBC Message Store Changes
 
 Placeholder - document schema changes
 
