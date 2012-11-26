@@ -70,7 +70,9 @@ This header has now been removed; users relying on it should set applySequence a
 
 ###Changes to LoadBalancingStrategy
 
-TBS
+See https://jira.springsource.org/browse/INT-1141
+
+For performance reasons the LoadBalancingStrategy interface has been changed such that the getHandlers() method now returns a `Set` instead of a `List`.
 
 ###Delayer's changes (Milestone 3)
 
