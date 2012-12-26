@@ -150,3 +150,8 @@ This is because the default `SimpleMessageConverter` used by the inbound adapter
 If you are using this pattern, the simplest work around is to add a text content type to the transformer in the sending application; for example:
 
 `<object-to-json-transformer ... content-type="text/x-json"/>`
+
+
+###FTP/SFTP Gateways
+
+Previously, filters (such as filename-pattern) were ignored on FTP and SFTP outbound gateways, except when used with the `ls` command. With 2.2, an exception is now thrown if a filter is configured for a gateway used with the `get`, `mget` and `rm` commands.
