@@ -17,3 +17,11 @@ For removing empty groups purpose there is need to configure a `MessageGroupStor
 
 In additional to achieve better robustness and flexibility was introduced an `empty-group-min-timeout` attribute for the `<aggregator>` and the `<resequencer>`. If you wish to run empty group deletion on a longer 
 schedule than expiring partial groups, set this property. Empty groups will then not be removed from the `MessageStore` until they have not been modified for at least this number of milliseconds.
+
+## XML Module
+
+### Removed xpath-selector
+
+In prior versions of Spring Integration the functionality of the XPath Filter was configured using the **xpath-selector** element. However, in order to provide a more consistent behavior within the Spring Integration Framework, the **xpath-selector** element has been removed.
+
+Please use the **xpath-filter** instead. It provides the same set of functionality. In fact it still uses the same **MessageSelectors** internally.
