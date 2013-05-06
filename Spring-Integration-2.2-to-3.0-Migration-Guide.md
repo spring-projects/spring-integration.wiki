@@ -25,3 +25,8 @@ schedule than expiring partial groups, set this property. Empty groups will then
 In prior versions of Spring Integration the functionality of the XPath Filter was configured using the **xpath-selector** element. However, in order to provide a more consistent behavior within the Spring Integration Framework, the **xpath-selector** element has been removed.
 
 Please use the **xpath-filter** instead. It provides the same set of functionality. In fact it still uses the same **MessageSelectors** internally.
+
+##JSON Transformers
+
+A new abstraction for JSON conversion has been introduced: `JsonObjectMapper`. Implementations for Jackson 1.x and Jackson 2 are currently provided (`JacksonJsonObjectMapper` and `Jackson2JsonObjectMapper` 	
+resp.), with the version being determined by presence on the classpath. Usage of Jackson 1.x `ObjectMapper` for `<object-to-json-transformer>` and `<json-to-object-transformer>` is still supported, but it is **deprecated** and will be removed in future releases. `JsonInboundMessageMapper` and `JsonOutboundMessageMapper` have been changed to use new JSON strategy too.
