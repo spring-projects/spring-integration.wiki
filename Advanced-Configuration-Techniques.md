@@ -1,1 +1,1 @@
-[[Enriching Headers Using Gateways]]
+[[Advanced Configuration - Header Enricher]]
