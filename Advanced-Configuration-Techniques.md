@@ -1,1 +1,1 @@
-[[Advanced Configuration - Header Enricher]]
+[[Header Enricher Advanced Configuration]]
