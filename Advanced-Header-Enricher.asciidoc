@@ -19,14 +19,19 @@ However, it can be done entirely with configuration...
 
 ------
 <int:header-enricher input-channel="publishingChannel" output-channel="outputConsole">
-	<int:header name="status" expression="@statusFlow.exchange(#root).payload['STATUS']" />
+	<int:header name="status" expression="@statusFlow.exchange(#root).payload['STATUS']" />     <1> <4>
 </int:header-enricher>
 		 		 
-<int:gateway id="statusFlow" default-request-channel="getStatusForDeal" />
+<int:gateway id="statusFlow" default-request-channel="getStatusForDeal" />                          <2>
 		 		 
 <int:chain input-channel="getStatusForDeal">
 	<int:transformer expression="payload.dealId" />
 	<jdbc:outbound-gateway query="select status from trade_details where dealId = :payload"
-		data-source="dataSource" />
+		data-source="dataSource" />                                                         <3>
 </int:chain>
 ------
+
+<1> This expression passes the current message (`#root`) to the the `statusFlow` gateway. Since there is no `service-interface` attribute on the gateway, a `RequestReplyExchanger` is used, with the method `exchange` which receives and returns a `Message<?>`.
+<2> The gateway forwards the message to the `getStatusForDeal` channel which is the input channel to a `<chain/>`. There, the payload is transformed to a field `dealId` which is then used to perform a database lookup.
+<3> Since the chain has no output-channel, the result (a message with a payload that is a map of columns/values) is returned to the gateway, which returns it as the result of the partial expression.
+<4> Finally, the 'STATUS' column value is retrieved from the result and the 'status' header is set to this value.
