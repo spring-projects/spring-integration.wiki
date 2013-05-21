@@ -1,1 +1,32 @@
 This technique can be used to supply values for headers from sub-flows, much like an enricher can enhance a payload.
+
+Consider the following:
+
+------
+<int:header-enricher input-channel="input" output-channel="output">
+    <int:header name="foo" expression="@fooGetter.calculateFoo(payload)" />
+</int:header-enricher>
+
+<bean id="fooGetter" class="foo.FooGetter" />
+------
+
+The expression invokes the `calculateFoo()` method, passing in the `payload`, and the result becomes the value of header 'foo'.
+
+Now, if all we need to do is use some field of the payload to perform a database lookup, using the above technique, we'd have to write some Java code, perhaps invoking a `JdbcTemplate` to do the lookup.
+
+However, it can be done entirely with configuration...
+
+
+------
+<int:header-enricher input-channel="publishingChannel" output-channel="outputConsole">
+	<int:header name="status" expression="@statusFlow.exchange(#root).payload['STATUS']" />
+</int:header-enricher>
+		 		 
+<int:gateway id="statusFlow" default-request-channel="getStatusForDeal" />
+		 		 
+<int:chain input-channel="getStatusForDeal">
+	<int:transformer expression="payload.dealId" />
+	<jdbc:outbound-gateway query="select status from trade_details where dealId = :payload"
+		data-source="dataSource" />
+</int:chain>
+------
