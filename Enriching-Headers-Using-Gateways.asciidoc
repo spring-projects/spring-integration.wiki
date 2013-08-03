@@ -18,7 +18,7 @@ However, it can be done entirely with configuration...
 
 
 ------
-<int:header-enricher input-channel="publishingChannel" output-channel="outputConsole">
+<int:header-enricher input-channel="input" output-channel="output">                                 <5>
 	<int:header name="status" expression="@statusFlow.exchange(#root).payload['STATUS']" />     <1> <4>
 </int:header-enricher>
 		 		 
@@ -35,3 +35,4 @@ However, it can be done entirely with configuration...
 <2> The gateway forwards the message to the `getStatusForDeal` channel which is the input channel to a `<chain/>`. There, the payload is transformed to a field `dealId` which is then used to perform a database lookup.
 <3> Since the chain has no output-channel, the result (a message with a payload that is a map of columns/values) is returned to the gateway, which returns it as the result of the partial expression.
 <4> Finally, the 'STATUS' column value is retrieved from the result and the 'status' header is set to this value.
+<5> The message sent to channel `output` has the original payload and a header `status` containing the value.
