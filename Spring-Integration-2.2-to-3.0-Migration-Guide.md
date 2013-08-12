@@ -30,3 +30,8 @@ Please use the **xpath-filter** instead. It provides the same set of functionali
 
 A new abstraction for JSON conversion has been introduced: `JsonObjectMapper`. Implementations for Jackson 1.x and Jackson 2 are currently provided (`JacksonJsonObjectMapper` and `Jackson2JsonObjectMapper` 	
 resp.), with the version being determined by presence on the classpath. Usage of Jackson 1.x `ObjectMapper` for `<object-to-json-transformer>` and `<json-to-object-transformer>` is still supported, but it is **deprecated** and will be removed in future releases. `JsonInboundMessageMapper` and `JsonOutboundMessageMapper` have been changed to use new JSON strategy too.
+`JsonInboundMessageMapper` now requires an implementation of `JsonInboundMessageMapper.JsonMessageParser` as one of constructor arguments. `JacksonJsonMessageParser` and `Jackson2JsonMessageParser` implementations are provided out of the box.
+
+##Core module packages refactoring
+
+To avoid packages tangle and classes cycling there were introduced new packages: `org.springframework.integration.support.context` and `org.springframework.integration.support.json`. The `NamedComponent` class and JSON infrustruscture classes (e.g. `JsonObjectMapper` abstraction) were moved to new packages respectively.
