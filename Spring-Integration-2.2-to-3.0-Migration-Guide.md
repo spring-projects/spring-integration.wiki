@@ -35,3 +35,7 @@ resp.), with the version being determined by presence on the classpath. Usage of
 ##Core module packages refactoring
 
 To avoid packages tangle and classes cycling there were introduced new packages: `org.springframework.integration.support.context` and `org.springframework.integration.support.json`. The `NamedComponent` class and JSON infrustruscture classes (e.g. `JsonObjectMapper` abstraction) were moved to new packages respectively.
+
+##FTP, SFTP, and FTPS Session Caching
+
+Sessions are no longer cached by default; see the `What's New?` section of the reference manual.
