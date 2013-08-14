@@ -42,6 +42,9 @@ git checkout master
 // perform a fast-forward merge from the local tracking branch
 git merge INT-123 --ff-only
 
+// verify that the commit log is linear (the --ff-only should prevent non-linear merges)
+git log --graph --pretty=oneline
+
 // push to your own fork's master
 git push origin master
 
