@@ -38,4 +38,4 @@ To avoid packages tangle and classes cycling there were introduced new packages:
 
 ##FTP, SFTP, and FTPS Session Caching
 
-Sessions are no longer cached by default; see the `What's New?` section of the reference manual.
+Sessions are no longer cached by default; the `cache-sessions` attribute is no longer available on these endpoints; see the `What's New?` section of the reference manual.
