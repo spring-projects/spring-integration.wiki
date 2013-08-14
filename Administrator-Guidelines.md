@@ -31,12 +31,26 @@ git log -p --check
 // 3 in this case (HEAD~3) being an example number of commits to squash.
 git rebase -i HEAD~3
 
+// Polish the comment if necessary during the interactive rebase
+
 // Do a full build
 ./gradlew build
 
 // go back to the local master
 git checkout master
 
+// perform a fast-forward merge from the local tracking branch
+git merge INT-123 --ff-only
+
+// push to your own fork's master
+git push origin master
+
+// push to THE upstream master
+git push upstream master
+```
+Sometimes, if there are a number of commits on a topic branch and it is desirable to keep them separate, then use a non-fast-forward merge instead.
+
+```
 // merge the local tracking branch into master with a comment having this format (and no fast-forward)
 git merge -m "Merge pull request #99 from johndoe/INT-123" --log --no-ff INT-123
 
