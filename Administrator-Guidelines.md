@@ -51,7 +51,12 @@ git push origin master
 // push to THE upstream master
 git push upstream master
 ```
-Sometimes, if there are a number of commits on a topic branch and it is desirable to keep them separate, then use a non-fast-forward merge instead.
+
+To avoid accidental merge commits, you can configure git to always use fast-forward on master...
+
+    git config branch.master.mergeoptions "--ff-only"
+
+Sometimes, however, if there are a number of commits on a topic branch and it is desirable to keep them separate, then use a non-fast-forward merge instead.
 
 ```
 // merge the local tracking branch into master with a comment having this format (and no fast-forward)
