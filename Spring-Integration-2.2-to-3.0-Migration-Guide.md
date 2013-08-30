@@ -39,3 +39,10 @@ To avoid packages tangle and classes cycling there were introduced new packages:
 ##FTP, SFTP, and FTPS Session Caching
 
 Sessions are no longer cached by default; the `cache-sessions` attribute is no longer available on these endpoints; see the `What's New?` section of the reference manual.
+
+
+##Inbound HTTP Header Mapping
+
+Previously, the `if-modified-since` header was incorrectly mapped as a String representation of a Date instead of a long; also `if-unmodified-since' header (inbound) contained the wrong value (`if-modified-since`).
+
+If your application uses the `if-modified-since` header, please be aware of the format change.
