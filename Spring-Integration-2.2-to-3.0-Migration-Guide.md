@@ -43,6 +43,6 @@ Sessions are no longer cached by default; the `cache-sessions` attribute is no l
 
 ##Inbound HTTP Header Mapping
 
-Previously, the `if-modified-since` header was incorrectly mapped as a String representation of a Date instead of a long; also `if-unmodified-since' header (inbound) contained the wrong value (`if-modified-since`).
+Previously, the `if-modified-since` header was incorrectly mapped as a String representation of a Date instead of a long; also `if-unmodified-since` header (inbound) contained the wrong value (from `if-modified-since`).
 
 If your application uses the `if-modified-since` header, please be aware of the format change.
