@@ -46,3 +46,9 @@ Sessions are no longer cached by default; the `cache-sessions` attribute is no l
 Previously, the `if-modified-since` header was incorrectly mapped as a String representation of a Date instead of a long; also `if-unmodified-since` header (inbound) contained the wrong value (from `if-modified-since`).
 
 If your application uses the `if-modified-since` header, please be aware of the format change.
+
+##JDBC MessageStore
+
+In *Spring Integration 2.2* the [JDBC MessageStore](http://static.springsource.org/spring-integration/reference/html/jdbc.html#jdbc-message-store) did not correctly execute the queries when using *[Regions](http://static.springsource.org/spring-integration/reference/html/jdbc.html#d4e6453)*. In order to fix the issue, the **REGION** column was added to the *INT_GROUP_TO_MESSAGE* table. Furthermore, the **REGION** column is now part of the primary key. With *Spring Integration 3.0*, the queries will now always use the *GROUP_KEY* AND the *REGION*.
+
+Therefore, please verify that the table structure used for your JDBC MessageStore is updated. In the *spring-integration-jdbc* JAR file you will find updated DDL scripts in the *org.springframework.integration.jdbc* package. For further information, please see chapter [17.4.3 Initializing the Database](http://static.springsource.org/spring-integration/reference/html/jdbc.html#d4e6447) of the reference guide.
