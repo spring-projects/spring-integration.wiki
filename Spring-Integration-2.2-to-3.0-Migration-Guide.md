@@ -47,7 +47,7 @@ Previously, the `if-modified-since` header was incorrectly mapped as a String re
 
 If your application uses the `if-modified-since` header, please be aware of the format change.
 
-##JDBC MessageStore
+##JdbcMessageStore
 
 In *Spring Integration 2.2* the [JDBC MessageStore](http://static.springsource.org/spring-integration/reference/html/jdbc.html#jdbc-message-store) did not correctly execute the queries when using *[Regions](http://static.springsource.org/spring-integration/reference/html/jdbc.html#d4e6453)*. In order to fix the issue, the **REGION** column was added to the *INT_GROUP_TO_MESSAGE* table. Furthermore, the **REGION** column is now part of the primary key. With *Spring Integration 3.0*, the queries will now always use the *GROUP_KEY* AND the *REGION*.
 
