@@ -56,7 +56,7 @@ To avoid accidental merge commits, you can configure git to always use fast-forw
 
     git config branch.master.mergeoptions "--ff-only"
 
-Sometimes, however, if there are a number of commits on a topic branch and it is desirable to keep them separate, then use a non-fast-forward merge instead.
+Sometimes, however, if there are a number of commits on a topic branch and it is desirable to keep them separate, then use a non-fast-forward merge instead (but you will have to remove the `mergeoptions` above).
 
 ```
 // merge the local tracking branch into master with a comment having this format (and no fast-forward)
