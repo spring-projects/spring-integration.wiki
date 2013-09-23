@@ -56,3 +56,8 @@ Therefore, please verify that the table structure used for your *JDBC Message St
 ## Stored Procedure Adapters
 
 Previously, the `row-mapper` attribute of `<int-jdbc:returning-resultset/>` supported only fully qualified class name. To provide more flexibility and to allow `RowMapper` configure as a generic bean this attribute was converted to bean reference. Note, for backward compatibility, `row-mapper` attribute continues to support class name.
+
+
+## RequestHandlerRetryAdvice
+
+Previously, during retry, any business exception thrown by the handler was wrapped in a `MessagingException`. This precluded the use of conditional exception retries because the classifier would look at the `MessagingException` not the underlying exception. With this release, the retry now gets the underlying business exception instead. If you currently have a retry advice that is configured for conditional exception retries, you may need to adjust the configuration to reflect this change.
