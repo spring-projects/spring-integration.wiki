@@ -73,3 +73,40 @@ git push upstream master
 ```
 
 After the branch has been merged, **if** that branch did require rebasing master, then it will not be automatically closed within github. If that's the case, manually close the PR in github, optionally including a comment. GitHub will close the PR if no rebase was required, but you should check the PR list anyway.
+
+### Common Questions
+1. What if my push to upstream master fails after I've merged the branch into my local master?
+  This can occur if someone else has pushed another PR to the upstream master after your last rebase on the branch.  
+*The solution is as follows:*
+```
+// Update your master branch
+git fetch --all
+
+//Reset the index and working tree to remote. 
+git reset --hard upstream/master
+
+// Go back to your branch
+git checkout INT-123
+
+// Rebase the branch to include all changes
+git rebase master
+
+// Do a full build
+./gradlew build
+
+// go back to the local master
+git checkout master
+
+// perform a fast-forward merge from the local tracking branch
+git merge INT-123 --ff-only
+
+// verify that the commit log is linear (the --ff-only should prevent non-linear merges)
+git log --graph --pretty=oneline
+
+// push to your own fork's master
+git push origin master
+
+// push to THE upstream master
+git push upstream master
+```
+**Warning:** Any changes to tracked files in the local master since &lt;commit&gt; are discarded.
