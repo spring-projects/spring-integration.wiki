@@ -61,3 +61,7 @@ Previously, the `row-mapper` attribute of `<int-jdbc:returning-resultset/>` supp
 ## RequestHandlerRetryAdvice
 
 Previously, during retry, any business exception thrown by the handler was wrapped in a `MessagingException`. This precluded the use of conditional exception retries because the classifier would look at the `MessagingException` not the underlying exception. With this release, the retry now gets the underlying business exception instead. If you currently have a retry advice that is configured for conditional exception retries, you may need to adjust the configuration to reflect this change.
+
+## HTTP Request Mapping
+
+The HTTP module now provides powerful Request Mapping support for Inbound Endpoints. Class `UriPathHandlerMapping` was replaced by `IntegrationRequestMappingHandlerMapping`, which is registered under the bean name **integrationRequestMappingHandlerMapping** in the application context. Upon parsing of the HTTP Inbound Endpoint, a new `IntegrationRequestMappingHandlerMapping` bean is either registered or an existing bean is being reused. To achieve flexible Request Mapping configuration, Spring Integration provides the `<request-mapping/>` sub-element for `<http:inbound-channel-adapter/>` and `<http:inbound-gateway/>`. Both HTTP Inbound Endpoints are now fully based on the Request Mapping infrastructure that was introduced with Spring MVC 3.1.
