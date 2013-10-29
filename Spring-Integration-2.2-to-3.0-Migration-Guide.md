@@ -65,3 +65,11 @@ Previously, during retry, any business exception thrown by the handler was wrapp
 ## HTTP Request Mapping
 
 The HTTP module now provides powerful Request Mapping support for Inbound Endpoints. Class `UriPathHandlerMapping` was replaced by `IntegrationRequestMappingHandlerMapping`, which is registered under the bean name **integrationRequestMappingHandlerMapping** in the application context. Upon parsing of the HTTP Inbound Endpoint, a new `IntegrationRequestMappingHandlerMapping` bean is either registered or an existing bean is being reused. To achieve flexible Request Mapping configuration, Spring Integration provides the `<request-mapping/>` sub-element for `<http:inbound-channel-adapter/>` and `<http:inbound-gateway/>`. Both HTTP Inbound Endpoints are now fully based on the Request Mapping infrastructure that was introduced with Spring MVC 3.1.
+
+## AbstractReplyProducingMessageHandler onInit() Method
+
+Previously, this method was declared `protected void onInit()` enabling subclasses to override it so they can participate in the endpoint initialization.
+
+However, this does not enforce subclasses to invoke `super.onInit()`, which is required to enable features such as the `<request-handler-advice-chain/>` on endpoints. At least one [Spring Integration Extension] project failed to do this. Starting with 3.0, this method is now `final` and subclasses cannot override it. To participate in bean initialization, subclasses must implement `doInit()` instead, which is invoked by the final `onInit()` method.
+
+[Spring Integration Extension]:https://github.com/spring-projects/spring-integration-extensions
