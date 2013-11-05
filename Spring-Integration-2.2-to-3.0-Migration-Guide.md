@@ -73,3 +73,7 @@ Previously, this method was declared `protected void onInit()` enabling subclass
 However, this does not enforce subclasses to invoke `super.onInit()`, which is required to enable features such as the `<request-handler-advice-chain/>` on endpoints. At least one [Spring Integration Extension] project failed to do this. Starting with 3.0, this method is now `final` and subclasses cannot override it. To participate in bean initialization, subclasses must implement `doInit()` instead, which is invoked by the final `onInit()` method.
 
 [Spring Integration Extension]:https://github.com/spring-projects/spring-integration-extensions
+
+## Twitter Inbound Channel Adapter Rate Limiting
+
+Previously, a hard-coded limit within the adapters was used to ensure the polling interval could not be less than 15 seconds. This is no longer the case and the poller configuration is applied directly. For mere information see: https://dev.twitter.com/docs/rate-limiting/1.1
