@@ -1,2 +1,2 @@
-[[Header Enricher Advanced Configuration]]
-[[TCP Socket Connection Techniques]]
+* [[Header Enricher Advanced Configuration]]
+* [[TCP Socket Connection Techniques]]
