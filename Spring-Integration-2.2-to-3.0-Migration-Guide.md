@@ -11,11 +11,13 @@ Spring Integration no longer falls back to the `BeanFactory`'s `ConversionServic
 
 ##Aggregator & Resequencer
 
-`<aggregator>` no longer iterates over message groups in the `AggregatingMessageHandler#setExpireGroupsUponCompletion` to remove complete groups. It could lead to an overload on application start up with a big persistent `MessageStore`. The similar logic is present on the `AbstractCorrelatingMessageHandler#forceComplete`, when expiring of message groups removes empty groups as well. An empty group is comlete too, as for `<aggregator>`, and for `<resequencer>`: on each 'release' the group is marked as 'comlete' and relased messages is removed from the group. 
+`<aggregator>` no longer iterates over message groups in the `AggregatingMessageHandler#setExpireGroupsUponCompletion` to remove complete groups. It could lead to an overload on application start up when there wer a large number of messages/groups in the`MessageStore`. Similar logic is present on the `AbstractCorrelatingMessageHandler#forceComplete`, when expiring message groups. 
 
-For removing empty groups purpose there is need to configure a `MessageGroupStoreReaper` for the `MessageStore` of the `<aggregator>` or the `<resequencer>`.
+For expiring groups and removing empty groups, you need to configure a `MessageGroupStoreReaper` for the `MessageStore` of the `<aggregator>` or the `<resequencer>`.
 
-In additional to achieve better robustness and flexibility was introduced an `empty-group-min-timeout` attribute for the `<aggregator>` and the `<resequencer>`. If you wish to run empty group deletion on a longer 
+Empty groups can be retained to detect (and possibly reject) late arriving messages.
+
+With this release, an `empty-group-min-timeout` attribute was introduced for the `<aggregator>` and the `<resequencer>`. If you wish to run empty group deletion on a longer 
 schedule than expiring partial groups, set this property. Empty groups will then not be removed from the `MessageStore` until they have not been modified for at least this number of milliseconds.
 
 ## XML Module
