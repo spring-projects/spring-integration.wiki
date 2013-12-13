@@ -4,16 +4,16 @@ This interface is now an inner interface of MessageGroupStore; everything remain
 
 ##integrationConversionService
 
-Spring Integration no longer falls back to the `BeanFactory`'s `ConversionService`, however there is still falling back to the creation of `DefaultConversionService` where it is appropriate, if there is no registered **integrationConversionService** bean. If there is really a reason to use `conversionService` as `integrationConversionService`, it's just enough to add one more line to the Application Context:
+Spring Integration no longer falls back to the `BeanFactory`'s `ConversionService`, however there is still falling back to the creation of `DefaultConversionService` where it is appropriate, if there is no registered **integrationConversionService** bean. If there is really a reason to use `conversionService` as `integrationConversionService`, simply add the following to the Application Context:
 
     <alias name="conversionService" alias="integrationConversionService"/>
 
 
 ##Aggregator & Resequencer
 
-`<aggregator>` no longer iterates over message groups in the `AggregatingMessageHandler#setExpireGroupsUponCompletion` to remove complete groups. It could lead to an overload on application start up when there wer a large number of messages/groups in the`MessageStore`. Similar logic is present on the `AbstractCorrelatingMessageHandler#forceComplete`, when expiring message groups. 
+The `<aggregator>` no longer iterates over message groups in the `AggregatingMessageHandler#setExpireGroupsUponCompletion` to remove complete groups. It could lead to an overload on application start up when there wer a large number of messages/groups in the`MessageStore`. Similar logic is present on the `AbstractCorrelatingMessageHandler#forceComplete`, when expiring message groups. 
 
-For expiring groups and removing empty groups, you need to configure a `MessageGroupStoreReaper` for the `MessageStore` of the `<aggregator>` or the `<resequencer>`.
+For expiring groups and removing empty groups, you need to configure a `MessageGroupStoreReaper` for the `MessageStore` used by the `<aggregator>` or the `<resequencer>`.
 
 Empty groups can be retained to detect (and possibly reject) late arriving messages.
 
@@ -57,7 +57,7 @@ Therefore, please verify that the table structure used for your *JDBC Message St
 
 ## Stored Procedure Adapters
 
-Previously, the `row-mapper` attribute of `<int-jdbc:returning-resultset/>` supported only fully qualified class name. To provide more flexibility and to allow `RowMapper` configure as a generic bean this attribute was converted to bean reference. Note, for backward compatibility, `row-mapper` attribute continues to support class name.
+Previously, the `row-mapper` attribute of `<int-jdbc:returning-resultset/>` supported only a fully qualified class name. To provide more flexibility and to allow a `RowMapper` to be configured as a generic bean, this attribute was converted to bean reference. Note, for backward compatibility, the `row-mapper` attribute continues to support class name.
 
 
 ## RequestHandlerRetryAdvice
