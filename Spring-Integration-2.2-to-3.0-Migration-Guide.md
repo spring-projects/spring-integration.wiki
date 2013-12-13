@@ -82,11 +82,11 @@ Previously, a hard-coded limit within the adapters was used to ensure the pollin
 
 ## Removed Deprecations from prevoious versions
 
-There were some set of old deprecations, which have been removed in 3.0 release:
+Several deprecations from earlier releases have been removed in the 3.0 release:
 * **Routers' configuration `channel-resolver` attribute** - in favor of using SpEL via `expression` attribute
 * **Channels' configuration `dispatcher` attribute** - in favor of using `dispatcher` sub-element
 * **Method `StoredProcExecutor#setFunction`** - in favor of using `StoredProcExecutor#setIsFunction`
 * **Methods of `StoredProcMessageHandler` and `StoredProcOutboundGateway`** - which had been moved to `StoredProcExecutor` before
 * **Constructors of `StoredProcMessageHandler`, `StoredProcOutboundGateway` and `StoredProcPollingChannelAdapter` with parameters `dataSource` and `storedProcedureName`** - in favor of using constructor with parameter `storedProcExecutor`, respectively
 * **Constants `XmppHeaders` `CHAT_TO` and `CHAT_THREAD_ID`** - in favor of using `TO` and `THREAD`, respectively
-* **Method `AbstractXmppConnectionAwareEndpoint#setRequestChannel`** - in favor of using `setOutputChannel` method
+* **Method `AbstractXmppConnectionAwareEndpoint#setRequestChannel`** - in favor of using the `setOutputChannel` method
