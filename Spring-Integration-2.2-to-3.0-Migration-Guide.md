@@ -43,11 +43,13 @@ To avoid packages tangle and classes cycling there were introduced new packages:
 Sessions are no longer cached by default; the `cache-sessions` attribute is no longer available on these endpoints; see the `What's New?` section of the reference manual.
 
 
-##Inbound HTTP Header Mapping
+##HTTP Header Mapping
 
 Previously, the `if-modified-since` header was incorrectly mapped as a String representation of a Date instead of a long; also `if-unmodified-since` header (inbound) contained the wrong value (from `if-modified-since`).
 
 If your application uses the `if-modified-since` header, please be aware of the format change.
+
+Previously, the `connection` header was not mapped to the Response Headers automatically. Now it is one of standard headers, which are transferred as is between `MessageHeaders` and HTTP Request and Response. With that now you can say `Connection: close` in any place of the HTTP downstream integration flow.  
 
 ##JdbcMessageStore
 
@@ -80,7 +82,7 @@ However, this does not enforce subclasses to invoke `super.onInit()`, which is r
 
 Previously, a hard-coded limit within the adapters was used to ensure the polling interval could not be less than 15 seconds. This is no longer the case and the poller configuration is applied directly. For mere information see: https://dev.twitter.com/docs/rate-limiting/1.1
 
-## Removed Deprecations from prevoious versions
+## Removed Deprecations from previous versions
 
 Several deprecations from earlier releases have been removed in the 3.0 release:
 * **Routers' configuration `channel-resolver` attribute** - in favor of using SpEL via `expression` attribute
