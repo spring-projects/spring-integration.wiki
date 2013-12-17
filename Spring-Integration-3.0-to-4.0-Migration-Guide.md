@@ -17,12 +17,6 @@ from `org.springframework.integration` to `org.springframework.messaging`:
 * `MessagingException`
 * `MessageDeliveryException`
 
-from `org.springframework.integration.channel` to `org.springframework.messaging.support`:
-
-* `AbstractMessageChannel`
-* `AbsractSubscribableChannel`
-* `ChannelInterceptor`
-
 from `org.springframework.integration.core` to `org.springframework.messaging`:
 
 * `MessageHandler`
