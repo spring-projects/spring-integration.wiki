@@ -29,5 +29,8 @@ from `org.springframework.integration.channel.interceptor` to `org.springframewo
 
 * `ChannelInterceptorAdapter`
 
+from `org.springframework.integration.message` to `org.springframework.messaging.support`:
 
+* `ErrorMessage`
+* `GenericMessage`
 ...
