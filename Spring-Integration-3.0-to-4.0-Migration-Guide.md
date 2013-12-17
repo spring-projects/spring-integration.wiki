@@ -16,7 +16,6 @@ from `org.springframework.integration` to `org.springframework.messaging`:
 * `SubscribableChannel`
 * `MessagingException`
 * `MessageDeliveryException`
-* `MessageHandlingException`
 
 from `org.springframework.integration.channel` to `org.springframework.messaging.support`:
 
