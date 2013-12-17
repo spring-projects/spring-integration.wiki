@@ -37,4 +37,5 @@ from `org.springframework.integration.message` to `org.springframework.messaging
 
 * `ErrorMessage`
 * `GenericMessage`
+
 ...
