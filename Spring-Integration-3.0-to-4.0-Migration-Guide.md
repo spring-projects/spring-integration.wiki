@@ -14,7 +14,6 @@ from `org.springframework.integration` to `org.springframework.messaging`:
 * `MessageHeaders`
 * `PollableChannel`
 * `SubscribableChannel`
-
 * `MessagingException`
 * `MessageDeliveryException`
 * `MessageHandlingException`
