@@ -24,6 +24,10 @@ from `org.springframework.integration.channel` to `org.springframework.messaging
 * `AbsractSubscribableChannel`
 * `ChannelInterceptor`
 
+from `org.springframework.integration.core` to `org.springframework.messaging`:
+
+* `MessageHandler`
+
 from `org.springframework.integration.channel.interceptor` to `org.springframework.messaging.support`:
 
 * `ChannelInterceptorAdapter`
