@@ -27,6 +27,7 @@ from `org.springframework.integration.channel` to `org.springframework.messaging
 from `org.springframework.integration.core` to `org.springframework.messaging`:
 
 * `MessageHandler`
+* `MessagePostProcessor`
 
 from `org.springframework.integration.channel.interceptor` to `org.springframework.messaging.support`:
 
