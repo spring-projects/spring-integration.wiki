@@ -6,4 +6,5 @@ Welcome to the spring-integration wiki!
 * [[Spring Integration 2.0 to 2.1 Migration Guide]]
 * [[Spring Integration 2.1 to 2.2 Migration Guide]]
 * [[Spring Integration 2.2 to 3.0 Migration Guide]]
+* [[Spring Integration 3.0 to 4.0 Migration Guide]]
 * [[Advanced Configuration Techniques]]
