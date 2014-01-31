@@ -32,4 +32,13 @@ from `org.springframework.integration.message` to `org.springframework.messaging
 * `ErrorMessage`
 * `GenericMessage`
 
-...
+##Spring Integration Global Properties
+
+Spring Integration starting with *version 3.0* introduced global options, which can be changed using `META-INF/integration.properties` file or `integrationGlobalProperties` bean. Since *version 4.0* those properties have been enriched with `spring.integraton.` prefix. Here is a list of all supported global options with their default values:
+```
+spring.integraton.channels.autoCreate=true
+spring.integraton.channels.maxUnicastSubscribers=0x7fffffff
+spring.integraton.channels.maxBroadcastSubscribers=0x7fffffff
+spring.integraton.taskScheduler.poolSize=10
+spring.integraton.messagingTemplate.throwExceptionOnLateReply=false
+```
