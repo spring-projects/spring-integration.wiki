@@ -42,3 +42,7 @@ spring.integraton.channels.maxBroadcastSubscribers=0x7fffffff
 spring.integraton.taskScheduler.poolSize=10
 spring.integraton.messagingTemplate.throwExceptionOnLateReply=false
 ```
+
+## JSON transformers
+
+The backward compatibility for `object-mapper` option of the `<object-to-json-transformer/>` and `<json-to-object-transformer/>` components has beed removed. Now they support only reference to the `org.springframework.integration.support.json.JsonObjectMapper` impementation.
