@@ -32,6 +32,8 @@ from `org.springframework.integration.message` to `org.springframework.messaging
 * `ErrorMessage`
 * `GenericMessage`
 
+In addition, `MessageHeaders` properties have been moved to `MessageHeaderAccessor` (for common spring-messaging headers) and `IntegrationMessageHeaderAccessor` (for Spring Integration headers). Message header accessors provide convenient typed accessor methods for these headers.
+
 ##Spring Integration Global Properties
 
 Spring Integration starting with *version 3.0* introduced global options, which can be changed using `META-INF/integration.properties` file or `integrationGlobalProperties` bean. Since *version 4.0* those properties have been enriched with `spring.integraton.` prefix. Here is a list of all supported global options with their default values:
