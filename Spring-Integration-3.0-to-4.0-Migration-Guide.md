@@ -48,3 +48,16 @@ spring.integraton.messagingTemplate.throwExceptionOnLateReply=false
 ## JSON transformers
 
 The backward compatibility for `object-mapper` option of the `<object-to-json-transformer/>` and `<json-to-object-transformer/>` components has beed removed. Now they support only reference to the `org.springframework.integration.support.json.JsonObjectMapper` impementation.
+
+
+## Global Channel Interceptors
+
+Previously, there were some issues with the timing of applying global channel interceptors to channels. In particular, with interceptors that referenced channels themselves (such as `WireTap`), the channel was never a candidate for interception themselves (by any interceptor); secondly, these channels could not be implicitly declared (as the `input-channel` on some consumer).
+
+Interceptors are now applied immediately after all beans have been instantiated, solving both these problems.
+
+One side effect of this is that interceptors that reference channels will likely intercept their own channel(s). While framework interceptors (such as `WireTap`) have runtime protection to avoid invoking the interceptor a second time, custom user interceptors may not.
+
+With this release, a new interface `VetoCapableIntercepter` allows an interceptor to veto the interception on a particular channel. The wire tap uses this to prevent it's output channel being intercepted by itself.
+
+Users should be aware of this behavior change and update their configuration and/or `ChannelInterceptor`s accordingly.
