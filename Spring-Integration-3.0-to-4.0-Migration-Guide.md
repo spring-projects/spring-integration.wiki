@@ -32,6 +32,10 @@ from `org.springframework.integration.message` to `org.springframework.messaging
 * `ErrorMessage`
 * `GenericMessage`
 
+from `org.springframework.integration.support.channel` to `org.springframework.messaging.core`:
+
+* `ChannelResolver` (and renamed to `DestinationResolver`)
+
 In addition, `MessageHeaders` constanct have been moved to `MessageHeaderAccessor` (for common spring-messaging headers, e.g `ID`) and `IntegrationMessageHeaderAccessor` (for Spring Integration headers, e.g. `SEQUENCE_SIZE`). Message header accessors provide convenient typed accessor methods for these headers.
 
 ##Spring Integration Global Properties
