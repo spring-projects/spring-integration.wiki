@@ -66,3 +66,11 @@ One side effect of this is that interceptors that reference channels will likely
 With this release, a new interface `VetoCapableIntercepter` allows an interceptor to veto the interception on a particular channel. The wire tap uses this to prevent it's output channel being intercepted by itself.
 
 Users should be aware of this behavior change and update their configuration and/or `ChannelInterceptor`s accordingly.
+
+## JDBC Channel Message Store
+
+Since `<priority-queue>` supports the `message-store` option the new `PriorityCapableChannelMessageStore` has been introduced. One of the implementations is `JdbcChannelMessageStore`. With that the new `MESSAGE_PRIORITY` column is added to the `INT_CHANNEL_MESSAGE`. In addition, to have more robust sequential message polling, one more `MESSAGE_SEQUENCE` column is added, too. The sequence value is provided by vendor specific `indentity` feature. 
+
+Check the SQL scripts for your RDBMS in the package `org.springframework.integration.jdbc.store.channel` of `spring-integration-jdbc-4.0.RELEASE.jar`. And be sure to use correct `ChannelMessageStoreQueryProvider` implementation for `JdbcChannelMessageStore`.
+
+If Spring Integration doesn't provide SQL-scripts and `ChannelMessageStoreQueryProvider` implementation for some vendors, let us know via [JIRA](https://jira.spring.io/browse/INT) or contributions [welcome!](https://github.com/spring-projects/spring-integration/blob/master/CONTRIBUTING.md).
