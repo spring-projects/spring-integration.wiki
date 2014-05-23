@@ -37,7 +37,7 @@ from `org.springframework.integration.support.channel` to `org.springframework.m
 * `ChannelResolver` - now a Generic-typed `DestinationResolver<MessageChannel>`
  * The `resolveChannelName()` method is also renamed to `resolvedDestination()`
 
-In addition, `MessageHeaders` constants have been moved to `MessageHeaderAccessor` (for common spring-messaging headers, e.g `ID`) and `IntegrationMessageHeaderAccessor` (for Spring Integration headers, e.g. `SEQUENCE_SIZE`). Message header accessors provide convenient typed accessor methods for these headers.
+In addition, `MessageHeaders` constants (for integration-specific headers, e.g CORRELATION_ID, SEQUENCE_SIZE) have been moved to `IntegrationMessageHeaderAccessor`. Message header accessors provide convenient typed accessor methods for these headers.
 
 ##Spring Integration Global Properties
 
