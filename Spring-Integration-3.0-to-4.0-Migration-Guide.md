@@ -74,3 +74,48 @@ Since `<priority-queue>` supports the `message-store` option the new `PriorityCa
 Check the SQL scripts for your RDBMS in the package `org.springframework.integration.jdbc.store.channel` of `spring-integration-jdbc-4.0.RELEASE.jar`. And be sure to use correct `ChannelMessageStoreQueryProvider` implementation for `JdbcChannelMessageStore`.
 
 If Spring Integration doesn't provide SQL-scripts and `ChannelMessageStoreQueryProvider` implementation for some vendors, let us know via [JIRA](https://jira.spring.io/browse/INT) or contributions [welcome!](https://github.com/spring-projects/spring-integration/blob/master/CONTRIBUTING.md).
+
+## MongoDB Message Store
+
+Since `MongoDbMessageStore` stores documents for messages with type information, e.g. 
+
+````json
+...
+   "payload" : {
+        "_class" : "org.springframework.integration.handler.DelayHandler$DelayedMessageWrapper",
+        "requestDate" : NumberLong(1402604538225),
+        "original" : {
+            "_class" : "org.springframework.integration.message.GenericMessage",
+            "payload" : {
+...
+````
+there will be some 'type mismatch' error after upgrade to Spring Integratio 4.0 from the store based on previous version of the Framework. That's because `GenericMessage` has been moved to the package `org.springframework.messaging.support`.
+
+The best way to overcome the issue to manually `UPDATE` all documents from messages collection to the new type:
+````json
+db.messages.update(
+	{},
+	{ $set: { _messageType : "org.springframework.messaging.support.GenericMessage" } 
+        },
+	{
+		multi: true
+	}
+)
+
+db.messages.update(
+	{'payload._class' : "org.springframework.integration.message.GenericMessage"},
+	{ $set: { 'payload._class' : "org.springframework.messaging.support.GenericMessage"} },
+	{
+		multi: true
+	}
+)
+
+db.messages.update(
+        {'payload._class' : "org.springframework.integration.handler.DelayHandler$DelayedMessageWrapper"},
+	{ $set: { 'payload.origin._class' : "org.springframework.messaging.support.GenericMessage"} },
+	{
+		multi: true
+	}
+)
+````
+Note: we can't add backward compatibility to read documents with old `org.springframework.integration.message.GenericMessage` type, because this class doesn't exist any more and we won't be able to convert BSON to `MongoDbMessageStore$MessageWrapper` object correctly.
