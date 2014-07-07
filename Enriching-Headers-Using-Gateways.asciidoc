@@ -1,6 +1,6 @@
 This technique can be used to supply values for headers from sub-flows, much like an enricher can enhance a payload.
 
-*Note:* This is now obsolete and only applies to version 2.2; since 3.0, the `<enricher/>` element [can now set headers as well as payload properties](http://docs.spring.io/spring-integration/reference/html/history.html#3.0-content-enricher-headers).
+*Note:* This is now obsolete and only applies to version 2.2; since 3.0, the `<enricher/>` element http://docs.spring.io/spring-integration/reference/html/history.html#3.0-content-enricher-headers[can now set headers as well as payload properties].
 
 Consider the following:
 
