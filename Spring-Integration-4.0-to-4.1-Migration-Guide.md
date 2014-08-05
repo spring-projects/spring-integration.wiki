@@ -5,4 +5,3 @@ The default `phase` of `SourcePollingChannelAdapterFactoryBean`, `AbstractPollin
 ##JMX
 
 - The `<int-jmx:mbean-exporter/>` no longer supports a `shutdown-executor` attribute.
-- The `SftpPersistentAcceptOnceFileListFilter` use `getFilename` instead of `getLongname`.
