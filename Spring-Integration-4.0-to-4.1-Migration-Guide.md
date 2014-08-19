@@ -6,3 +6,7 @@ The default `phase` of `SourcePollingChannelAdapterFactoryBean`, `AbstractPollin
 
 - The `<int-jmx:mbean-exporter/>` no longer supports a `shutdown-executor` attribute.
 - The `SftpPersistentAcceptOnceFileListFilter` use `getFilename` instead of `getLongname`.
+
+##HTTP
+
+- The `Content-Disposition` header is now mapped as standard one using `DefaultHttpHeaderMapper`. Previously it was mapped as `user-defined` with provided prefix, `X-` by default.
