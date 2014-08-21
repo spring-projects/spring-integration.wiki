@@ -8,7 +8,7 @@ Some API has been moved to the Spring Messaging module and deprecated in Spring 
 
 ##Removal of deprecated API
 
-* The `GatewayProxyFactoryBean` no longer provides `#method` (had presented a `methodName`) expression evaluation variable in favor of `#gatewayMethod`, which presents entire `Method` object.
+* The `GatewayProxyFactoryBean` no longer provides the `#method` expression evaluation variable (which contained the `Method` name)  in favor of `#gatewayMethod`, which provides access to the entire `Method` object.
 
 ##Inbound Endpoints Lifecycle Phase
 
