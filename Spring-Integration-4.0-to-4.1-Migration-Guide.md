@@ -6,6 +6,10 @@ Some API has been moved to the Spring Messaging module and deprecated in Spring 
 
 * `Payload`, `Header` and `Headers` annotations from the `org.springframework.integration.annotation` package to respective annotations in the `org.springframework.messaging.handler.annotation` package.
 
+##Removal of deprecated API
+
+* The `GatewayProxyFactoryBean` no longer provides `#method` (had presented a `methodName`) expression evaluation variable in favor of `#gatewayMethod`, which presents entire `Method` object.
+
 ##Inbound Endpoints Lifecycle Phase
 
 The default `phase` of `SourcePollingChannelAdapterFactoryBean`, `AbstractPollingEndpoint`, `MessageProducerSupport`, `JmsMessageDrivenEndpoint` has been changed to the `Integer.MAX_VALUE / 2` instead of `0` before. The bigger `phase` value means that component will be started later and stopped earlier, than those who has less value. Previously, the same `0` default value caused an issue when Consumer Endpoint might be stopped on application stop before Inbound Endpoint and the `"Dispatcher has no subscribers"` exception has been thrown. The similar issue we might have in a case, when Inbound Endpoint has been started before a Consumer Endpoint. Hence we ended up with losing messages issue.
