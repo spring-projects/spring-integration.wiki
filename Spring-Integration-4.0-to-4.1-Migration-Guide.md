@@ -6,9 +6,18 @@ Some API has been moved to the Spring Messaging module and deprecated in Spring 
 
 * `Payload`, `Header` and `Headers` annotations from the `org.springframework.integration.annotation` package to respective annotations in the `org.springframework.messaging.handler.annotation` package.
 
+##Spring AMQP 1.4
+
+Starting with version 1.4 Spring AMQP Framewrok has been improved to use Spring Messaging abstraction.
+Some API has been moved frm Spring Integration to Spring AMQP:
+
+* `org.springframework.integration.amqp.AmqpHeaders` -> `org.springframework.amqp.support.AmqpHeaders`.
+The former is `deprecated` now and extends the last one for backward compatibility.
+
 ##Removal of deprecated API
 
 * The `GatewayProxyFactoryBean` no longer provides the `#method` expression evaluation variable (which contained the `Method` name)  in favor of `#gatewayMethod`, which provides access to the entire `Method` object.
+* The `spring_reply_correlation` and `spring_reply_to` AMQP header aren't mapped by default any more.
 
 ##Inbound Endpoints Lifecycle Phase
 
