@@ -42,3 +42,7 @@ The default `phase` of `SourcePollingChannelAdapterFactoryBean`, `AbstractPollin
      <int-http:outbound-gateway url="http://service"/>
 </int:chain>
 ````
+
+##JMS
+
+- Previously the `org.springframework.integration.jms.DefaultJmsHeaderMapper` overrode values, which had been able to be populated by the `org.springframework.jms.support.converter.MessageConverter` in the `org.springframework.integration.jms.JmsMessageDrivenEndpoint` logic. Since `MessageConverter` result has a precedence, which is closer to JMS, the `DefaultJmsHeaderMapper` now skips those custom `MessageHeaders` which already has been populated by the `MessageConverter`.
