@@ -50,4 +50,4 @@ The default `phase` of `SourcePollingChannelAdapterFactoryBean`, `AbstractPollin
 
 ##Feed
 
-TBS
+The `spring-integration-feed` module has been upgraded to the `com.rometools:rome-fetcher:1.5.0`. And now `rome` classes are under new packages, e.g. `com.sun.syndication.feed.synd.SyndEntry` -> `com.rometools.rome.feed.synd.SyndEntry`.
