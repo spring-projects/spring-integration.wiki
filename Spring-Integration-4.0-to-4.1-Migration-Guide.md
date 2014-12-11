@@ -51,3 +51,7 @@ The default `phase` of `SourcePollingChannelAdapterFactoryBean`, `AbstractPollin
 ##Feed
 
 The `spring-integration-feed` module has been upgraded to the `com.rometools:rome-fetcher:1.5.0`. And now `rome` classes are under new packages, e.g. `com.sun.syndication.feed.synd.SyndEntry` -> `com.rometools.rome.feed.synd.SyndEntry`.
+
+##TCP/IP
+
+The `TcpNetConnection` wraps Socket's `outputStream` to the `BufferedOutputStream` to follow with [Nagle's algorithm](http://wikipedia.org/wiki/Nagle's_algorithm). Having that any custom `org.springframework.core.serializer.Serializer` for the `org.springframework.integration.ip.tcp.connection.ConnectionFactory` must add        `objectOutputStream.flush();` to the end of its `serialize()` method.
