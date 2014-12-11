@@ -54,4 +54,4 @@ The `spring-integration-feed` module has been upgraded to the `com.rometools:rom
 
 ##TCP/IP
 
-The `TcpNetConnection` wraps Socket's `outputStream` to the `BufferedOutputStream` to follow with [Nagle's algorithm](http://wikipedia.org/wiki/Nagle's_algorithm). Having that any custom `org.springframework.core.serializer.Serializer` for the `org.springframework.integration.ip.tcp.connection.ConnectionFactory` must add        `objectOutputStream.flush();` to the end of its `serialize()` method.
+Previously, only writes after the first were buffered by [Nagle's algorithm](http://wikipedia.org/wiki/Nagle's_algorithm). This meant that a serializer (such as stx/etx) could perform multiple IOs when sending data. To avoid this, the `TcpNetConnection` now wraps the Socket's `outputStream` in a `BufferedOutputStream`. Starting with this version, custom `org.springframework.core.serializer.Serializer` s for the `org.springframework.integration.ip.tcp.connection.ConnectionFactory` must add        `objectOutputStream.flush();` at the end of its `serialize()` method.
