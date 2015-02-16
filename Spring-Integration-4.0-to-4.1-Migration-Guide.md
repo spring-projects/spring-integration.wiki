@@ -55,3 +55,13 @@ The `spring-integration-feed` module has been upgraded to the `com.rometools:rom
 ##TCP/IP
 
 Previously, only writes after the first were buffered by [Nagle's algorithm](http://wikipedia.org/wiki/Nagle's_algorithm). This meant that a serializer (such as stx/etx) could perform multiple IOs when sending data. To avoid this, the `TcpNetConnection` now wraps the Socket's `outputStream` in a `BufferedOutputStream`. Starting with this version, custom `org.springframework.core.serializer.Serializer` s for the `org.springframework.integration.ip.tcp.connection.ConnectionFactory` must add        `objectOutputStream.flush();` at the end of its `serialize()` method.
+
+## integrationConversionService
+
+Previously, the `integrationConversionService` has been registered in the application context only, when you define some custom `Converter` for the Spring Integration environment - `<int:converter>` or `@IntegrationConverter`. Since version 4.1 the Spring Integration introduces `ToStringFriendlyJsonNodeToStringConverter` to allow avoid `.toString()` call for the `JsonPropertyAccessor.ToStringFriendlyJsonNode` objec within SpEL expression or for the POJO method arguments.
+Hence the `integrationConversionService` is registered automatically if Jackson is presented in the classpath. Having that any `ConversionService` injection must be marked with `@Qualifier` for appropriate instance in the aplication context. For example:
+````java
+@Autowired
+@Qualifier("mvcConversionService")
+private ConfigurableConversionService conversionService;
+````
