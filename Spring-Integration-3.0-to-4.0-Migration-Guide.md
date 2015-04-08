@@ -129,7 +129,7 @@ Before Spring Integration 4.0 the `MessageHeaders.CONTENT_TYPE` constant had had
      <int:object-to-json-transformer/>
      <int:header-enricher>
          <int:header name="#{T(org.springframework.http.HttpHeaders).CONTENT_TYPE}" 
-        expression="headers[T(org.springframework.messaging.MessageHeaders).CONTENT_TYPE]"/>
+             expression="headers[T(org.springframework.messaging.MessageHeaders).CONTENT_TYPE]"/>
      </int:header-enricher>
      <int-http:outbound-gateway url="http://service"/>
 </int:chain>
