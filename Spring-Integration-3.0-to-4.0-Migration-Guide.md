@@ -119,3 +119,17 @@ db.messages.update(
 )
 ````
 Note: we can't add backward compatibility to read documents with old `org.springframework.integration.message.GenericMessage` type, because this class doesn't exist any more and we won't be able to convert BSON to `MongoDbMessageStore$MessageWrapper` object correctly.
+
+##HTTP
+
+Before Spring Integration 4.0 the `MessageHeaders.CONTENT_TYPE` constant had had a value `content-type`. It was appropriate header name to be mapped to the HTTP header `Content-Type`. But since migration to Spring Messaging `MessageHeaders.CONTENT_TYPE` constant has a value `contentType`. It prevented to map Message header to the HTTP request properly. To do the proper HTTP `Content-Type` header population you should manually re-map `MessageHeaders.CONTENT_TYPE` header to an additional `content-type` header using `<header-enricher>` to allow to propagate Message state to the HTTP request automatically:
+
+````xml
+<int:chain>
+     <int:object-to-json-transformer/>
+     <int:header-enricher>
+         <int:header name="#{T(org.springframework.http.HttpHeaders).CONTENT_TYPE}" expression="headers[T(org.springframework.messaging.MessageHeaders).CONTENT_TYPE]"/>
+     </int:header-enricher>
+     <int-http:outbound-gateway url="http://service"/>
+</int:chain>
+````
