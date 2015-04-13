@@ -19,3 +19,13 @@ compile "io.projectreactor:reactor-core:2.0.0.RELEASE"
 In addition the `FunctionIterator` has been changed to use `org.springframework.integration.util.Function` instead of similar class from the Reactor before.
 
 **Important**. Since version `2.0` the Reactor is based on the [Reactive Streams](https://github.com/reactive-streams/reactive-streams-jvm) and there were done a lot of great changes, including `package` location. So, be sure that you have updated your code which is based on the previous Reactor version.
+
+##HTTP
+
+Before Spring Integration 4.0 the `MessageHeaders.CONTENT_TYPE` constant had had a value `content-type`. It was appropriate header name to be mapped to the HTTP header `Content-Type`. But since migration to Spring Messaging `MessageHeaders.CONTENT_TYPE` constant has a value `contentType`. It prevented to map Message header to the HTTP request properly. Now `DefaultHttpHeaderMapper` has been changed to map `MessageHeaders.CONTENT_TYPE` to HTTP response `Content-Type` header, if the default configuration is used. It allows to propagate Message state to the HTTP response automatically:
+
+````xml
+<int-http:inbound-gateway path="/foo" request-channel="httpRequest"/>
+
+<int:object-to-json-transformer input-channel="httpRequest"/>
+````
