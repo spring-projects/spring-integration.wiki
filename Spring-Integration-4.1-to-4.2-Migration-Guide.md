@@ -32,5 +32,5 @@ Before Spring Integration 4.0 the `MessageHeaders.CONTENT_TYPE` constant had had
 
 ##SFTP
 
-The `DefaultSftpSessionFactory` no longer allows unknown host keys by default, to enhance security.
+To enhance secururity, the `DefaultSftpSessionFactory` no longer allows unknown host keys by default.
 You can provide a pre-populated `known_hosts` file via the `knownHosts` property or, to revert to the previous behavior, set the `allowUnknownKeys` property to false.
