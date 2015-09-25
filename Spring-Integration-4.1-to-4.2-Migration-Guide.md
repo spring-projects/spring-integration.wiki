@@ -36,3 +36,12 @@ To enhance secururity, the `DefaultSftpSessionFactory` no longer allows unknown 
 You can provide a pre-populated `known_hosts` file via the `knownHosts` property or, to revert to the previous behavior, set the `allowUnknownKeys` property to false.
 
 If you provide a known hosts file __and__ you set `allowUnknownKeys` to true, the new key(s) will be added to the file.
+
+
+##File
+
+When injecting a custom directory scanner into a file inbound channel adapter; it is now necessary to set the locker and filters on the scanner and not on the adapter itself.
+
+Previously, settings on the adapter unconditionally overwrote any user settings on the scanner which was clearly incorrect.
+
+Since the framework has no knowledge as to how an external scanner is configured it errs on the side of caution and you need to configure the scanner completely yourself.
