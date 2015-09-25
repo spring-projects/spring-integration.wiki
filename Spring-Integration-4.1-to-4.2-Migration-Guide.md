@@ -45,3 +45,5 @@ When injecting a custom directory scanner into a file inbound channel adapter; i
 Previously, settings on the adapter unconditionally overwrote any user settings on the scanner which was clearly incorrect.
 
 Since the framework has no knowledge as to how an external scanner is configured it errs on the side of caution and you need to configure the scanner completely yourself.
+
+This includes filter-related settings such as `prevent-duplicates` (which internally configures an `AcceptOnceFileListFilter` when `true`).
