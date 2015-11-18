@@ -9,4 +9,5 @@ Welcome to the spring-integration wiki!
 * [[Spring Integration 3.0 to 4.0 Migration Guide]]
 * [[Spring Integration 4.0 to 4.1 Migration Guide]]
 * [[Spring Integration 4.1 to 4.2 Migration Guide]]
+* [[Spring Integration 4.2 to 4.3 Migration Guide]]
 * [[Advanced Configuration Techniques]]
