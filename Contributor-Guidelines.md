@@ -1,1 +1,1 @@
-[Contributor Guidelines](https://github.com/SpringSource/spring-integration/blob/master/CONTRIBUTING.md)
+[Contributor Guidelines](https://github.com/SpringSource/spring-integration/blob/master/CONTRIBUTING.adoc)
