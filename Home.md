@@ -2,7 +2,7 @@ Welcome to the spring-integration wiki!
 
 * [Contributor Guidelines](https://github.com/SpringSource/spring-integration/blob/master/CONTRIBUTING.adoc)
 * [[Administrator-Guidelines]]
-* [[Spring-Integration-Framework-Code-Style]]
+* [[Spring Integration Framework Code Style]]
 * [[Resources]]
 * [[Spring Integration 2.0 to 2.1 Migration Guide]]
 * [[Spring Integration 2.1 to 2.2 Migration Guide]]
