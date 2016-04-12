@@ -11,7 +11,7 @@ The default `serializer` in the `RedisQueueInboundGateway` has been changed to a
 
 ## Global Properties
 
-In previous versions, the Integration property names had a typographical error (`...integraton...`); they have now been corrected (`...integration...`). So, now this properties looks like with their default values:
+In previous versions, the Integration property names had a typographical error (`...integraton...`); they have now been corrected (`...integration...`). So, the properties with their default values are now:
 
 ```
 spring.integration.channels.autoCreate=true
@@ -21,8 +21,14 @@ spring.integration.taskScheduler.poolSize=10
 spring.integration.messagingTemplate.throwExceptionOnLateReply=false
 spring.integration.messagingAnnotations.require.componentAnnotation=false
 ```
-See Reference Manual for more information.
+See the Reference Manual for more information.
 
 ## Messaging Annotation Support and `@Component`
 
-Previously, the `@MessageEndpoint` stereotype annotation (or any other `@Component`) has been required on the class level to process Messaging Annotations like `@ServiceActivator`, `@TRansformer`, `@InboundChannelAdapter`, `@Splitter` etc. from the class methods. Right now this restriction has been removed. To restore the requirement, and therefore the previous Spring Integration behavior, consider to specify Spring Integration property `spring.integration.messagingAnnotations.require.componentAnnotation` as true in the `spring.integration.properties` file.
+Previously, the `@MessageEndpoint` stereotype annotation (or any other `@Component`) has been required on the class level to process Messaging Annotations like `@ServiceActivator`, `@TRansformer`, `@InboundChannelAdapter`, `@Splitter` etc. from the class methods. 
+
+This caused problems when such components were detected by component scans - such as an embedded inner class in a Spring Boot application; additional beans could be declared.
+
+This restriction has been now been removed. In rare cases, this might cause unexpected behavior in that previously ignored annotations in classes that are not components will now be detected if such classes are declared as beans.
+
+To restore the previous Spring Integration behavior, to require a class-level annotation, you can specify the Spring Integration property `spring.integration.messagingAnnotations.require.componentAnnotation` as `true` in the `spring.integration.properties` file.
