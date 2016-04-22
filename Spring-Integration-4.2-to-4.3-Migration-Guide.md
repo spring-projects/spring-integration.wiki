@@ -32,3 +32,7 @@ This caused problems when such components were detected by component scans - suc
 This restriction has been now been removed. In rare cases, this might cause unexpected behavior in that previously ignored annotations in classes that are not components will now be detected if such classes are declared as beans.
 
 To restore the previous Spring Integration behavior, to require a class-level annotation, you can specify the Spring Integration property `spring.integration.messagingAnnotations.require.componentAnnotation` as `true` in the `spring.integration.properties` file.
+
+## MailReceiver - changed result type
+
+Previously, the `MailReceiver` interface `receive()` method returned an array of `javax.mail.Message` objects, now it returns an `Object[]`. This facilitates a new feature to map the mail message to a `Message<?>` with the mail headers mapped to `MessageHeaders`. If that option is selected, the return type is an array of `Message<?>`; if not it is an array of `javax.mail.Message`.
