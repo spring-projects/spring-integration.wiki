@@ -1,4 +1,5 @@
 Welcome to the spring-integration wiki!
+
 Welcome to join QQ Group: 240619787 for discuss and study spring-integration!
 
 * [Contributor Guidelines](https://github.com/SpringSource/spring-integration/blob/master/CONTRIBUTING.adoc)
