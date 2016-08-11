@@ -136,3 +136,4 @@ The Artifactory Bamboo plugin mentioned above also includes sophisticated Releas
 To access this feature, click on the "Default Job" for the 
 `Master (4.3.x) Spring 4.3.x Snapshot` build plan (as an example), where you'll see a link to "Artifactory Release Management". Fill out the form fields there and click "Build and Release to Artifactory". Typical values -- in this case for a milestone release -- look something like the following:
 
+[[images/Bamboo_Artifactory_Release_Plugin.png]]
