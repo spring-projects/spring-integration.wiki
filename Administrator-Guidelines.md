@@ -190,3 +190,4 @@ At this point, announcements may be made and users may consume the released arti
 
 ## Publishing artifacts to Maven Central
 
+Synchronization to Maven Central should be complete within three hours of pressing the 'release' button. In practice, it is usually two hours or less, but with just the right timing (or wrong timing as the case may be), you may need to wait the full three. 
