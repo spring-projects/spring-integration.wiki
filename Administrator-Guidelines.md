@@ -168,5 +168,22 @@ IMPORTANT: Any release should go through the "Normal" promotion mode. "Bintray a
 
 See [Publishing artifacts to Maven Central](#publishing-artifacts-to-maven-central)
 
+### 4. Merge the release branch
+
+NOTE: Spring Integration doesn't use `release branch` concept, so the rest of this paragraph is just for an information.
+For example Spring Framework process.
+
+At this point, the release is complete and successful, so the release branch should be merged back into master, e.g.
+
+    $ cd spring-framework              # your local spring-framework working copy
+    $ git checkout master
+    $ git fetch --all                  # to fetch the branch created during the release
+    $ git merge springsource/master    # make sure you're up to date
+    $ git merge springsource/3.2.0.M1  # assuming your remote is named 'springsource'
+    $ vi gradle.properties             # bump the version to 3.1.0.BUILD-SNAPSHOT
+    $ git ci -am"Increment version to 3.2.0.BUILD-SNAPSHOT"
+    $ git push springsource master:master
+
+
 ## Publishing artifacts to Maven Central
 
