@@ -192,6 +192,6 @@ At this point, announcements may be made and users may consume the released arti
 
 Since automatic release promotion doesn't work (yet), we have to follow with REST API instructions from JFrog or use Artifactory and Bintray UIs to perform required actions.
 
-After [promoting release](promote-the-release) to the `libs-release-local` we have to **distribute** release build through the [distribution repository](https://www.jfrog.com/confluence/display/RTF/Distribution+Repository) in the Artifactory.
+After [promoting release](#promote-the-release) to the `libs-release-local` we have to **distribute** release build through the [distribution repository](https://www.jfrog.com/confluence/display/RTF/Distribution+Repository) in the Artifactory.
 
 Synchronization to Maven Central should be complete within three hours of pressing the 'release' button. In practice, it is usually two hours or less, but with just the right timing (or wrong timing as the case may be), you may need to wait the full three. 
