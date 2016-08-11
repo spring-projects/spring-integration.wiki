@@ -137,3 +137,15 @@ To access this feature, click on the "Default Job" for the
 `Master (4.3.x) Spring 4.3.x Snapshot` build plan (as an example), where you'll see a link to "Artifactory Release Management". Fill out the form fields there and click "Build and Release to Artifactory". Typical values -- in this case for a milestone release -- look something like the following:
 
 [[images/Bamboo_Artifactory_Release_Plugin.png]]
+
+In the example above, the version property key refers to the property of the same name declared in the `gradle.properties` in the root of the source tree. This value will actually be modified and updated in source control during the release process.
+
+Using a 'release branch' is optional and Spring Integration Team doesn't use this feature for their release. This means that updates to `the gradle.properties` file will occur on a branch named `4.3.2.RELEASE` otherwise, helping to isolate the release from changes on the `master` branch, and also allowing for simplified rollback in case a last minute change needs to be made after staging the release. But Spring Integration Team doesn't mind to have such a commit history on `master` during release process.
+
+`Create VCS Tag` is checked and required, indicating that a git tag named `v4.3.2.RELEASE` should be created, pointing to the commit where the version property is incremented.
+
+Notice that 'Next development version comment' refers to the next `4.3.3.BUILD-SNAPSHOT` version. For the Milestone release (e.g. `5.0.0.M1`) the 'Next integration value' of the version property is configured to return to it's previous value of `5.0.0.BUILD-SNAPSHOT` if it is left blank. The tooling is smart enough here to avoid creating an additional commit, so no comment is necessary.
+
+Importantly, notice that we're publishing to the `libs-staging-local` repository - this is just what it sounds like: a staging area that allows us to test out the release internally before finally promoting it to the actual `libs-milestone-local` (or `libs-release-local` as appropriate) repository and announcing it to the world.
+
+With these values supplied, click 'Build and Release to Artifactory'.
