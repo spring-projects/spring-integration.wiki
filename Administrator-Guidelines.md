@@ -117,7 +117,7 @@ The steps are simple, and almost everything is done via the Bamboo and Artifacto
 
 ### One-time setup
 
-Configure your CI build plan to use the Artifactory Maven 3 or Artifactory Gradle tasks as appropriate. For "Deployer Username", use "buildmaster" (password on request).
+Configure your CI build plan to use the [Artifactory Maven 3 or Artifactory Gradle tasks](https://www.jfrog.com/confluence/display/RTF/Bamboo+Artifactory+Plug-in#BambooArtifactoryPlug-in-ConfiguringMaven3%2CGradleandIvyBuilders) as appropriate. For "Deployer Username", use "buildmaster" (password on request).
 
 ### Steps at a glance
 
@@ -131,10 +131,10 @@ Configure your CI build plan to use the Artifactory Maven 3 or Artifactory Gradl
 
 ### 1. Stage the release
 
-The Artifactory Bamboo plugin mentioned above also includes sophisticated Release Management capabilities. This feature allows for publishing releases directly from CI, including creating a release branch and/or tag; incrementing the project version; and publishing to the `libs-staging-local`, `libs-milestone-local` or `libs-release-local` repositories as appropriate.
+The Artifactory Bamboo plugin mentioned above also includes sophisticated [Release Management](https://www.jfrog.com/confluence/display/RTF/Bamboo+Artifactory+Plugin+-+Release+Management) capabilities. This feature allows for publishing releases directly from CI, including creating a release branch and/or tag; incrementing the project version; and publishing to the `libs-staging-local`, `libs-milestone-local` or `libs-release-local` repositories as appropriate.
 
 To access this feature, click on the "Default Job" for the 
-`Master (4.3.x) Spring 4.3.x Snapshot` build plan (as an example), where you'll see a link to "Artifactory Release Management". Fill out the form fields there and click "Build and Release to Artifactory". Typical values -- in this case for a milestone release -- look something like the following:
+[`Master (4.3.x) Spring 4.3.x Snapshot`](https://build.spring.io/browse/INT-B43) build plan (as an example), where you'll see a link to "Artifactory Release Management". Fill out the form fields there and click "Build and Release to Artifactory". Typical values -- in this case for a milestone release -- look something like the following:
 
 [[images/Bamboo_Artifactory_Release_Plugin.png]]
 
@@ -184,6 +184,9 @@ At this point, the release is complete and successful, so the release branch sho
     $ git ci -am"Increment version to 3.2.0.BUILD-SNAPSHOT"
     $ git push springsource master:master
 
+### 5. Announce the release!
+
+At this point, announcements may be made and users may consume the released artifacts by adding http://repo.spring.io/milestone (or http://repo.spring.io/release, respectively) to their build scripts.
 
 ## Publishing artifacts to Maven Central
 
