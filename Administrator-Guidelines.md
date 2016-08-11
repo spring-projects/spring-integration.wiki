@@ -110,3 +110,28 @@ git push origin master
 git push upstream master
 ```
 **Warning:** Any changes to tracked files in the local master since &lt;commit&gt; are discarded.
+
+## Release Process
+
+The steps are simple, and almost everything is done via the Bamboo and Artifactory UIs.
+
+### One-time setup
+
+Configure your CI build plan to use the Artifactory Maven 3 or Artifactory Gradle tasks as appropriate. For "Deployer Username", use "buildmaster" (password on request).
+
+### Steps at a glance
+
+1. Stage the release into the `libs-staging-local` repository
+2. Verify and test the staged artifacts
+3. Promote the release to `libs-milestone-local` (or `libs-release-local` as appropriate).
+4. Merge release branch
+5. Announce the release
+
+### Steps in detail
+
+### 1. Stage the release
+
+The Artifactory Bamboo plugin mentioned above also includes sophisticated Release Management capabilities. This feature allows for publishing releases directly from CI, including creating a release branch and/or tag; incrementing the project version; and publishing to the `libs-staging-local`, `libs-milestone-local` or `libs-release-local` repositories as appropriate.
+
+To access this feature, click on the "Default Job" for the 
+Master (4.3.x) Spring 4.3.x Snapshot build plan (as an example), where you'll see a link to "Artifactory Release Management". Fill out the form fields there and click "Build and Release to Artifactory". Typical values -- in this case for a milestone release -- look something like the following:
