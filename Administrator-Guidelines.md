@@ -149,3 +149,24 @@ Notice that 'Next development version comment' refers to the next `4.3.3.BUILD-S
 Importantly, notice that we're publishing to the `libs-staging-local` repository - this is just what it sounds like: a staging area that allows us to test out the release internally before finally promoting it to the actual `libs-milestone-local` (or `libs-release-local` as appropriate) repository and announcing it to the world.
 
 With these values supplied, click 'Build and Release to Artifactory'.
+
+### 2. Verify staged artifacts
+
+When the staging build and release process is complete, you can navigate to the associated build record in Artifactory to verify that all modules were published as expected. Use `libs-staging-local` repository in tree to expand directories for your artifacts.
+
+You may also wish to have internal team members 'smoke test' the release, e.g. change their sample projects and dependent framework builds to point to http://repo.spring.io/libs-staging-local and compile/test/run against the staged artifacts.
+
+### 3. Promote the release
+
+When verification is complete, return to the build in Bamboo from which you staged the release and click 'Default Job' and 'Artifactory' at the top, below the Job status bar. Make sure you have the side-bar shown in order to see this. You'll now see 'Promotion' options as follows:
+
+[[images/build-promotion.png]]
+
+The 'Target promotion repository' should be set to 'libs-milestone-local' for milestones and 'libs-release-local' for `RELEASE` versions respectively. Click 'Update' to move all artifacts from 'libs-staging-local' to 'libs-milestone-local'/'libs-release-local'.
+
+IMPORTANT: Any release should go through the "Normal" promotion mode. "Bintray and Central" doesn't work after some Bamboo and Artifactory upgrade.
+
+See [Publishing artifacts to Maven Central](#publishing-artifacts-to-maven-central)
+
+## Publishing artifacts to Maven Central
+
