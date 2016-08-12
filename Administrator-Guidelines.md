@@ -196,9 +196,9 @@ After [promoting release](#3-promote-the-release) to the `libs-release-local` we
 
 Spring standard provide two types of distribution repositories
 
-- `spring-distribution` - when all artifacts in the same Maven group will be present on the Bintray in the same package, for example `spring-integration` project artifacts: https://bintray.com/spring/jars/org.springframework.integration
+- `spring-distributions` - when all artifacts in the same Maven group will be present on the Bintray in the same package, for example `spring-integration` project artifacts: https://bintray.com/spring/jars/org.springframework.integration
 
-- `spring-train-distribution` - when artifacts in the same Maven group have different version and different release, cycles. For example `spring-integration-extensions` projects or Spring Data modules.
+- `spring-train-distributions` - when artifacts in the same Maven group have different version and different release, cycles. For example `spring-integration-extensions` projects or Spring Data modules.
 
 For this purpose we have to find an appropriate release build in the Artifactory Build Browser after `Normal` promotion from Bamboo. For example Spring Kafka `1.0.3.RELEASE`:
 
@@ -210,7 +210,7 @@ From here we can just push the `Distribute` button on the right side or perform 
 
 From here we have to know `buildmaster` password or just use your own Artifactory credentials if you have an appropriate distribution permissions.
 
-In both case we should properly choose `spring-distribution` or `spring-train-distribution` distribution repository according to our release artifact(s). The `Dry Run` lets us to check if our release is correct and we really have proper permissions to perform the command. In the end of command we have some errors indicating that some of our artifacts aren't feasible for Maven distribution. In the lucky case they are zip files for documentation, XSD schemas and the entire distribution. But that is worth to check all the error messages:
+In both case we should properly choose `spring-distributions` or `spring-train-distributions` distribution repository according to our release artifact(s). The `Dry Run` lets us to check if our release is correct and we really have proper permissions to perform the command. In the end of command we have some errors indicating that some of our artifacts aren't feasible for Maven distribution. In the lucky case they are zip files for documentation, XSD schemas and the entire distribution. But that is worth to check all the error messages:
 
 [[images/Distribution_Respose.png]]
 
