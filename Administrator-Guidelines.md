@@ -194,4 +194,8 @@ Since automatic release promotion doesn't work (yet), we have to follow with RES
 
 After [promoting release](#3-promote-the-release) to the `libs-release-local` we have to **distribute** release build through the [distribution repository](https://www.jfrog.com/confluence/display/RTF/Distribution+Repository) in the Artifactory.
 
+For this purpose we have to find an appropriate release build in the Artifactory Build Browser after `Normal` promotion from Bamboo. For example Spring Kafka `1.0.3.RELEASE`:
+
+
+
 Synchronization to Maven Central should be complete within three hours of pressing the 'release' button. In practice, it is usually two hours or less, but with just the right timing (or wrong timing as the case may be), you may need to wait the full three. 
