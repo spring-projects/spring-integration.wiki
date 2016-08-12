@@ -212,6 +212,6 @@ From here we have to know `buildmaster` password or just use your own Artifactor
 
 In both case we should properly choose `spring-distribution` or `spring-train-distribution` distribution repository according to our release artifact(s). The `Dry Run` lets us to check if our release is correct and we really have proper permissions to perform the command. In the end of command we have some errors indicating that some of our artifacts aren't feasible. In the lucky case they are zip files for documentation and the entire distribution. But that is worth to check all the error messages:
 
-
+[[images/Distribution_Respose.png]]
 
 Synchronization to Maven Central should be complete within three hours of pressing the 'release' button. In practice, it is usually two hours or less, but with just the right timing (or wrong timing as the case may be), you may need to wait the full three. 
