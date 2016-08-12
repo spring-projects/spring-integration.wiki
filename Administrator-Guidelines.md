@@ -194,8 +194,20 @@ Since automatic release promotion doesn't work (yet), we have to follow with RES
 
 After [promoting release](#3-promote-the-release) to the `libs-release-local` we have to **distribute** release build through the [distribution repository](https://www.jfrog.com/confluence/display/RTF/Distribution+Repository) in the Artifactory.
 
+Spring standard provide two types of distribution repositories
+
+- `spring-distribution` - when all artifacts in the same Maven group will be present on the Bintray in the same package, for example `spring-integration` project artifacts:
+
+
+
 For this purpose we have to find an appropriate release build in the Artifactory Build Browser after `Normal` promotion from Bamboo. For example Spring Kafka `1.0.3.RELEASE`:
 
+[[images/Artifactory_Build_Distribution.png]]
 
+From here we can just push the `Distribute` button on the right side or perform an appropriate Artifactory REST API [command](https://www.jfrog.com/confluence/display/RTF/Artifactory+REST+API#ArtifactoryRESTAPI-DistributeBuild):
+
+    curl -i -u buildmaster:<password> -XPOST "https://repo.spring.io/api/build/distribute/Spring%20Kafka%20-%201.0.x%20-%20Default%20Job/16" -H "Content-Type: application/json" -d "{\"sourceRepos\": [\"libs-release-local\"], \"targetRepo\": \"spring-distributions\", \"dryRun\": \"true\"}"
+
+From here we have to know `buildmaster` password or just use your own Artifactory credentials if you have an appropriate distribution permissions.
 
 Synchronization to Maven Central should be complete within three hours of pressing the 'release' button. In practice, it is usually two hours or less, but with just the right timing (or wrong timing as the case may be), you may need to wait the full three. 
