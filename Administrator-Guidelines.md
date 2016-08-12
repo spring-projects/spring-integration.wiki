@@ -217,10 +217,12 @@ In both case we should properly choose `spring-distribution` or `spring-train-di
 If all errors are just only about zip files, we can go ahead with real distribution to the Bintray.
 In the end we have the same zip error, which is normal, but we has to go to the Bintray to find our artifacts. For example aforementioned Spring Kafka 1.0.3.RELEASE: 
 
-[[iamges/Bintray_Package.png]]
+[[images/Bintray_Package.png]]
 
-To synchronize release artifacts into the Maven Central we can perform an appropriate Bintray REST [command](https://bintray.com/docs/api/#_sync_version_artifacts_to_maven_central) or use Bintray `Maven Central Sync`  UI:
+To synchronize release artifacts into the Maven Central we can perform an appropriate Bintray REST [command](https://bintray.com/docs/api/#_sync_version_artifacts_to_maven_central) or use Bintray `Maven Central Sync` UI:
 
 [[images/Bintray_Maven_Sync.png]]
+
+In both cases we need to know Sonetype `User token key` and `User token password` credentials to perform the operation.
 
 Synchronization to Maven Central should be complete within three hours of pressing the 'release' button. In practice, it is usually two hours or less, but with just the right timing (or wrong timing as the case may be), you may need to wait the full three. 
