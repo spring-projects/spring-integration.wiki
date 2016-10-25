@@ -9,9 +9,9 @@ Some code conventions you can pick up for your IDE from the Spring Framework tem
 
 ## Source File Basics
 
-### File encoding: -1
+### File encoding: UTF-8
 
-Source files must be encoded using `-1`. (see for a suggestion to move to `UTF-8`)
+Source files must be encoded using UTF-8.
 
 ### Indentation
 
