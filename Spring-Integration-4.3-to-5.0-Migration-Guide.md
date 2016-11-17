@@ -13,5 +13,31 @@ If your application relied on the previous behavior, you will need to rename you
 ##  Reactor 3.0 support
 
 The Reactor `2.0` isn't supported any more. 
-The Messaging Gateway `Promise` return type from Reactor `2.0` has been replaced with the `Mono` type from Reactor 3.0.
+The Messaging Gateway `Promise` return type from Reactor `2.0` has been replaced with the `Mono` type from Reactor `3.0`.
 For all the Reactive Streams changes for new `Mono` type, please, refer to the [Reactor Project Site](https://projectreactor.io/).
+
+##  Java DSL
+
+The [Spring Integration Java DSL](https://github.com/spring-projects/spring-integration-java-dsl) has been merged to the Core project with Java 8 code base.
+The old project remains for the previous Spring Integration versions and isn't compatible with version `5.0`.
+Although the project has been generally merged, some changes have happened:
+
+The following classes have been moved : 
+
+- All the classes from `org.springframework.integration.dsl.core` to `org.springframework.integration.dsl`.
+
+- From `org.springframework.integration.dsl.support`:
+
+ * the Java 8 functions (`Consumer`, `Function` etc.) have been removed in favor of `java.util.function` package classes
+ * `Transformers` to the `org.springframework.integration.dsl`;
+ * `BeanNameMessageProcessor` to the `org.springframework.integration.handler`;
+ * `FunctionExpression` to the `org.springframework.integration.expression`;
+ * `GenericHandler` to the `org.springframework.integration.handler`;
+ * `MapBuilder`, `StringStringMapBuilder` and `PropertiesBuilder` to the `org.springframework.integration.support`;
+ * `MessageProcessorMessageSource` to the `org.springframework.integration.endpoint`;
+
+- `org.springframework.integration.dsl.support.tuple` classes have been replaced for usage for similar from the package `reactor.util.function`, which is now mandatory dependency Reactor `3.0`.
+
+- Classes `DslIntegrationConfigurationInitializer` and `IntegrationFlowBeanPostProcessor` from the package `org.springframework.integration.dsl.config` have been moved to the `org.springframework.integration.config.dsl`.
+
+- Classes `TransactionHandleMessageAdvice` and `TransactionInterceptorBuilder` from the package `org.springframework.integration.dsl.transaction` have been moved to the `org.springframework.integration.transaction`.
