@@ -41,3 +41,7 @@ The following classes have been moved :
 - Classes `DslIntegrationConfigurationInitializer` and `IntegrationFlowBeanPostProcessor` from the package `org.springframework.integration.dsl.config` have been moved to the `org.springframework.integration.config.dsl`.
 
 - Classes `TransactionHandleMessageAdvice` and `TransactionInterceptorBuilder` from the package `org.springframework.integration.dsl.transaction` have been moved to the `org.springframework.integration.transaction`.
+
+All the protocol-specific Java DSL components, e.g. `Jms` and `Jpa` factories, have been moved to the appropriate Spring Integration Modules with straightforward package rename. 
+For example classes from the `org.springframework.integration.dsl.mail` package are now in the `spring-integration-mail` module and in the package `org.springframework.integration.mail.dsl`.
+The `org.springframework.integration.dsl.kafka` content is now located in the [Spring Integration Kafka](https://github.com/spring-projects/spring-integration-kafka) extension project, in version `3.0` in the package `org.springframework.integration.kafka.dsl`.
