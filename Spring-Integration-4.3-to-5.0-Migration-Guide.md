@@ -22,7 +22,7 @@ The [Spring Integration Java DSL](https://github.com/spring-projects/spring-inte
 The old project remains for the previous Spring Integration versions and isn't compatible with version `5.0`.
 Although the project has been generally merged, some changes have happened:
 
-The following classes have been moved : 
+### The following classes have been moved : 
 
 - All the classes from `org.springframework.integration.dsl.core` to `org.springframework.integration.dsl`.
 
@@ -45,3 +45,21 @@ The following classes have been moved :
 All the protocol-specific Java DSL components, e.g. `Jms` and `Jpa` factories, have been moved to the appropriate Spring Integration Modules with straightforward package rename. 
 For example classes from the `org.springframework.integration.dsl.mail` package are now in the `spring-integration-mail` module and in the package `org.springframework.integration.mail.dsl`.
 The `org.springframework.integration.dsl.kafka` content is now located in the [Spring Integration Kafka](https://github.com/spring-projects/spring-integration-kafka) extension project, in version `3.0` in the package `org.springframework.integration.kafka.dsl`.
+
+### Java DSL breaking changes
+
+- The protocol-specific factory methods in the `Channels` (e.g. `amqp(ConnectionFactory connectionFactory)`) have been removed in favor of appropriate factory methods in the target DSL components factory. 
+For example `jmsPollable()` is now like `Jms.pollableChannel()`.
+
+- The protocol-specific factory methods in the `Transformers` (e.g. `fromMail()`) have been removed in favor of appropriate factory methods in the target DSL components factory. 
+For example `fileToString()` is now like `Files.toStringTransformer()`.
+
+- The `IntegrationFlowDefinition.handleWithAdapter()`, together with its `Adapters` factory, has been removed to avoid modules tangle.
+Now you have to use target DSL components factory directly, for example:
+````java
+.handle(Files.outboundGateway(m -> m.getHeaders().get("directory")))
+````
+instead of:
+````java
+.handleWithAdapter(a -> a.fileGateway(m -> m.getHeaders().get("directory")))
+````
