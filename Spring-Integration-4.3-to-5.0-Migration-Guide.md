@@ -63,3 +63,8 @@ instead of:
 ````java
 .handleWithAdapter(a -> a.fileGateway(m -> m.getHeaders().get("directory")))
 ````
+
+##  STOMP Support and Reactor 3.0
+
+The `Reactor2TcpStompSessionManager` has been renamed to the `ReactorNettyTcpStompSessionManager` and it is based on a new `ReactorNettyTcpStompClient` from Spring Framework `5.0`.
+Reactor `2.x` components aren't supported any more.
