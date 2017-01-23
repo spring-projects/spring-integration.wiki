@@ -76,4 +76,4 @@ The `DefaultAmqpHeaderMapper` now maps the `AmqpHeaders.CORRELATION_ID` (`amqp_c
 
 ##  FileWritingMessageHandler Flush Predicates
 
-The `FlushPredicate` and `MessageFlushPredicate` have an addition parameter `firstwrite` - the time a new (or previously closed) file was first written to.
+The `FlushPredicate` and `MessageFlushPredicate` have an addition parameter `firstWrite` - the time a new (or previously closed) file was first written to.
