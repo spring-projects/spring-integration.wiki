@@ -73,3 +73,7 @@ Reactor `2.x` components aren't supported any more.
 ##  AMQP Header Mapping
 
 The `DefaultAmqpHeaderMapper` now maps the `AmqpHeaders.CORRELATION_ID` (`amqp_correlationId`) to/from `String`. Previously, it mapped to/from `byte[]`.
+
+##  FileWritingMessageHandler Flush Predicates
+
+The `FlushPredicate` and `MessageFlushPredicate` have an addition parameter `firstwrite` - the time a new (or previously closed) file was first written to.
