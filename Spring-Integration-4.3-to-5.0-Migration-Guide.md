@@ -77,3 +77,9 @@ The `DefaultAmqpHeaderMapper` now maps the `AmqpHeaders.CORRELATION_ID` (`amqp_c
 ##  FileWritingMessageHandler Flush Predicates
 
 The `FlushPredicate` and `MessageFlushPredicate` have an addition parameter `firstWrite` - the time a new (or previously closed) file was first written to.
+
+## AMQP-Backed (Pollable) Channel
+
+The pollable channel now blocks the poller thread for the specified `receiveTimeout` (default 1 second).
+Previously, unlike other `PollableChannel`s, the thread returned immediately to the scheduler if no message was available.
+To restore the previous behavior, set the poller `receiveTimeout` to 0.
