@@ -84,3 +84,15 @@ The pollable channel now blocks the poller thread for the specified `receiveTime
 Previously, unlike other `PollableChannel`s, the thread returned immediately to the scheduler if no message was available, regardless of the receive timeout.
 Blocking is a little more expensive than just using a `basicGet()` to retrieve a message (with no timeout) because a consumer has to be created to receive each message.
 To restore the previous behavior, set the poller `receiveTimeout` to 0.
+
+## ExpressionEvaluatingReleaseStrategy
+
+To provide better performance for typical expressions for `ReleaseStrategy` (e.g. `size() == 10`) during aggregator functionality and avoid extra overhead to load messages from the persistence message store, the `ExpressionEvaluatingReleaseStrategy` has been changed to use entire `MessageGroup` as a root evaluation context object, instead of `MessageGroup.getMessages()` as before.
+So, if your expressions were based on the messages collection manipulation, right now you should enhance them with the `messages.` property reference, for example:
+```
+release-strategy-expression="^[payload gt 5] != null"
+```
+must be changed to:
+```
+release-strategy-expression="messages.^[payload gt 5] != null"
+```
