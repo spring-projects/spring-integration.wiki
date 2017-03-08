@@ -96,3 +96,7 @@ must be changed to:
 ```
 release-strategy-expression="messages.^[payload gt 5] != null"
 ```
+
+## HTTP Outbound and payload for methods
+
+In addition to the `GET` HTTP method, the `AbstractHttpRequestExecutingMessageHandler` now doesn't include `payload` as a request body for the `HEAD` and `TRACE` HTTP methods as well.
