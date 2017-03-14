@@ -103,6 +103,6 @@ In addition to the `GET` HTTP method, the `AbstractHttpRequestExecutingMessageHa
 
 ## RequestReplyExchanger contract
 
-The messaging gateway has always had a logic to extract target exception from the downstream flow, when the top-level is `MessagingException`, containing `failedMessage` property. 
+The messaging gateway has always had logic to extract the target exception from the downstream flow, when the top-level exception is a `MessagingException`, containing the `failedMessage` property. 
 Since `RequestReplyExchanger` has a full duplex messaging contract, it has been changed to throw that `MessagingException` as is without unwrapping.
-If you still are interested in the target exception, you always can analyze the cause of `MessagingException` or use custom interface for gateway instead of `RequestReplyExchanger`.
+If you still are using `RequestReplyExchanger` directly and wish to unwrapn the target exception, you always can either analyze the `cause` of the `MessagingException` or use a custom interface for gateway instead of `RequestReplyExchanger` (with a similar contract but no throws clause).
