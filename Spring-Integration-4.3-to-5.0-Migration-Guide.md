@@ -100,3 +100,9 @@ release-strategy-expression="messages.^[payload gt 5] != null"
 ## HTTP Outbound and payload for methods
 
 In addition to the `GET` HTTP method, the `AbstractHttpRequestExecutingMessageHandler` now doesn't include `payload` as a request body for the `HEAD` and `TRACE` HTTP methods as well.
+
+## RequestReplyExchanger contract
+
+The messaging gateway has always had a logic to extract target exception from the downstream flow, when the top-level is `MessagingException`, containing `failedMessage` property. 
+Since `RequestReplyExchanger` has a full duplex messaging contract, it has been changed to throw that `MessagingException` as is without unwrapping.
+If you still are interested in the target exception, you always can analyze the cause of `MessagingException` or use custom interface for gateway instead of `RequestReplyExchanger`.
