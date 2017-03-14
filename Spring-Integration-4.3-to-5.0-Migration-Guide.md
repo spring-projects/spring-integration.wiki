@@ -87,8 +87,8 @@ To restore the previous behavior, set the poller `receiveTimeout` to 0.
 
 ## ExpressionEvaluatingReleaseStrategy
 
-To provide better performance for typical expressions for `ReleaseStrategy` (e.g. `size() == 10`) during aggregator functionality and avoid extra overhead to load messages from the persistence message store, the `ExpressionEvaluatingReleaseStrategy` has been changed to use entire `MessageGroup` as a root evaluation context object, instead of `MessageGroup.getMessages()` as before.
-So, if your expressions were based on the messages collection manipulation, right now you should enhance them with the `messages.` property reference, for example:
+To provide better performance for typical expressions for `ReleaseStrategy` (e.g. `size() == 10`) during aggregator functionality, and to avoid extra overhead to load messages from the persistence message store, the `ExpressionEvaluatingReleaseStrategy` has been changed to use the entire `MessageGroup` as the root evaluation context object, instead of `MessageGroup.getMessages()` as before.
+So, if your expressions were based on the message collection, you should now enhance them by adding the `messages.` property reference, for example:
 ```
 release-strategy-expression="^[payload gt 5] != null"
 ```
