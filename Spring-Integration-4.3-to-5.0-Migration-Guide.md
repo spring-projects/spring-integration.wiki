@@ -99,6 +99,13 @@ routeToRecipients(Consumer<RecipientListRouterSpec> routerConfigurer,
 ````
 have been removed in favor of those methods without the `Consumer<GenericEndpointSpec<?>> since all its options are now supported by the `AbstractRouterSpec` directly.
 
+- The `HeaderEnricherSpec` now extends `ConsumerEndpointSpec` instead of `IntegrationComponentSpec` and, therefore, 
+````java
+IntegrationFlowDefintion.enrichHeaders(Consumer<HeaderEnricherSpec> headerEnricherConfigurer,
+-			Consumer<GenericEndpointSpec<MessageTransformingHandler>> endpointConfigurer)
+````
+method has been removed, since all `GenericEndpointSpec` options are now supplied via `HeaderEnricherSpec` directly
+
 ##  STOMP Support and Reactor 3.0
 
 The `Reactor2TcpStompSessionManager` has been renamed to the `ReactorNettyTcpStompSessionManager` and it is based on a new `ReactorNettyTcpStompClient` from Spring Framework `5.0`.
