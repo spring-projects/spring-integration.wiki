@@ -74,35 +74,38 @@ method has been removed, since all `GenericEndpointSpec` options are now supplie
 - The `AbstractRouterSpec` now extends `ConsumerEndpointSpec` instead of `MessageHandlerSpec` and, therefore, 
 methods in the `IntegrationFlowDefintion` like: 
 ````java
-route(Object service, String methodName, Consumer<RouterSpec<Object, MethodInvokingRouter>> routerConfigurer, 
+route(Object service, String methodName, 
+       Consumer<RouterSpec<Object, MethodInvokingRouter>> routerConfigurer, 
        Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
 ...
-route(String expression, Consumer<RouterSpec<T, ExpressionEvaluatingRouter>> routerConfigurer, 
+route(String expression, 
+       Consumer<RouterSpec<T, ExpressionEvaluatingRouter>> routerConfigurer, 
        Consumer<GenericEndpointSpec<ExpressionEvaluatingRouter>> endpointConfigurer)
 ...
-route(Function<S, T> router, Consumer<RouterSpec<T, MethodInvokingRouter>> routerConfigurer, 
+route(Function<S, T> router, 
+       Consumer<RouterSpec<T, MethodInvokingRouter>> routerConfigurer, 
        Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
 ...
 route(Class<P> payloadType, Function<P, T> router, 
-     Consumer<RouterSpec<T, MethodInvokingRouter>> routerConfigurer, 
-     Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
+       Consumer<RouterSpec<T, MethodInvokingRouter>> routerConfigurer, 
+       Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
 ...
 route(MessageProcessorSpec<?> messageProcessorSpec,
-     Consumer<RouterSpec<Object, MethodInvokingRouter>> routerConfigurer,
-     Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
+       Consumer<RouterSpec<Object, MethodInvokingRouter>> routerConfigurer,
+       Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
 ...
 route(R router, Consumer<RouterSpec<K, R>> routerConfigurer,
-     Consumer<GenericEndpointSpec<R>> endpointConfigurer)
+       Consumer<GenericEndpointSpec<R>> endpointConfigurer)
 ...
 routeToRecipients(Consumer<RecipientListRouterSpec> routerConfigurer,
-     Consumer<GenericEndpointSpec<RecipientListRouter>> endpointConfigurer)
+       Consumer<GenericEndpointSpec<RecipientListRouter>> endpointConfigurer)
 ````
 have been removed in favor of those methods without the `Consumer<GenericEndpointSpec<?>> since all its options are now supported by the `AbstractRouterSpec` directly.
 
 - The `HeaderEnricherSpec` now extends `ConsumerEndpointSpec` instead of `IntegrationComponentSpec` and, therefore, 
 ````java
 IntegrationFlowDefintion.enrichHeaders(Consumer<HeaderEnricherSpec> headerEnricherConfigurer,
--			Consumer<GenericEndpointSpec<MessageTransformingHandler>> endpointConfigurer)
+       Consumer<GenericEndpointSpec<MessageTransformingHandler>> endpointConfigurer)
 ````
 method has been removed, since all `GenericEndpointSpec` options are now supplied via `HeaderEnricherSpec` directly
 
