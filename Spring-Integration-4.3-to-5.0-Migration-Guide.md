@@ -64,6 +64,41 @@ instead of:
 .handleWithAdapter(a -> a.fileGateway(m -> m.getHeaders().get("directory")))
 ````
 
+- The `EnricherSpec` now extends `ConsumerEndpointSpec` instead of `MessageHandlerSpec` and, therefore, 
+````java
+IntegrationFlowDefintion.enrich(Consumer<EnricherSpec> enricherConfigurer, 
+              Consumer<GenericEndpointSpec<ContentEnricher>> endpointConfigurer)
+````
+method has been removed, since all `GenericEndpointSpec` options are now supplied via `EnricherSpec` directly
+
+- The `AbstractRouterSpec` now extends `ConsumerEndpointSpec` instead of `MessageHandlerSpec` and, therefore, 
+methods in the `IntegrationFlowDefintion` like: 
+````java
+route(Object service, String methodName, Consumer<RouterSpec<Object, MethodInvokingRouter>> routerConfigurer, 
+       Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
+...
+route(String expression, Consumer<RouterSpec<T, ExpressionEvaluatingRouter>> routerConfigurer, 
+       Consumer<GenericEndpointSpec<ExpressionEvaluatingRouter>> endpointConfigurer)
+...
+route(Function<S, T> router, Consumer<RouterSpec<T, MethodInvokingRouter>> routerConfigurer, 
+       Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
+...
+route(Class<P> payloadType, Function<P, T> router, 
+     Consumer<RouterSpec<T, MethodInvokingRouter>> routerConfigurer, 
+     Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
+...
+route(MessageProcessorSpec<?> messageProcessorSpec,
+     Consumer<RouterSpec<Object, MethodInvokingRouter>> routerConfigurer,
+     Consumer<GenericEndpointSpec<MethodInvokingRouter>> endpointConfigurer)
+...
+route(R router, Consumer<RouterSpec<K, R>> routerConfigurer,
+     Consumer<GenericEndpointSpec<R>> endpointConfigurer)
+...
+routeToRecipients(Consumer<RecipientListRouterSpec> routerConfigurer,
+     Consumer<GenericEndpointSpec<RecipientListRouter>> endpointConfigurer)
+````
+have been removed in favor of those methods without the `Consumer<GenericEndpointSpec<?>> since all its options are now supported by the `AbstractRouterSpec` directly.
+
 ##  STOMP Support and Reactor 3.0
 
 The `Reactor2TcpStompSessionManager` has been renamed to the `ReactorNettyTcpStompSessionManager` and it is based on a new `ReactorNettyTcpStompClient` from Spring Framework `5.0`.
