@@ -151,3 +151,11 @@ In addition to the `GET` HTTP method, the `AbstractHttpRequestExecutingMessageHa
 The messaging gateway has always had logic to extract the target exception from the downstream flow, when the top-level exception is a `MessagingException`, containing the `failedMessage` property. 
 Since `RequestReplyExchanger` has a full duplex messaging contract, it has been changed to throw that `MessagingException` as is without unwrapping.
 If you still are using `RequestReplyExchanger` directly and wish to unwrapn the target exception, you always can either analyze the `cause` of the `MessagingException` or use a custom interface for gateway instead of `RequestReplyExchanger` (with a similar contract but no throws clause).
+
+## Testing Support
+
+An existing `spring-integration-test` module has been renamed to the `spring-integration-test-support` with the same structure.
+And it still doesn't have dependencies from the Spring Integration Core.
+At the same time `spring-integration-test` module provides a new Spring Integration Test Framework with the `org.springframework.integration.test.context` and `org.springframework.integration.test.mock` packages.
+The `spring-integration-test-support` is a transitive dependency of this module.
+So, if you use `spring-integration-test` in your project, nothing is changed from the classpath perspective and existing utilities and matchers are loaded transparently for you.
