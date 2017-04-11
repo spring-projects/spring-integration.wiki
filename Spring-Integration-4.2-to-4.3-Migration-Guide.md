@@ -36,3 +36,11 @@ To restore the previous Spring Integration behavior, to require a class-level an
 ## MailReceiver - changed result type
 
 Previously, the `MailReceiver` interface `receive()` method returned an array of `javax.mail.Message` objects, now it returns an `Object[]`. This facilitates a new feature to map the mail message to a `Message<?>` with the mail headers mapped to `MessageHeaders`. If that option is selected, the return type is an array of `Message<?>`; if not it is an array of `javax.mail.Message`.
+
+## RedisLockRegistry
+
+Previously, having the local optimization, the `RedisLockRegistry` must be used like `obtain()` very close for the `lock()` to have as fresh state in the store as possible.
+When it is used for the `LockRegistryLeaderInitiator`, the scenario doesn't work because that one uses only `tryLock()` repeatedly and the local optimization doesn't allow to refresh state in the store on lock re-entrance.
+With all those flaws the `RedisLockRegistry` has been reworked to perform key refresh in the store on each lock re-entrance.
+To be sure that only one instance gets access to the key, a unique `clientId` property has been added to the `RedisLockRegistry`.
+The value structure in the Redis now is changed to the `HMSET` - alongside with the lock representation the `clientId` is stored as well to distinguish the owner of the lock in the cluster.
