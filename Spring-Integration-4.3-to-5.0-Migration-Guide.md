@@ -159,3 +159,12 @@ And it still doesn't have dependencies from the Spring Integration Core.
 At the same time `spring-integration-test` module provides a new Spring Integration Test Framework with the `org.springframework.integration.test.context` and `org.springframework.integration.test.mock` packages.
 The `spring-integration-test-support` is a transitive dependency of this module.
 So, if you use `spring-integration-test` in your project, nothing is changed from the classpath perspective and existing utilities and matchers are loaded transparently for you.
+
+## RedisLockRegistry
+
+Previously, having the local optimization, the `RedisLockRegistry` must be used like `obtain()` very close for the `lock()` to have as fresh state in the store as possible.
+When it is used for the `LockRegistryLeaderInitiator`, the scenario doesn't work because that one uses only `tryLock()` repeatedly and the local optimization doesn't allow to refresh state in the store on lock re-entrance.
+With all those flaws the `RedisLockRegistry` has been reworked to perform key refreshing in the store on each lock re-entrance.
+To be sure that only one instance gets access to the key, a unique `clientId` property has been added to the `RedisLockRegistry`.
+The value structure in the Redis now is changed to only `clientId` property. 
+The `RedisLock` object representation in the store does not make sense because it can be deserialized only by the `clientId`, which is different from instance to instance of `RedisLockRegistry`.
