@@ -168,3 +168,9 @@ With all those flaws the `RedisLockRegistry` has been reworked to perform key re
 To be sure that only one instance gets access to the key, a unique `clientId` property has been added to the `RedisLockRegistry`.
 The value structure in the Redis now is changed to only `clientId` property. 
 The `RedisLock` object representation in the store does not make sense because it can be deserialized only by the `clientId`, which is different from instance to instance of `RedisLockRegistry`.
+
+## RedisStoreWritingMessageHandler
+
+A `ZADD` Redis command `INCR` option is evaluated now to the `false` by default.
+Previously it could be configured only via `RedisHeaders.ZSET_INCREMENT_SCORE` message header.
+Now `RedisStoreWritingMessageHandler` provides `setZsetIncrementExpression()` option.
