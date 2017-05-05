@@ -171,6 +171,6 @@ The `RedisLock` object representation in the store does not make sense because i
 
 ## RedisStoreWritingMessageHandler
 
-A `ZADD` Redis command `INCR` option is evaluated now to the `false` by default.
-Previously it could be configured only via `RedisHeaders.ZSET_INCREMENT_SCORE` message header.
-Now `RedisStoreWritingMessageHandler` provides `setZsetIncrementExpression()` option.
+A `ZADD` Redis command `INCR` option is now evaluated to `false` by default, to align with the redis default.
+Also, previously, it could only be configured using the `RedisHeaders.ZSET_INCREMENT_SCORE` message header.
+Now, the `RedisStoreWritingMessageHandler` provides the `setZsetIncrementExpression()` option which can use any expression that evaluates to a boolean.
