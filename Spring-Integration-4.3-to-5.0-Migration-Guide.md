@@ -130,7 +130,7 @@ Now:
 		.id("amqpInboundGateway")
 		.configureContainer(c -> c
 			.recoveryInterval(5000)
-			.concurrentConsumers(1))
+			.concurrentConsumers(2))
 		.defaultReplyTo(defaultReplyTo().getName()))
 ```
 
