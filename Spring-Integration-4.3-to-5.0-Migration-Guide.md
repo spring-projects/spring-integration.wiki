@@ -118,8 +118,8 @@ Previously:
 ```java
 .from(Amqp.inboundGateway(rabbitConnectionFactory, amqpTemplate, queue())
 		.id("amqpInboundGateway")
-		.concurrentConsumers(2)
 		.recoveryInterval(5000)
+		.concurrentConsumers(2)
 		.defaultReplyTo(defaultReplyTo().getName()))
 ```
 
