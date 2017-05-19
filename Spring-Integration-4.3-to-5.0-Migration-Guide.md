@@ -109,6 +109,31 @@ IntegrationFlowDefintion.enrichHeaders(Consumer<HeaderEnricherSpec> headerEnrich
 ````
 method has been removed, since all `GenericEndpointSpec` options are now supplied via `HeaderEnricherSpec` directly
 
+- The 'Amqp' factory methods for inbound adapters and gateways can now accept either a `SimpleMessageListenerContainer` or the new `DirectMessageListenerContainer` from Spring AMQP 2.0.
+
+There is a breaking change in that the container properties now must be set via a `.configureContainer(...)` call, instead of on the endpoint spec itself.
+
+Previously:
+
+```java
+.from(Amqp.inboundGateway(rabbitConnectionFactory, amqpTemplate, queue())
+		.id("amqpInboundGateway")
+		.concurrentConsumers(2)
+		.recoveryInterval(5000)
+		.defaultReplyTo(defaultReplyTo().getName()))
+```
+
+Now:
+
+```java
+.from(Amqp.inboundGateway(rabbitConnectionFactory, amqpTemplate, queue())
+		.id("amqpInboundGateway")
+		.configureContainer(c -> c
+			.recoveryInterval(5000)
+			.concurrentConsumers(1))
+		.defaultReplyTo(defaultReplyTo().getName()))
+```
+
 ##  STOMP Support and Reactor 3.0
 
 The `Reactor2TcpStompSessionManager` has been renamed to the `ReactorNettyTcpStompSessionManager` and it is based on a new `ReactorNettyTcpStompClient` from Spring Framework `5.0`.
