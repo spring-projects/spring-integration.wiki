@@ -199,3 +199,15 @@ The `RedisLock` object representation in the store does not make sense because i
 A `ZADD` Redis command `INCR` option is now evaluated to `false` by default, to align with the redis default.
 Also, previously, it could only be configured using the `RedisHeaders.ZSET_INCREMENT_SCORE` message header.
 Now, the `RedisStoreWritingMessageHandler` provides the `setZsetIncrementExpression()` option which can use any expression that evaluates to a boolean.
+
+## Read only headers
+
+The `id` and `timestamp` message headers are read only and they are populated only by the framework during message creation. 
+Any attempts to override or supply your own values are ignored in the `MessageBuilder`.
+Since version `4.3.11` end-user configuration with an attempt to modify those headers are marked with warning message.
+For example gateway configuration with the `@Header(MessageHeaders.ID)` or similar for `HeaderEnricher` and `HeaderFilter` leads to the warning in logs like:
+
+```
+Messaging Gateway cannot override 'id' and 'timestamp' read-only headers
+```
+Starting from `5.0` this warning has been changed to the `BeanInitializationException` throwing.
