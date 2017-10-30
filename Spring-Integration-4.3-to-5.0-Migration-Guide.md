@@ -144,6 +144,9 @@ Reactor `2.x` components aren't supported any more.
 
 The `DefaultAmqpHeaderMapper` now maps the `AmqpHeaders.CORRELATION_ID` (`amqp_correlationId`) to/from `String`. Previously, it mapped to/from `byte[]`.
 
+Also, the outbound endpoints now have a new property `headersMappedLast`; when false (default), headers set by the message converter take precedence over headers in the outbound message; when `true`, headers in the outbound message take precedence.
+Previously, the behavior depended on the type of the message converter; see the note under [Outbound Message Conversion](https://docs.spring.io/spring-integration/docs/5.0.0.BUILD-SNAPSHOT/reference/html/amqp.html#content-type-conversion-outbound) for more information.
+
 ##  FileWritingMessageHandler Flush Predicates
 
 The `FlushPredicate` and `MessageFlushPredicate` have an addition parameter `firstWrite` - the time a new (or previously closed) file was first written to.
