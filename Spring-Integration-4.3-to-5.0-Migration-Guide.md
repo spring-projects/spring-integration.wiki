@@ -36,7 +36,7 @@ Although the project has been generally merged, some changes have happened:
  * `MapBuilder`, `StringStringMapBuilder` and `PropertiesBuilder` to the `org.springframework.integration.support`;
  * `MessageProcessorMessageSource` to the `org.springframework.integration.endpoint`;
 
-- `org.springframework.integration.dsl.support.tuple` classes have been replaced for usage for similar from the package `reactor.util.function`, which is now mandatory dependency Reactor `3.0`.
+- `org.springframework.integration.dsl.support.tuple` classes have been replaced for usage for similar from the package `reactor.util.function`, which is now mandatory dependency Reactor `3.1`.
 
 - Classes `DslIntegrationConfigurationInitializer` and `IntegrationFlowBeanPostProcessor` from the package `org.springframework.integration.dsl.config` have been moved to the `org.springframework.integration.config.dsl`.
 
@@ -134,7 +134,11 @@ Now:
 		.defaultReplyTo(defaultReplyTo().getName()))
 ```
 
-##  STOMP Support and Reactor 3.0
+The `RemoteFileInboundChannelAdapterSpec` now doesn't compose the `FileListFilter` in its `.filter()` option, but just overrides everything previously configured in the target `AbstractInboundFileSynchronizer`.
+Alongside with the `regexFilter()` and `patternFilter()` they all are mutually exclusive and the last one in method chain definition wins.
+To compose, let's say, the regex filter with some other custom filtering logic the `CompositeFileListFilter` (or `ChainFileListFilter`) must be used for the `.filter()` option.
+
+##  STOMP Support and Reactor 3.1
 
 The `Reactor2TcpStompSessionManager` has been renamed to the `ReactorNettyTcpStompSessionManager` and it is based on a new `ReactorNettyTcpStompClient` from Spring Framework `5.0`.
 Reactor `2.x` components aren't supported any more.
