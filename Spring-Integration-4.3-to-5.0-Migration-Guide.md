@@ -218,3 +218,9 @@ For example gateway configuration with the `@Header(MessageHeaders.ID)` or simil
 Messaging Gateway cannot override 'id' and 'timestamp' read-only headers
 ```
 Starting from `5.0` this warning has been changed to the `BeanInitializationException` throwing.
+
+## ExpressionEvaluatingTransactionSynchronizationProcessor and Message to send
+
+Previously the `ExpressionEvaluatingTransactionSynchronizationProcessor` has wrapped a result of the expression evaluation into the `Message` `payload` unconditionally. 
+Now if it is a `Message` already, that one is used for the sending as is, without wrapping to a new `Message`.
+If the logic is based on the headers propagation, the SpEL evaluation must supply them from the request message manually now.
