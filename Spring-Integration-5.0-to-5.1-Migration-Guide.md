@@ -36,3 +36,26 @@ Previously:
 ## Integration Evaluation Context Bean
 
 An `integrationSimpleEvaluationContext` bean for the `SimpleEvaluationContext` is register now alongside with the `integrationEvaluationContext` bean for the `StandardEvaluationContext`. Therefore an injection for the `EvaluationContext` should be reconsidered for the appropriate bean to use.
+
+## Gemfire Module
+
+Right now this module is based on the Open Source [Spring Data for Apache Geode](https://github.com/spring-projects/spring-data-geode) project as transitive dependency. 
+To switch to the commercial Pivotal GemFire based [Spring Data for Pivotal GemFire](https://projects.spring.io/spring-data-gemfire/), exclude `spring-data-geode` from dependencies and add `spring-data-gemfire`:
+
+````xml
+<dependency>
+    <groupId>org.springframework.integration</groupId>
+    <artifactId>spring-integration-gemfire</artifactId>
+    <exclusions>
+        <exclusion>
+            <groupId>org.springframework.data</groupId>
+            <artifactId>spring-data-geode</artifactId>
+        </exclusion>
+    </exclusions>
+</dependency>
+
+<dependency>
+    <groupId>org.springframework.data</groupId>
+    <artifactId>spring-data-gemfire</artifactId>
+</dependency>
+````
