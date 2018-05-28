@@ -2,8 +2,6 @@ Spring Integration 2.0 to 2.1 Migration Guide
 =============================================
 For reference see: https://jira.springsource.org/browse/INT-2324
 
-This migration guide explicitly covers the changes between [Spring Integration](http://www.springsource.org/spring-integration) 2.0 to 2.1. For earlier versions please see: the [Spring Integration 1.0 to 2.0 Migration Guide](http://www.springsource.org/node/2976).
-
 ## Dependencies
 
 ### Spring
