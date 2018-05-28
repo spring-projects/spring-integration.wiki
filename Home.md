@@ -4,7 +4,7 @@ Welcome to the spring-integration wiki!
 * [[Administrator-Guidelines]]
 * [[Spring Integration Framework Code Style]]
 * [[Resources]]
-* [[Spring Integration 2.0 to 2.1 Migration Guide]]
+* [[Spring Integration 1.0 to 2.0 Migration Guide]]
 * [[Spring Integration 2.0 to 2.1 Migration Guide]]
 * [[Spring Integration 2.1 to 2.2 Migration Guide]]
 * [[Spring Integration 2.2 to 3.0 Migration Guide]]
