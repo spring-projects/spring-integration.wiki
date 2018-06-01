@@ -59,3 +59,8 @@ To switch to the commercial Pivotal GemFire based [Spring Data for Pivotal GemFi
     <artifactId>spring-data-gemfire</artifactId>
 </dependency>
 ````
+
+## AMQP contentType Header Mapping
+
+The `contentType` header is no longer incorrectly mapped to the `MessageProperties.headers` map; it is only mapped to the `MessageProperties.contentType` property (which is represented as `content_type` in RabbitMQ.
+Previously the header was mapped in both places.
