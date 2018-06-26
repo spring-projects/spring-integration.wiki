@@ -64,3 +64,8 @@ To switch to the commercial Pivotal GemFire based [Spring Data for Pivotal GemFi
 
 The `contentType` header is no longer incorrectly mapped as an entry in the `MessageProperties.headers` map; it is only mapped to the `MessageProperties.contentType` property (which is represented as `content_type` in RabbitMQ).
 Previously the header was mapped in both places.
+
+## An Aggregator group timeout
+
+Now a negative `groupTimeout` results in the immediate group expiration functionality without any scheduling.
+Only the `null` result of the `groupTimeout` calculation is treated as like "do nothing" for the current message to process.
