@@ -69,3 +69,9 @@ Previously the header was mapped in both places.
 
 Now a negative `groupTimeout` results in the immediate group expiration functionality without any scheduling.
 Only the `null` result of the `groupTimeout` calculation is treated as like "do nothing" for the current message to process.
+
+## The @Publisher annotation processing
+
+Now to enable a `@Publisher` annotation AOP proxying, the `@EnablePublisher` must be declared on some `@Configuration` class.
+The work which is done by the `PublisherAnnotationBeanPostProcessor` to scan classes for the `@Publisher` annotation is too heavy, so the Framework doesn't register it by default any more.
+With the XML configuration, for the same purpose, the `<int:enable-publisher>` sub-element must be declared on the `<int:annotation-config>`.
