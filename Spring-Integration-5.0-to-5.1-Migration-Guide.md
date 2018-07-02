@@ -1,4 +1,17 @@
-## Classes and Packages Tangles
+## Table of Contents
+
+- [Classes and Package Tangles](#classes-and-package-tangles)
+- [IntegrationFlowContext](#integrationFlowContext)
+- [Dispatcher Exceptions](#dispatcherExceptions)
+- [Integration Evaluation Context Bean](#integration-evaluation-context-bean)
+- [Gemfire Module](#gemfire-module)
+- [AMQP contentType Header Mapping](#amqp-contentType-header-mapping)
+- [Aggregator group timeout](#aggregator-group-timeout)
+- [@Publisher annotation processing](#publisher-annotation-processing)
+- [Streaming Remote File Source Comparators](#streaming-remote-file-source-comparators)
+
+
+## Classes and Package Tangles
 
 - move `StaticMessageHeaderAccessor` to root `integration` package
 - move acknowledgment related classes to a new `acks` package
@@ -35,7 +48,7 @@ Previously:
 
 ## Integration Evaluation Context Bean
 
-An `integrationSimpleEvaluationContext` bean for the `SimpleEvaluationContext` is register now alongside with the `integrationEvaluationContext` bean for the `StandardEvaluationContext`. Therefore an injection for the `EvaluationContext` should be reconsidered for the appropriate bean to use.
+An `integrationSimpleEvaluationContext` bean for the `SimpleEvaluationContext` is now registered along with the `integrationEvaluationContext` bean for the `StandardEvaluationContext`. Therefore an injection for the `EvaluationContext` should be reconsidered for the appropriate bean to use.
 
 ## Gemfire Module
 
@@ -65,13 +78,18 @@ To switch to the commercial Pivotal GemFire based [Spring Data for Pivotal GemFi
 The `contentType` header is no longer incorrectly mapped as an entry in the `MessageProperties.headers` map; it is only mapped to the `MessageProperties.contentType` property (which is represented as `content_type` in RabbitMQ).
 Previously the header was mapped in both places.
 
-## An Aggregator group timeout
+## Aggregator group timeout
 
 Now a negative `groupTimeout` results in the immediate group expiration functionality without any scheduling.
 Only the `null` result of the `groupTimeout` calculation is treated as like "do nothing" for the current message to process.
 
-## The @Publisher annotation processing
+## @Publisher annotation processing
 
 Now to enable a `@Publisher` annotation AOP proxying, the `@EnablePublisher` must be declared on some `@Configuration` class.
 The work which is done by the `PublisherAnnotationBeanPostProcessor` to scan classes for the `@Publisher` annotation is too heavy, so the Framework doesn't register it by default any more.
 With the XML configuration, for the same purpose, the `<int:enable-publisher>` sub-element must be declared on the `<int:annotation-config>`.
+
+## Streaming Remote File Source Comparators
+
+`Comparator`s used to sort remote file lists for streaming inbound channel adapters are now applied to the raw object representing the remote file, rather than an `AbstractFileInfo` object.
+e.g. for FTP, use `Comparator<FTPFile>` and for SFTP, use `Comparator<LsEntry>`.
