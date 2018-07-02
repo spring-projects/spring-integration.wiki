@@ -1,11 +1,11 @@
 ## Table of Contents
 
 - [Classes and Package Tangles](#classes-and-package-tangles)
-- [IntegrationFlowContext](#integrationFlowContext)
-- [Dispatcher Exceptions](#dispatcherExceptions)
+- [IntegrationFlowContext](#integrationflowcontext)
+- [Dispatcher Exceptions](#dispatcher-exceptions)
 - [Integration Evaluation Context Bean](#integration-evaluation-context-bean)
 - [Gemfire Module](#gemfire-module)
-- [AMQP contentType Header Mapping](#amqp-contentType-header-mapping)
+- [AMQP contentType Header Mapping](#amqp-contenttype-header-mapping)
 - [Aggregator group timeout](#aggregator-group-timeout)
 - [@Publisher annotation processing](#publisher-annotation-processing)
 - [Streaming Remote File Source Comparators](#streaming-remote-file-source-comparators)
