@@ -53,3 +53,8 @@ This includes filter-related settings such as `prevent-duplicates` (which intern
 The `XPathMessageSplitter` is now based on the iterator algorithm for more optimized records processing. 
 Returning internal `NodeListIterator`, this functionality eliminates the possibility to determine the amount of the splitted items.
 The `sequenceSize` header is `0` in this case.
+
+## JMS
+
+The `JmsMessageDrivenEndpoint` now configures a default acknowledge mode to the `transacted`, unless an external container is provided, in which case the container should be configured as needed. 
+It is recommended to use `transacted` with the `DefaultMessageListenerContainer` to avoid message loss.
