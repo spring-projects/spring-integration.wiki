@@ -99,5 +99,5 @@ e.g. for FTP, use `Comparator<FTPFile>` and for SFTP, use `Comparator<LsEntry>`.
 
 The `GenericHandler.handle()` now expects a `MessageHeaders` type for the second argument instead of plain `Map<String, Object>`.
 This is done for better end-user experience, especially for type-safe retrieval.
-The existing lambdas in the  Java DSL's `.handle()` is fully compatible.
+The existing lambdas in the  Java DSL's `.handle()` is fully compatible, but need recompilation for a new `GenericHandler` byte code.
 Only direct `GenericHandler` interface implementations have to be changed accordingly a new API.
