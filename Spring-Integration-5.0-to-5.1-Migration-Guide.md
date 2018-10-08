@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- [Classes and Package Tangles](#classes-and-package-tangles)
+- [Class and Package Tangles](#classes-and-package-tangles)
 - [IntegrationFlowContext](#integrationflowcontext)
 - [Dispatcher Exceptions](#dispatcher-exceptions)
 - [Integration Evaluation Context Bean](#integration-evaluation-context-bean)
@@ -11,7 +11,7 @@
 - [Streaming Remote File Source Comparators](#streaming-remote-file-source-comparators)
 
 
-## Classes and Package Tangles
+## Class and Package Tangles
 
 - move `StaticMessageHeaderAccessor` to root `integration` package
 - move acknowledgment related classes to a new `acks` package
