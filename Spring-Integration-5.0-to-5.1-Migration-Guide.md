@@ -9,7 +9,7 @@
 - [Aggregator group timeout](#aggregator-group-timeout)
 - [@Publisher annotation processing](#publisher-annotation-processing)
 - [Streaming Remote File Source Comparators](#streaming-remote-file-source-comparators)
-- [GenericHandler and MessageHeaders](#generic-handler-message-headers)
+- [GenericHandler and MessageHeaders](#generichandler-and-messageheaders)
 
 
 ## Class and Package Tangles
