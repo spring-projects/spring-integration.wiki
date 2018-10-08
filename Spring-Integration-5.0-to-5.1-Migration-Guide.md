@@ -9,6 +9,7 @@
 - [Aggregator group timeout](#aggregator-group-timeout)
 - [@Publisher annotation processing](#publisher-annotation-processing)
 - [Streaming Remote File Source Comparators](#streaming-remote-file-source-comparators)
+- [GenericHandler and MessageHeaders](#generic-handler-message-headers)
 
 
 ## Class and Package Tangles
@@ -93,3 +94,10 @@ With the XML configuration, for the same purpose, the `<int:enable-publisher>` s
 
 `Comparator`s used to sort remote file lists for streaming inbound channel adapters are now applied to the raw object representing the remote file, rather than an `AbstractFileInfo` object.
 e.g. for FTP, use `Comparator<FTPFile>` and for SFTP, use `Comparator<LsEntry>`.
+
+## GenericHandler and MessageHeaders
+
+The `GenericHandler.handle()` now expects a `MessageHeaders` type for the second argument instead of plain `Map<String, Object>`.
+This is done for better end-user experience, especially for type-safe retrieval.
+The existing lambdas in the  Java DSL's `.handle()` is fully compatible.
+Only direct `GenericHandler` interface implementations have to be changed accordingly a new API.
