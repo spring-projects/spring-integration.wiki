@@ -6,7 +6,7 @@
 - [Integration Evaluation Context Bean](#integration-evaluation-context-bean)
 - [Gemfire Module](#gemfire-module)
 - [AMQP contentType Header Mapping](#amqp-contenttype-header-mapping)
-- [Aggregator group timeout](#aggregator-group-timeout)
+- [Aggregator Changes](#aggregator-changes)
 - [@Publisher annotation processing](#publisher-annotation-processing)
 - [Streaming Remote File Source Comparators](#streaming-remote-file-source-comparators)
 - [GenericHandler and MessageHeaders](#generichandler-and-messageheaders)
@@ -79,10 +79,14 @@ To switch to the commercial Pivotal GemFire based [Spring Data for Pivotal GemFi
 The `contentType` header is no longer incorrectly mapped as an entry in the `MessageProperties.headers` map; it is only mapped to the `MessageProperties.contentType` property (which is represented as `content_type` in RabbitMQ).
 Previously the header was mapped in both places.
 
-## Aggregator group timeout
+## Aggregator Changes
 
 Now a negative `groupTimeout` results in the immediate group expiration functionality without any scheduling.
 Only the `null` result of the `groupTimeout` calculation is treated as like "do nothing" for the current message to process.
+
+Now an `AbstractCorrelatingMessageHandler` performs a `MessageBuilder.popSequenceDetails()` message headers modification for the proper splitter-aggregator scenario with several nested levels. 
+This functionality can be controlled by a new `popSequence` `boolean` property, so the `MessageBuilder.popSequenceDetails()` can be disabled in some scenarios when correlation details have not been populated by the standard splitter, for example.
+Also an `AbstractAggregatingMessageGroupProcessor` returns now an `AbstractIntegrationMessageBuilder` instead of the whole `Message` for optimization.
 
 ## @Publisher annotation processing
 
