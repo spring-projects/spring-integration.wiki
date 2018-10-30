@@ -10,7 +10,7 @@
 - [@Publisher annotation processing](#publisher-annotation-processing)
 - [Streaming Remote File Source Comparators](#streaming-remote-file-source-comparators)
 - [GenericHandler and MessageHeaders](#generichandler-and-messageheaders)
-
+- [Twitter Support](#twitter-support)
 
 ## Class and Package Tangles
 
@@ -105,3 +105,7 @@ The `GenericHandler.handle()` now expects a `MessageHeaders` type for the second
 This is to provide a better end-user experience, especially for type-safe header retrieval.
 Existing lambdas in the  Java DSL's `.handle()` are fully compatible, but need recompilation for the new `GenericHandler` byte code.
 Only direct `GenericHandler` interface implementations have to be changed accordingly for the new API.
+
+## Twitter Support
+
+Since Spring Social project is heading to its [End of Life](https://spring.io/blog/2018/07/03/spring-social-end-of-life-announcement), we have moved `spring-integration-twitter` module to separate project under [Spring Integration Extensions](https://github.com/spring-projects/spring-integration-extensions) umbrella and now it is available as a separate artifact `org.springframework.integration:spring-integration-social-twitter:1.0.0.RELEASE`.
