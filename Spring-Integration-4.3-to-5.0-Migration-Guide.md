@@ -224,3 +224,7 @@ Starting from `5.0` this warning has been changed to the `BeanInitializationExce
 Previously the `ExpressionEvaluatingTransactionSynchronizationProcessor` has wrapped a result of the expression evaluation into the `Message` `payload` unconditionally. 
 Now if it is a `Message` already, that one is used for the sending as is, without wrapping to a new `Message`.
 If the logic is based on the headers propagation, the SpEL evaluation must supply them from the request message manually now.
+
+## RabbitMQ Prefetch
+
+Spring AMQP increased the default `prefetchCount` from 1 to 250 t improve out-of-the-box performance; to revert to the previous behavior, set the container property to 1.
