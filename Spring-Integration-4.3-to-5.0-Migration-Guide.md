@@ -228,3 +228,5 @@ If the logic is based on the headers propagation, the SpEL evaluation must suppl
 ## RabbitMQ Prefetch
 
 Spring AMQP increased the default `prefetchCount` from 1 to 250 t improve out-of-the-box performance; to revert to the previous behavior, set the container property to 1.
+
+See the [Spring AMQP 2.0 What's New?](https://docs.spring.io/spring-amqp/reference/html/_change_history.html#_prefetch_default_value).
