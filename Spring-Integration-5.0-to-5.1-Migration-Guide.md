@@ -108,4 +108,4 @@ Only direct `GenericHandler` interface implementations have to be changed accord
 
 ## Twitter Support
 
-Since Spring Social project is heading to its [End of Life](https://spring.io/blog/2018/07/03/spring-social-end-of-life-announcement), we have moved `spring-integration-twitter` module to separate project under [Spring Integration Extensions](https://github.com/spring-projects/spring-integration-extensions) umbrella and now it is available as a separate artifact `org.springframework.integration:spring-integration-social-twitter:1.0.0.RELEASE`.
+Since Spring Social project is heading to its [End of Life](https://spring.io/blog/2018/07/03/spring-social-end-of-life-announcement), we have moved the `spring-integration-twitter` module to a separate project under [Spring Integration Extensions](https://github.com/spring-projects/spring-integration-extensions) umbrella and now it is available as a separate artifact `org.springframework.integration:spring-integration-social-twitter:1.0.0.RELEASE`.
