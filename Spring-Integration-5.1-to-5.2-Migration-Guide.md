@@ -13,8 +13,9 @@ The `VetoCapableInterceptor.shouldIntercept()` signature has been changed to acc
 ## JDBC Outbound Gateway maxRows
 
 If the `maxRows` for the `JdbcOutboundGateway` is `> 1`, the query result is returned as a `List` even if it contains only one item.
-Previously such a behavior was like return only that single item independently of the `maxRows` configuration.
-Such a logic may break some functionality, when we always expect the list of results.
+Previously when only one item was retrieved the payload was the item itself, independent of the `maxRows` configuration.
+Always returning a list makes user code simpler, but this change may break some existing applications.
+Most likely, however, it won't because, presumably, such apps would always check for both an object or a list of objects; this is no longer necessary since it will always be a list.
 
 ## DSL `publishSubscribeChannel` Behavior Change
 
