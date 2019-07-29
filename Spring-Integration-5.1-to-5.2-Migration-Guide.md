@@ -2,7 +2,7 @@
 
 - [Deprecated ChannelInterceptorAware](#deprecated-channelinterceptoraware)
 - [JDBC Outbound Gateway maxRows](#jdbc-outbound-gateway-maxrows)
-- [DSL `puplishSubscribeChannel` Behavior Change](#dsl-publishSubcribeChannel-behavior-change)
+- [DSL `puplishSubscribeChannel` Behavior Change](#dsl-publishsubcribechannel-behavior-change)
 
 ## Deprecated ChannelInterceptorAware
 
