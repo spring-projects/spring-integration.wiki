@@ -35,3 +35,11 @@ If this flow is defined in a static `@Bean` definition, the subscribers are invo
 However, with previous releases, if the flow is registered dynamically with the `IntegrationFlowContext`, the subscribers were invoked last to first.
 
 Starting with the 5.2 release, the subscribers are invoked in the natural (first to last) order, regardless of static Vs. dynamic registration.
+
+
+## (S)FTP Session getHostPort() contract
+
+The `org.springframework.integration.file.remote.session.Session` provides a `getHostPort()` contract to be implemented as a remote host and port pair (e.g. `localhost:22` for local FTP server).
+The `FtpSession` provides an implementation as a result of `this.client.getRemoteAddress().getHostName() + ':' + this.client.getRemotePort()` expression.
+The `SftpSession` as `this.jschSession.getHost() + ':' + this.jschSession.getPort()`.
+This contract must not return `null`.
