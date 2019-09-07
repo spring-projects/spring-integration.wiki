@@ -43,3 +43,9 @@ The `org.springframework.integration.file.remote.session.Session` provides a `ge
 The `FtpSession` provides an implementation as a result of `this.client.getRemoteAddress().getHostName() + ':' + this.client.getRemotePort()` expression.
 The `SftpSession` as `this.jschSession.getHost() + ':' + this.jschSession.getPort()`.
 This contract must not return `null`.
+
+## GatewayMethodMetadata payloadExpression
+
+The `GatewayMethodMetadata.setPayloadExpression()` now requires an `Expression` instead of plain `String`.
+As well as `getPayloadExpression()` returns now an `Expression` instead of `String`.
+We can't keep a `String`-based setter/getter because XML parser relies on the Java Beans introspector to populate properties.
