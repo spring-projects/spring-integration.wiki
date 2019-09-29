@@ -4,7 +4,7 @@
 - [JDBC Outbound Gateway maxRows](#jdbc-outbound-gateway-maxrows)
 - [DSL `puplishSubscribeChannel` Behavior Change](#dsl-publishsubcribechannel-behavior-change)
 - [GatewayMethodMetadata payloadExpression](#gatewaymethodMetadata-payloadExpression)
-- [Jackson 2.10](#jackson-2.10)
+- [Jackson 2.10](#jackson-210)
 
 ## Deprecated ChannelInterceptorAware
 
