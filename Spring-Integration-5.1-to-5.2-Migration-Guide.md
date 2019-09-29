@@ -3,6 +3,8 @@
 - [Deprecated ChannelInterceptorAware](#deprecated-channelinterceptoraware)
 - [JDBC Outbound Gateway maxRows](#jdbc-outbound-gateway-maxrows)
 - [DSL `puplishSubscribeChannel` Behavior Change](#dsl-publishsubcribechannel-behavior-change)
+- [GatewayMethodMetadata payloadExpression](#gatewaymethodMetadata-payloadExpression)
+- [Jackson 2.10](#jackson-2.10)
 
 ## Deprecated ChannelInterceptorAware
 
@@ -49,3 +51,7 @@ This contract must not return `null`.
 The `GatewayMethodMetadata.setPayloadExpression()` now requires an `Expression` instead of plain `String`.
 As well as `getPayloadExpression()` returns now an `Expression` instead of `String`.
 We can't keep a `String`-based setter/getter because XML parser relies on the Java Beans introspector to populate properties.
+
+## Jackson 2.10
+
+The minimum requirements for Jackson JSON process is now version `2.10` because of some breaking changes in its API.
