@@ -2,6 +2,7 @@
 
 - [Deprecation Removals](#deprecation-removals)
 - [MongoDb Driver 4.0](#mongodb-driver-40)
+- [FileSplitter JSON](#filesplitter-json)
 
 ## Deprecation Removals
 
@@ -18,3 +19,8 @@ implementation "org.springframework.integration:spring-integration-mongodb"
 implementation "org.mongodb:mongodb-driver-reactivestreams"
 // implementation "org.mongodb:mongodb-driver-sync"
 ```
+
+## FileSplitter JSON
+
+The `FileSplitter` doesn't require a JSON processor (e.g. Jackson) presence in the classpath any more.
+It uses now a `SimpleJsonSerializer` for its `FileMarker` serialization when a `markersJson` is configured.
