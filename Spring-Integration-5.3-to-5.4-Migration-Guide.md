@@ -1,7 +1,7 @@
 ## Table of Contents
 
 - [Java DSL changes](#java-dsl-changes)
-- [MongoDb changes](#mongo-db-changes)
+- [MongoDb changes](#mongodb-changes)
 
 ## Java DSL changes
 
