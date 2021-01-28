@@ -17,4 +17,5 @@ Welcome to the spring-integration wiki!
 * [[Spring Integration 5.1 to 5.2 Migration Guide]]
 * [[Spring Integration 5.2 to 5.3 Migration Guide]]
 * [[Spring Integration 5.3 to 5.4 Migration Guide]]
+* [[Spring Integration 5.4 to 5.5 Migration Guide]]
 * [[Advanced Configuration Techniques]]
