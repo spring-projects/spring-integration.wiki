@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- [Global Error Channel](#global-error-channnel)
+- [Global Error Channel](#global-error-channel)
 
 ## Global Error Channel
 
