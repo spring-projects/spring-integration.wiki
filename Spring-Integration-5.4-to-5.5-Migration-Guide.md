@@ -1,6 +1,7 @@
 ## Table of Contents
 
 - [Global Error Channel](#global-error-channel)
+- [HTTP Outbound Endpoint and Content-Type header](#http-outbound-endpoint-and-content-type-header)
 
 ## Global Error Channel
 
@@ -11,3 +12,10 @@ The global default `errorCahnnel`, created by the Framework automatically (if do
 
 They are made as `true` by default for better end-user experience when there is no subscribers to handle errors or when one of the subscribers fails and the rest should process an error yet.
 If the application logic is based on a default (`false`) value for those options, it is better to reconsider configuration in favor of custom error channel (not global), or change those properties in the `META-INF/spring.integration.properties` file.
+
+## HTTP Outbound Endpoint and Content-Type header
+
+The HTTP request `Content-Type` header is not populated as an `application/x-java-serialized-object` fallback value in the HTTP Outbound Gateway and Channel Adapter.
+Now the final decision how to convert a request body and what `Content-Type` header to populate is deferred to the `RestTemplate` and its `HttpMessageConverter` set.
+For example if you'd like to have your payload sent as a JSON, a `MappingJackson2HttpMessageConverter` should be provided to the `RestTemplate` or via `HttpRequestExecutingMessageHandler.setMessageConverters()`. This way the payload is going to be serialized as a JSON and `application/json` is set to the `Content-Type` request header.
+Previously we had to use a `HeaderEnricher` upfront providing an explicit `contentType` header to enforce a specific converter in the target HTTP Outbound Endpoint.
