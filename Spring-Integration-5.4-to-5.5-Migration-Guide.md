@@ -2,6 +2,8 @@
 
 - [Global Error Channel](#global-error-channel)
 - [HTTP Outbound Endpoint and Content-Type header](#http-outbound-endpoint-and-content-type-header)
+- [0 for `maxMessagesPerPoll`](#0-for-maxmessagesperpoll)
+
 
 ## Global Error Channel
 
@@ -19,3 +21,9 @@ The HTTP request `Content-Type` header is not populated as an `application/x-jav
 Now the final decision how to convert a request body and what `Content-Type` header to populate is deferred to the `RestTemplate` and its `HttpMessageConverter` set.
 For example if you'd like to have your payload sent as a JSON, a `MappingJackson2HttpMessageConverter` should be provided to the `RestTemplate` or via `HttpRequestExecutingMessageHandler.setMessageConverters()`. This way the payload is going to be serialized as a JSON and `application/json` is set to the `Content-Type` request header.
 Previously we had to use a `HeaderEnricher` upfront providing an explicit `contentType` header to enforce a specific converter in the target HTTP Outbound Endpoint.
+
+## 0 for `maxMessagesPerPoll`
+
+An `AbstractPollingEndpoint` (source polling channel adapter and polling consumer) treats `maxMessagesPerPoll == 0` as to skip calling the source.
+It can be changed to different value later on, e.g. via a Control Bus.
+Previously `0` had the same meaning as negative value - retrieve unlimited messages until the source returns null.
