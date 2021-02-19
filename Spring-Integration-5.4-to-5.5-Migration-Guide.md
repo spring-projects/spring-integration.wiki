@@ -3,6 +3,7 @@
 - [Global Error Channel](#global-error-channel)
 - [HTTP Outbound Endpoint and Content-Type header](#http-outbound-endpoint-and-content-type-header)
 - [0 for `maxMessagesPerPoll`](#0-for-maxmessagesperpoll)
+- [`IntegrationProperties`](#integrationproperties)
 
 
 ## Global Error Channel
@@ -27,3 +28,10 @@ Previously we had to use a `HeaderEnricher` upfront providing an explicit `conte
 An `AbstractPollingEndpoint` (source polling channel adapter and polling consumer) treats `maxMessagesPerPoll == 0` as to skip calling the source.
 It can be changed to different value later on, e.g. via a Control Bus.
 Previously `0` had the same meaning as negative value - retrieve unlimited messages until the source returns null.
+
+## `IntegrationProperties`
+
+The global integration properties have to be configured as a bean (if any) of an `IntegrationProperties` instance instead of now deprecated `java.util.Properties` representation.
+This becomes easier to configure via predefined setters on the `IntegrationProperties` instead of trying to discover what exactly property entries have to be provided for the `java.util.Properties` bean definition. 
+The `META-INF/spring.integration.properties` file configuration is still supported.
+See [Global Properties](https://docs.spring.io/spring-integration/docs/current/reference/html/configuration.html#global-properties) documentation for more information.
