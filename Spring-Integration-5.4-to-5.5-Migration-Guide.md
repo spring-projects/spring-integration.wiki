@@ -4,7 +4,7 @@
 - [HTTP Outbound Endpoint and Content-Type header](#http-outbound-endpoint-and-content-type-header)
 - [0 for `maxMessagesPerPoll`](#0-for-maxmessagesperpoll)
 - [`IntegrationProperties`](#integrationproperties)
-
+- [Fail fast in the `JmsMessageDrivenEndpoint`](#fail-fast-in-the-jmsmessagedrivenendpoint)
 
 ## Global Error Channel
 
@@ -35,3 +35,10 @@ The global integration properties have to be configured as a bean (if any) of an
 This becomes easier to configure via predefined setters on the `IntegrationProperties` instead of trying to discover what exactly property entries have to be provided for the `java.util.Properties` bean definition. 
 The `META-INF/spring.integration.properties` file configuration is still supported.
 See [Global Properties](https://docs.spring.io/spring-integration/docs/current/reference/html/configuration.html#global-properties) documentation for more information.
+
+## Fail fast in the `JmsMessageDrivenEndpoint`
+
+Previously the `JmsMessageDrivenEndpoint` only logs a warn about already provided listener.
+Turns out this is not enough for end-users and they may miss the warn message in the logs somehow having some problems at runtime trying to determine find out the root of unexpected behavior.
+The warn message has been changed to the `Assert.isNull()` to fail fast, so end-user .
+Same is done in the `KafkaMessageDrivenChannelAdapter` & `AmqpInboundChannelAdapter`
