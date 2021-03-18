@@ -5,6 +5,7 @@
 - [0 for `maxMessagesPerPoll`](#0-for-maxmessagesperpoll)
 - [`IntegrationProperties`](#integrationproperties)
 - [Fail fast in the `JmsMessageDrivenEndpoint`](#fail-fast-in-the-jmsmessagedrivenendpoint)
+- [JUnit 4 is `optional` dependency](#junit-4-is-optional-dependency)
 
 ## Global Error Channel
 
@@ -42,3 +43,7 @@ Previously the `JmsMessageDrivenEndpoint` only logs a warn about already provide
 Turns out this is not enough for end-users and they may miss the warn message in the logs somehow having some problems at runtime trying to determine find out the root of unexpected behavior.
 The warn message has been changed to the `Assert.isNull()` to fail fast, so end-user .
 Same is done in the `KafkaMessageDrivenChannelAdapter` & `AmqpInboundChannelAdapter`
+
+## JUnit 4 is `optional` dependency
+
+The `spring-integration-test-support` has change its `api` dependency for the JUnit 4 to the `optionalApi` one since more and more projects rely now on JUnit 5 and therefore they must exclude JUnit 4 to avoid classpath confusion during development.
