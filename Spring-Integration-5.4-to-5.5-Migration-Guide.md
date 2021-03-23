@@ -6,6 +6,7 @@
 - [`IntegrationProperties`](#integrationproperties)
 - [Fail fast in the `JmsMessageDrivenEndpoint`](#fail-fast-in-the-jmsmessagedrivenendpoint)
 - [JUnit 4 is `optional` dependency](#junit-4-is-optional-dependency)
+- [`MessageGroup.conditon` option](#messagegroupconditon-option)
 
 ## Global Error Channel
 
@@ -47,3 +48,8 @@ Same is done in the `KafkaMessageDrivenChannelAdapter` & `AmqpInboundChannelAdap
 ## JUnit 4 is `optional` dependency
 
 The `spring-integration-test-support` has change its `api` dependency for the JUnit 4 to the `optionalApi` one since more and more projects rely now on JUnit 5 and therefore they must exclude JUnit 4 to avoid classpath confusion during development.
+
+## `MessageGroup.conditon` option
+
+To support a `MessageGroup.conditon` option, the SQL schema scripts for the `INT_MESSAGE_GROUP` table has been changed to add a `CONDITION VARCHAR(255)` column.
+The existing `MARKED BIGINT` column has been removed since it is out of use in the framework for a while.
