@@ -7,6 +7,7 @@
 - [Fail fast in the `JmsMessageDrivenEndpoint`](#fail-fast-in-the-jmsmessagedrivenendpoint)
 - [JUnit 4 is `optional` dependency](#junit-4-is-optional-dependency)
 - [`MessageGroup.conditon` option](#messagegroupconditon-option)
+- [Single `@EnablePublisher`](#single-enablepublisher)
 
 ## Global Error Channel
 
@@ -53,3 +54,10 @@ The `spring-integration-test-support` has change its `api` dependency for the JU
 
 To support a `MessageGroup.conditon` option, the SQL schema scripts for the `INT_MESSAGE_GROUP` table has been changed to add a `CONDITION VARCHAR(255)` column.
 The existing `MARKED BIGINT` column has been removed since it is out of use in the framework for a while.
+
+## Single `@EnablePublisher`
+
+You can enable `@Publisher` now only from a single place: or one `@EnablePublisher` on some `@Configuration` or one `<int:enable-publisher>` sub-element of the `<int:annotation-config>`.
+Previously they could be declared in several places, but must had the same `default-publisher-channel` for proper merging.
+Since there are other properties to consider, it becomes confusing for target projects which one has a precedence during merging.
+So, better to disallow several `@Publisher` enablers and end-user to configure it only from a single place.
