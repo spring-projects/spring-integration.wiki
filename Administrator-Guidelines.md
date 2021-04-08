@@ -2,23 +2,23 @@ These instructions are only relevant to those who have been granted **push** rig
 
 ## Merging Pull Requests
 
-The following steps indicate a typical merge of a Pull Request once its review is complete and it has been approved by at least one team member (other than the original contributor). Note that the button on github can also merge a PR (our comment below emulates the comment it would generate), but while that will only be enabled if the PR can merge cleanly, it will _not_ check if the PR is up-to-date with respect to upstream/master. In order to maintain a clean linear history (with only *merge* commits being non-linear), the following steps include a rebase (and optionally, an interactive squashing rebase as well).
+The following steps indicate a typical merge of a Pull Request once its review is complete and it has been approved by at least one team member (other than the original contributor). Note that the button on github can also merge a PR (our comment below emulates the comment it would generate), but while that will only be enabled if the PR can merge cleanly, it will _not_ check if the PR is up-to-date with respect to upstream/main. In order to maintain a clean linear history (with only *merge* commits being non-linear), the following steps include a rebase (and optionally, an interactive squashing rebase as well).
 
 ```
 // sync up
 git fetch --all
 
-// make sure your local master is up to date
-git checkout master
-git merge upstream/master
+// make sure your local main is up to date
+git checkout main
+git merge upstream/main
 
 // grab the branch for the PR
 git checkout --track johndoe/INT-123 
 
 // make sure that branch is up-to-date
-git rebase master
+git rebase main
 
-// get a quick view of the number of commits past upstream/master
+// get a quick view of the number of commits past upstream/main
 git log --oneline
 
 // At this point, you might even do some basic polishing, but typically
@@ -36,8 +36,8 @@ git rebase -i HEAD~3
 // Do a full build
 ./gradlew build
 
-// go back to the local master
-git checkout master
+// go back to the local main
+git checkout main
 
 // perform a fast-forward merge from the local tracking branch
 git merge INT-123 --ff-only
@@ -45,57 +45,57 @@ git merge INT-123 --ff-only
 // verify that the commit log is linear (the --ff-only should prevent non-linear merges)
 git log --graph --pretty=oneline
 
-// push to your own fork's master
-git push origin master
+// push to your own fork's main
+git push origin main
 
-// push to THE upstream master
-git push upstream master
+// push to THE upstream main
+git push upstream main
 ```
 
-To avoid accidental merge commits, you can configure git to always use fast-forward on master...
+To avoid accidental merge commits, you can configure git to always use fast-forward on main...
 
-    git config branch.master.mergeoptions "--ff-only"
+    git config branch.main.mergeoptions "--ff-only"
 
 Sometimes, however, if there are a number of commits on a topic branch and it is desirable to keep them separate, then use a non-fast-forward merge instead (but you will have to remove the `mergeoptions` above).
 
 ```
-// merge the local tracking branch into master with a comment having this format (and no fast-forward)
+// merge the local tracking branch into main with a comment having this format (and no fast-forward)
 git merge -m "Merge pull request #99 from johndoe/INT-123" --log --no-ff INT-123
 
 // polish the results of the previous --log if necessary
 git commit --amend
 
-// push to your own fork's master
-git push origin master
+// push to your own fork's main
+git push origin main
 
-// push to THE upstream master
-git push upstream master
+// push to THE upstream main
+git push upstream main
 ```
 
-After the branch has been merged, **if** that branch did require rebasing master, then it will not be automatically closed within github. If that's the case, manually close the PR in github, optionally including a comment. GitHub will close the PR if no rebase was required, but you should check the PR list anyway.
+After the branch has been merged, **if** that branch did require rebasing main, then it will not be automatically closed within github. If that's the case, manually close the PR in github, optionally including a comment. GitHub will close the PR if no rebase was required, but you should check the PR list anyway.
 
 ### Common Questions
-1. What if my push to upstream master fails after I've merged the branch into my local master?
-  This can occur if someone else has pushed another PR to the upstream master after your last rebase on the branch.  
+1. What if my push to upstream main fails after I've merged the branch into my local main?
+  This can occur if someone else has pushed another PR to the upstream main after your last rebase on the branch.  
 *The solution is as follows:*
 ```
-// Update your master branch
+// Update your main branch
 git fetch --all
 
 //Reset the index and working tree to remote. 
-git reset --hard upstream/master
+git reset --hard upstream/main
 
 // Go back to your branch
 git checkout INT-123
 
 // Rebase the branch to include all changes
-git rebase master
+git rebase main
 
 // Do a full build
 ./gradlew build
 
-// go back to the local master
-git checkout master
+// go back to the local main
+git checkout main
 
 // perform a fast-forward merge from the local tracking branch
 git merge INT-123 --ff-only
@@ -103,13 +103,13 @@ git merge INT-123 --ff-only
 // verify that the commit log is linear (the --ff-only should prevent non-linear merges)
 git log --graph --pretty=oneline
 
-// push to your own fork's master
-git push origin master
+// push to your own fork's main
+git push origin main
 
-// push to THE upstream master
-git push upstream master
+// push to THE upstream main
+git push upstream main
 ```
-**Warning:** Any changes to tracked files in the local master since &lt;commit&gt; are discarded.
+**Warning:** Any changes to tracked files in the local main since &lt;commit&gt; are discarded.
 
 ## Release Process
 
@@ -134,13 +134,13 @@ Configure your CI build plan to use the [Artifactory Maven 3 or Artifactory Grad
 The Artifactory Bamboo plugin mentioned above also includes sophisticated [Release Management](https://www.jfrog.com/confluence/display/RTF/Bamboo+Artifactory+Plugin+-+Release+Management) capabilities. This feature allows for publishing releases directly from CI, including creating a release branch and/or tag; incrementing the project version; and publishing to the `libs-staging-local`, `libs-milestone-local` or `libs-release-local` repositories as appropriate.
 
 To access this feature, click on the "Default Job" for the 
-[`Master (4.3.x) Spring 4.3.x Snapshot`](https://build.spring.io/browse/INT-B43) build plan (as an example), where you'll see a link to "Artifactory Release Management". Fill out the form fields there and click "Build and Release to Artifactory". Typical values -- in this case for a milestone release -- look something like the following:
+[`Main`](https://build.spring.io/browse/INT-MAIN) build plan (as an example), where you'll see a link to "Artifactory Release Management". Fill out the form fields there and click "Build and Release to Artifactory". Typical values -- in this case for a milestone release -- look something like the following:
 
 [[images/Bamboo_Artifactory_Release_Plugin.png]]
 
 In the example above, the version property key refers to the property of the same name declared in the `gradle.properties` in the root of the source tree. This value will actually be modified and updated in source control during the release process.
 
-Using a 'release branch' is optional and Spring Integration Team doesn't use this feature for their release. This means that updates to `the gradle.properties` file will occur on a branch named `4.3.2.RELEASE` otherwise, helping to isolate the release from changes on the `master` branch, and also allowing for simplified rollback in case a last minute change needs to be made after staging the release. But Spring Integration Team doesn't mind to have such a commit history on `master` during release process.
+Using a 'release branch' is optional and Spring Integration Team doesn't use this feature for their release. This means that updates to `the gradle.properties` file will occur on a branch named `4.3.2.RELEASE` otherwise, helping to isolate the release from changes on the `main` branch, and also allowing for simplified rollback in case a last minute change needs to be made after staging the release. But Spring Integration Team doesn't mind to have such a commit history on `main` during release process.
 
 `Create VCS Tag` is checked and required, indicating that a git tag named `v4.3.2.RELEASE` should be created, pointing to the commit where the version property is incremented.
 
@@ -173,16 +173,16 @@ See [Publishing artifacts to Maven Central](#publishing-artifacts-to-maven-centr
 NOTE: Spring Integration doesn't use `release branch` concept, so the rest of this paragraph is just for an information.
 For example Spring Framework process.
 
-At this point, the release is complete and successful, so the release branch should be merged back into master, e.g.
+At this point, the release is complete and successful, so the release branch should be merged back into main, e.g.
 
     $ cd spring-framework              # your local spring-framework working copy
-    $ git checkout master
+    $ git checkout main
     $ git fetch --all                  # to fetch the branch created during the release
-    $ git merge springsource/master    # make sure you're up to date
+    $ git merge springsource/main    # make sure you're up to date
     $ git merge springsource/3.2.0.M1  # assuming your remote is named 'springsource'
     $ vi gradle.properties             # bump the version to 3.1.0.BUILD-SNAPSHOT
     $ git ci -am"Increment version to 3.2.0.BUILD-SNAPSHOT"
-    $ git push springsource master:master
+    $ git push springsource main:main
 
 ### 5. Announce the release!
 
