@@ -8,6 +8,7 @@
 - [JUnit 4 is `optional` dependency](#junit-4-is-optional-dependency)
 - [`MessageGroup.conditon` option](#messagegroupconditon-option)
 - [Single `@EnablePublisher`](#single-enablepublisher)
+- [Single `@EnableMessageHistory`](#single-enablemessagehistory)
 
 ## Global Error Channel
 
@@ -60,4 +61,11 @@ The existing `MARKED BIGINT` column has been removed since it is out of use in t
 You can enable `@Publisher` now only from a single place: or one `@EnablePublisher` on some `@Configuration` or one `<int:enable-publisher>` sub-element of the `<int:annotation-config>`.
 Previously they could be declared in several places, but must had the same `default-publisher-channel` for proper merging.
 Since there are other properties to consider, it becomes confusing for target projects which one has a precedence during merging.
-So, better to disallow several `@Publisher` enablers and end-user to configure it only from a single place.
+So, better to disallow several `@Publisher` enablers and advise end-user to configure it only from a single place.
+
+## Single `@EnableMessageHistory`
+
+You can enable Message History now only from a single place: or one `@EnableMessageHistory` on some `@Configuration` or one `<int:message-history>` in the XML config.
+Previously they could be declared in several places, but must had the same `tracked-components` for proper merging.
+Since there are other properties to consider, it becomes confusing for target projects which one has a precedence during merging.
+So, better to disallow several message history enablers and advise end-users to configure it only from a single place.
