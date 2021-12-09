@@ -53,7 +53,14 @@ The `spring-integration-test-support` has change its `api` dependency for the JU
 
 ## `MessageGroup.conditon` option
 
-To support a `MessageGroup.conditon` option, the SQL schema scripts for the `INT_MESSAGE_GROUP` table has been changed to add a `CONDITION VARCHAR(255)` column.
+To support a `MessageGroup.conditon` option, the SQL schema scripts for the `INT_MESSAGE_GROUP` table has been changed to add a `GROUP_CONDITION VARCHAR(255)` column.
+
+---
+**NOTE**: Originally this column was called `CONDITION`, but turns out this word is reserved in many RDBMS vendors, e.g. [MySQL reserved words](https://dev.mysql.com/doc/refman/8.0/en/keywords.html).
+So, it is recommended to upgrade to Spring Integration `5.5.7` or later.
+
+---
+
 The existing `MARKED BIGINT` column has been removed since it is out of use in the framework for a while.
 
 ## Single `@EnablePublisher`
