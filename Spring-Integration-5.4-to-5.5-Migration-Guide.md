@@ -6,7 +6,7 @@
 - [`IntegrationProperties`](#integrationproperties)
 - [Fail fast in the `JmsMessageDrivenEndpoint`](#fail-fast-in-the-jmsmessagedrivenendpoint)
 - [JUnit 4 is `optional` dependency](#junit-4-is-optional-dependency)
-- [`MessageGroup.conditon` option](#messagegroupconditon-option)
+- [`MessageGroup.condition` option](#messagegroupcondition-option)
 - [Single `@EnablePublisher`](#single-enablepublisher)
 - [Single `@EnableMessageHistory`](#single-enablemessagehistory)
 
@@ -51,12 +51,12 @@ Same is done in the `KafkaMessageDrivenChannelAdapter` & `AmqpInboundChannelAdap
 
 The `spring-integration-test-support` has change its `api` dependency for the JUnit 4 to the `optionalApi` one since more and more projects rely now on JUnit 5 and therefore they must exclude JUnit 4 to avoid classpath confusion during development.
 
-## `MessageGroup.conditon` option
+## `MessageGroup.condition` option
 
-To support a `MessageGroup.conditon` option, the SQL schema scripts for the `INT_MESSAGE_GROUP` table has been changed to add a `GROUP_CONDITION VARCHAR(255)` column.
+To support the `MessageGroup.condition` option, the SQL schema scripts for the `INT_MESSAGE_GROUP` table have been changed to add a `GROUP_CONDITION VARCHAR(255)` column.
 
 ---
-**NOTE**: Originally this column was called `CONDITION`, but turns out this word is reserved in many RDBMS vendors, e.g. [MySQL reserved words](https://dev.mysql.com/doc/refman/8.0/en/keywords.html).
+**NOTE**: Originally this column was called `CONDITION`, but this word is reserved in many RDBMS vendors, e.g. [MySQL reserved words](https://dev.mysql.com/doc/refman/8.0/en/keywords.html).
 So, it is recommended to upgrade to Spring Integration `5.5.7` or later.
 
 ---
