@@ -53,11 +53,11 @@ The `spring-integration-test-support` has change its `api` dependency for the JU
 
 ## `MessageGroup.condition` option
 
-To support the `MessageGroup.condition` option, the SQL schema scripts for the `INT_MESSAGE_GROUP` table have been changed to add a `GROUP_CONDITION VARCHAR(255)` column.
+To support the `MessageGroup.condition` option, the SQL schema scripts for the `INT_MESSAGE_GROUP` table have been changed to add a `CONDITION VARCHAR(255)` column.
 
 ---
-**NOTE**: Originally this column was called `CONDITION`, but this word is reserved in many RDBMS vendors, e.g. [MySQL reserved words](https://dev.mysql.com/doc/refman/8.0/en/keywords.html).
-So, it is recommended to upgrade to Spring Integration `5.5.7` or later.
+**NOTE**: Turns out the `condition` word is reserved in many RDBMS vendors, e.g. [MySQL reserved words](https://dev.mysql.com/doc/refman/8.0/en/keywords.html).
+Now it is quoted in the SQL scripts and in the `JdbcMessageStore`, so, it is recommended to upgrade to Spring Integration `5.5.7` or later.
 
 ---
 
