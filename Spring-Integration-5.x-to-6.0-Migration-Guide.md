@@ -3,6 +3,7 @@
 - [Introduction](#introduction)
 - [Jakarta Namespace](#jakarta-namespace)
 - [No spring-integration-rmi](#no-spring-integration-rmi)
+- [No array for `poller` annotation attribute](#no-array-for-poller-annotation-attribute)
 
 ## Introduction
 
@@ -23,3 +24,10 @@ In most cases this is not necessary because Spring Integration encapsulates low-
 
 The deprecated before `spring-integration-rmi` module was removed having a lot of network vulnerabilities.
 The replacement now days is REST, WebSockets, RSockets or gRPC.
+
+## No array for `poller` annotation attribute
+
+The messaging annotations don't require an array of `@Poller` into their `poller` attribute any more.
+Previously an array approach was taken for representing a default value of an empty array for no poller configuration.
+Now the default value is `Poller reactive() default @Poller(ValueConstants.DEFAULT_NONE);`.
+This becomes especially convenient for Kotlin configuration which does not allow a single entry for an array annotation attribute.
