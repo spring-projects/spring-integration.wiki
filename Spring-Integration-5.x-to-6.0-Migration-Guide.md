@@ -4,6 +4,7 @@
 - [Jakarta Namespace](#jakarta-namespace)
 - [No spring-integration-rmi](#no-spring-integration-rmi)
 - [No array for `poller` annotation attribute](#no-array-for-poller-annotation-attribute)
+- [Smack 4.4.x upgrade](#smack-4.4.x-upgrade)
 
 ## Introduction
 
@@ -31,3 +32,8 @@ The messaging annotations don't require an array of `@Poller` into their `poller
 Previously an array approach was taken for representing a default value of an empty array for no poller configuration.
 Now the default value is `Poller reactive() default @Poller(ValueConstants.DEFAULT_NONE);`.
 This becomes especially convenient for Kotlin configuration which does not allow a single entry for an array annotation attribute.
+
+## Smack 4.4.x upgrade
+
+The `spring-integration-xmpp` module has been upgraded to the latest [Ignite Realtime Smack](https://www.igniterealtime.org/projects/smack/index.jsp) XMPP library and the `XmppHeaderMapper` contract has been changed from the `org.jivesoftware.smack.packet.Message` to the `org.jivesoftware.smack.packet.MessageBuilder`.
+See `DefaultXmppHeaderMapper` changes if you use some custom strategy.
