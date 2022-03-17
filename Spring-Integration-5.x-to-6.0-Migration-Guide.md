@@ -4,7 +4,7 @@
 - [Jakarta Namespace](#jakarta-namespace)
 - [No spring-integration-rmi](#no-spring-integration-rmi)
 - [No array for `poller` annotation attribute](#no-array-for-poller-annotation-attribute)
-- [Smack 4.4.x upgrade](#smack-4.4.x-upgrade)
+- [Smack 4.4.x upgrade](#smack-44x-upgrade)
 
 ## Introduction
 
