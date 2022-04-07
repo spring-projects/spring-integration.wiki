@@ -5,6 +5,8 @@
 - [No spring-integration-rmi](#no-spring-integration-rmi)
 - [No array for `poller` annotation attribute](#no-array-for-poller-annotation-attribute)
 - [Smack 4.4.x upgrade](#smack-44x-upgrade)
+- [The `log()` in the end of flow](#the-log-in-the-end-of-flow)
+
 
 ## Introduction
 
@@ -37,3 +39,11 @@ This becomes especially convenient for Kotlin configuration which does not allow
 
 The `spring-integration-xmpp` module has been upgraded to the latest [Ignite Realtime Smack](https://www.igniterealtime.org/projects/smack/index.jsp) XMPP library and the `XmppHeaderMapper` contract has been changed from the `org.jivesoftware.smack.packet.Message` to the `org.jivesoftware.smack.packet.MessageBuilder`.
 See `DefaultXmppHeaderMapper` changes if you use some custom strategy.
+
+## The `log()` in the end of flow
+
+Now the `log()` operator of Java DSL is not a terminal one in the end of flow.
+Its behavior is aligned with with the usage in the middle of the flow - as continuation of the messaging process.
+The flow now behaves the same even if `log()` operator is removed from the configuration.
+Even there is a need to stop the flow after the `log()` in the end, the `nullChannel()` is recommended way to do that from now on.
+The `logAndReply()` is now deprecated as its behavior is included to the regular `log()` in the end of flow.
