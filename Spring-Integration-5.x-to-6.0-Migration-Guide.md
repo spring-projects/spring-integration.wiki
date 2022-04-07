@@ -5,7 +5,7 @@
 - [No spring-integration-rmi](#no-spring-integration-rmi)
 - [No array for `poller` annotation attribute](#no-array-for-poller-annotation-attribute)
 - [Smack 4.4.x upgrade](#smack-44x-upgrade)
-- [The `log()` in the end of flow](#the-log-in-the-end-of-flow)
+- [`log()` at the end of flow](#log-at-the-end-of-a-flow)
 
 
 ## Introduction
