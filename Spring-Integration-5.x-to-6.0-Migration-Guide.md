@@ -6,7 +6,7 @@
 - [No array for `poller` annotation attribute](#no-array-for-poller-annotation-attribute)
 - [Smack 4.4.x upgrade](#smack-44x-upgrade)
 - [`log()` at the end of flow](#log-at-the-end-of-a-flow)
-
+- [`Collection<Message<?>>` as an Aggregator output](#collectionmessage-as-an-aggregator-output)
 
 ## Introduction
 
@@ -47,3 +47,9 @@ Its behavior is aligned with the usage in the middle of the flow - as a continua
 In terms of subsequent message handling, the flow will now behave the same even whether or not a `log()` operator appears at the end of the flow.
 If there is a need to stop the flow after the `log()` at the end, adding `nullChannel()` is the recommended way to do that.
 `logAndReply()` is now deprecated as its behavior is included to the regular `log()` in the end of flow.
+
+## `Collection<Message<?>>` as an Aggregator output
+
+If an aggregator `MessageGroupProcessor` is not a `SimpleMessageGroupProcessor` and it returns a `Collection<Message<?>>`, such a collection is not split and emitted as a payload of a single reply message.
+The `SimpleMessageGroupProcessor` was designed exactly for a use-case where an aggregator may behave as a barrier to park messages until their group conditions are not fulfilled. 
+Previously any `Collection<Message<?>>` output process result was split into individual messages which does not fit into canonical aggregator functionality.
