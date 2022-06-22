@@ -7,6 +7,7 @@
 - [Smack 4.4.x upgrade](#smack-44x-upgrade)
 - [`log()` at the end of flow](#log-at-the-end-of-a-flow)
 - [`Collection<Message<?>>` as an Aggregator output](#collectionmessage-as-an-aggregator-output)
+- [No lookup DNS host by default](#no-lookup-dns-host-by-default)
 
 ## Introduction
 
@@ -53,3 +54,11 @@ If there is a need to stop the flow after the `log()` at the end, adding `nullCh
 If an aggregator `MessageGroupProcessor` is not a `SimpleMessageGroupProcessor` and it returns a `Collection<Message<?>>`, such a collection is not split and emitted as a payload of a single reply message.
 The `SimpleMessageGroupProcessor` was designed exactly for a use-case where an aggregator may behave as a barrier to park messages until their group conditions are not fulfilled. 
 Previously any `Collection<Message<?>>` output process result was split into individual messages which does not fit into canonical aggregator functionality.
+
+## No lookup DNS host by default
+
+The `org.springframework.integration.ip.tcp.connection.AbstractConnectionFactory` and `org.springframework.integration.ip.udp.DatagramPacketMessageMapper` don't set their `lookupHost` property to `true` by default anymore.
+The DNS might not be configured in all the modern environments (e.g. Docker or Kubernetes), so reverse lookup may cause some delay during connection setup.
+Now, by default, only the IP address of the host is used as a host name.
+This value is used as a prefix for internal `connectionId` and also as a `IpHeaders.HOSTNAME` message header and does not have any active logic based on a name in the framework.
+The DNS must be configured properly in the deployment environment if `lookupHost = true` is a preferred way to deal with connections and messages based on them.
