@@ -8,6 +8,7 @@
 - [`log()` at the end of flow](#log-at-the-end-of-a-flow)
 - [`Collection<Message<?>>` as an Aggregator output](#collectionmessage-as-an-aggregator-output)
 - [No lookup DNS host by default](#no-lookup-dns-host-by-default)
+- [Deprecated the `IntegrationFlows` class](#deprecated-the-integrationflows-class)
 
 ## Introduction
 
@@ -62,3 +63,8 @@ The DNS might not be configured in all the modern environments (e.g. Docker or K
 Now, by default, only the IP address of the host is used as a host name.
 This value is used as a prefix for internal `connectionId` and also as a `IpHeaders.HOSTNAME` message header and does not have any active logic based on a name in the framework.
 The DNS must be configured properly in the deployment environment if `lookupHost = true` is a preferred way to deal with connections and messages based on them.
+
+## Deprecated the `IntegrationFlows` class
+
+The `IntegrationFlows` factory is now deprecated in favor of the same methods relocated directly to the `IntegrationFlow` interface.
+This way end-user experience should be improved with an importing only one single place for core Java DSL API.
