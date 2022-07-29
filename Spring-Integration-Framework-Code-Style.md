@@ -107,7 +107,7 @@ In other words if there 3 interface method implementations with 3 private method
 
 Above all, the organization of the code should feel _natural_.
 
-##Formatting
+## Formatting
 
 ### Braces
 
