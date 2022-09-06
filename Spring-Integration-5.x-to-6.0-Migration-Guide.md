@@ -9,6 +9,7 @@
 - [`Collection<Message<?>>` as an Aggregator output](#collectionmessage-as-an-aggregator-output)
 - [No lookup DNS host by default](#no-lookup-dns-host-by-default)
 - [Deprecated the `IntegrationFlows` class](#deprecated-the-integrationflows-class)
+- [Rename `CONDITION` column to `GROUP_CONDITION`](#rename-condition-column-to-group_condition)
 
 ## Introduction
 
@@ -68,3 +69,8 @@ The DNS must be configured properly in the deployment environment if `lookupHost
 
 The `IntegrationFlows` factory is now deprecated in favor of the same methods relocated directly to the `IntegrationFlow` interface.
 This way end-user experience should be improved with an importing only one single place for core Java DSL API.
+
+## Rename `CONDITION` column to `GROUP_CONDITION`
+
+Previously the `INT_MESSAGE_GROUP` table has had a `CONDITION` column which is, essentially, a key word for some RDBMS vendors.
+Now this column is renamed to the `GROUP_CONDITION` to avoid vendor-specific quoting.
