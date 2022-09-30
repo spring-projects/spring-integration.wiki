@@ -10,6 +10,7 @@
 - [No lookup DNS host by default](#no-lookup-dns-host-by-default)
 - [Deprecated the `IntegrationFlows` class](#deprecated-the-integrationflows-class)
 - [Rename `CONDITION` column to `GROUP_CONDITION`](#rename-condition-column-to-group_condition)
+- [Migrate SFTP module from JSch to Apache MINA](#migrate-sftp-module-from-jsch-to-apache-mina)
 
 ## Introduction
 
@@ -74,3 +75,11 @@ This way end-user experience should be improved with an importing only one singl
 
 Previously the `INT_MESSAGE_GROUP` table has had a `CONDITION` column which is, essentially, a key word for some RDBMS vendors.
 Now this column is renamed to the `GROUP_CONDITION` to avoid vendor-specific quoting.
+
+## Migrate SFTP module from JSch to Apache MINA
+
+The SFTP modules has been fully reworked from outdated JCraft JSch library to more robust and modern `org.apache.sshd:sshd-sftp` module of the Apache MINA project.
+This causes a major breaking changes in the framework components. 
+Mostly it is a migration from the `com.jcraft.jsch.ChannelSftp.LsEntry` in the generic argument of all the supporting components to the `org.apache.sshd.sftp.client.SftpClient.DirEntry`.
+However the impact is minimal if configuration is provided via Java DSL.
+The most critical change has happened with the `DefaultSftpSessionFactory` which now requires an `SshClient` or some of its general configuration properties.
