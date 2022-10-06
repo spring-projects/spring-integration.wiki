@@ -12,6 +12,7 @@
 - [Rename `CONDITION` column to `GROUP_CONDITION`](#rename-condition-column-to-group_condition)
 - [Migrate SFTP module from JSch to Apache MINA](#migrate-sftp-module-from-jsch-to-apache-mina)
 - [Class and package tangles](#class-and-package-tangles)
+- [GemFire module removal](#gemfire-module-removal)
 
 ## Introduction
 
@@ -90,3 +91,8 @@ The most critical change has happened with the `DefaultSftpSessionFactory` which
 To mitigate some class and package tangles these breaking changes have been introduced:
 - The `MessagingAnnotationPostProcessor` and `MethodAnnotationPostProcessor` implementations moved from the `org.springframework.integration.config.annotation` directly to `org.springframework.integration.config` package since they use now an `AbstractSimpleMessageHandlerFactoryBean` references.
 - The `GenericHandler` and `GenericTransformer` moved now to the `org.springframework.integration.core` due to their direct usage from the `LambdaMessageProcessor`.
+
+## GemFire module removal
+
+The `spring-integration-gemfire` module has been removed due to dropped support from Spring Data project.
+The source code of the module migrated now to [Spring Integration Exteensions](https://github.com/spring-projects/spring-integration-extensions/tree/main/spring-integration-gemfire) project for future considerations.
