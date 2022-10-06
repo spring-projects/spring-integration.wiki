@@ -11,6 +11,7 @@
 - [Deprecated the `IntegrationFlows` class](#deprecated-the-integrationflows-class)
 - [Rename `CONDITION` column to `GROUP_CONDITION`](#rename-condition-column-to-group_condition)
 - [Migrate SFTP module from JSch to Apache MINA](#migrate-sftp-module-from-jsch-to-apache-mina)
+- [Class and package tangles](#class-and-package-tangles)
 
 ## Introduction
 
@@ -83,3 +84,9 @@ This causes a major breaking changes in the framework components.
 Mostly it is a migration from the `com.jcraft.jsch.ChannelSftp.LsEntry` in the generic argument of all the supporting components to the `org.apache.sshd.sftp.client.SftpClient.DirEntry`.
 However the impact is minimal if configuration is provided via Java DSL.
 The most critical change has happened with the `DefaultSftpSessionFactory` which now requires an `SshClient` or some of its general configuration properties.
+
+## Class and package tangles
+
+To mitigate some class and package tangles these breaking changes have been introduced:
+- The `MessagingAnnotationPostProcessor` and `MethodAnnotationPostProcessor` implementations moved from the `org.springframework.integration.config.annotation` directly to `org.springframework.integration.config` package since they use now an `AbstractSimpleMessageHandlerFactoryBean` references.
+- The `GenericHandler` and `GenericTransformer` moved now to the `org.springframework.integration.core` due to their direct usage from the `LambdaMessageProcessor`.
