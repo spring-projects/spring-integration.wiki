@@ -14,6 +14,7 @@
 - [Class and package tangles](#class-and-package-tangles)
 - [GemFire module removal](#gemfire-module-removal)
 - [JavaScript and GraalVM](#javascript-and-graalvm)
+- [Deprecation for `ChannelSecurityInterceptor`](#deprecation-for-channelsecurityinterceptor)
 
 ## Introduction
 
@@ -102,3 +103,17 @@ The source code of the module migrated now to [Spring Integration Exteensions](h
 
 The JSR223 engine implementation for JavaScript has been removed from Java since version `15`.
 To be able to execute JavaScript, a GraalVM with a `js` component installed is required from now on.
+
+## Deprecation for `ChannelSecurityInterceptor`
+
+The AOP `ChannelSecurityInterceptor` has been deprecated in favor of `org.springframework.security.messaging.access.intercept.AuthorizationChannelInterceptor`.
+The whole infrastructure around `ChannelSecurityInterceptor`m including a `@SecuredChannel`, is deprecated as well.
+Now you just need to add the mentioned `ChannelInterceptor` into a `MessageChannel` to secure or use a `@GlobalChannelInterceptor` for pattern matching:
+
+````java
+@Bean
+@GlobalChannelInterceptor(patterns = "secured*")
+AuthorizationChannelInterceptor authorizationChannelInterceptor() {
+    return new AuthorizationChannelInterceptor(AuthorityAuthorizationManager.hasAnyRole("ADMIN", "PRESIDENT"));
+}
+````
