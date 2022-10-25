@@ -13,6 +13,7 @@
 - [Migrate SFTP module from JSch to Apache MINA](#migrate-sftp-module-from-jsch-to-apache-mina)
 - [Class and package tangles](#class-and-package-tangles)
 - [GemFire module removal](#gemfire-module-removal)
+- [JavaScript and GraalVM](#javascript-and-graalvm)
 
 ## Introduction
 
@@ -96,3 +97,8 @@ To mitigate some class and package tangles these breaking changes have been intr
 
 The `spring-integration-gemfire` module has been removed due to dropped support from Spring Data project.
 The source code of the module migrated now to [Spring Integration Exteensions](https://github.com/spring-projects/spring-integration-extensions/tree/main/spring-integration-gemfire) project for future considerations.
+
+## JavaScript and GraalVM
+
+The JSR223 engine implementation for JavaScript has been removed from Java since version `15`.
+To be able to execute JavaScript, a GraalVM with a `js` component installed is required from now on.
