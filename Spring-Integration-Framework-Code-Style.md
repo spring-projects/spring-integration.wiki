@@ -5,7 +5,7 @@ It is primarily intended for the Spring Integration Framework team but can be us
 
 The structure of this document is based on the [Google Java Style](https://google.github.io/styleguide/javaguide.html) reference and is work in progress.
 
-Some code conventions you can pick up for your IDE from the Spring Framework templates:  [InteglliJ IDEA](https://github.com/spring-projects/spring-framework/tree/master/src/idea) or [Eclipse](https://github.com/spring-projects/spring-framework/tree/master/src/eclipse).
+Code conventions you can pick up for your IDE from the Spring Framework templates in the project source:  [InteglliJ IDEA](https://github.com/spring-projects/spring-integration/tree/main/src/idea) or [Eclipse](https://github.com/spring-projects/spring-integration/tree/main/src/eclipse).
 
 ## Source File Basics
 
@@ -38,7 +38,7 @@ Each source file must specify the following license at the very top of the file:
 
 ````java
 /*
- * Copyright 2016 the original author or authors.
+ * Copyright 2016-2022 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -54,34 +54,22 @@ Each source file must specify the following license at the very top of the file:
  */
 ````
 
-Always check the date range in the license header. 
-For example, if you've modified a file in 2016 whose header still reads:
-
-````java
-* Copyright 2002-2013 the original author or authors.
-````
-
-Then be sure to update it to 2016 accordingly:
-
-````java
-* Copyright 2002-2016 the original author or authors.
-````
+Make sure to run the tests for modified code before pushing and Gradle `updateCopyrights` task will update all the modified class for the current year.
 
 ### Import statements
 
 The import statements are structured as follow:
 
-* import static all other imports
-* blank line
 * import `java.*`
 * blank line
 * import `javax.*`
+* import `jakarta.*`
 * blank line
-* import `org.*`
+* import all other imports
 * blank line
 * import `org.springframework.*`
 * blank line
-* import all other imports
+* import static all other imports
 
 Also, static imports should not be used in production code. 
 They should be used in test code, especially for things like `org.junit.Assert`.
