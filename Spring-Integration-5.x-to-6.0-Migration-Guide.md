@@ -83,10 +83,12 @@ Now this column is renamed to the `GROUP_CONDITION` to avoid vendor-specific quo
 ## Migrate SFTP module from JSch to Apache MINA
 
 The SFTP modules has been fully reworked from outdated JCraft JSch library to more robust and modern `org.apache.sshd:sshd-sftp` module of the Apache MINA project.
+This change has been driven mostly for supporting new SSL algorithms.
 This causes a major breaking changes in the framework components. 
 Mostly it is a migration from the `com.jcraft.jsch.ChannelSftp.LsEntry` in the generic argument of all the supporting components to the `org.apache.sshd.sftp.client.SftpClient.DirEntry`.
 However the impact is minimal if configuration is provided via Java DSL.
 The most critical change has happened with the `DefaultSftpSessionFactory` which now requires an `SshClient` or some of its general configuration properties.
+At the same time there might be some incompatibilities with features provided by those two libraries, for example there is no ([yet](https://github.com/apache/mina-sshd/issues/309)) HTTP and SOCKS proxies support in Apache MINA project.
 
 ## Class and package tangles
 
