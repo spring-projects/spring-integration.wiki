@@ -15,6 +15,7 @@
 - [GemFire module removal](#gemfire-module-removal)
 - [JavaScript and GraalVM](#javascript-and-graalvm)
 - [Deprecation for `ChannelSecurityInterceptor`](#deprecation-for-channelsecurityinterceptor)
+- [No `#args` and `#gatewayMethod` for gateway expressions](#no-args-and-gatewaymethod-for-gateway-expressions)
 
 ## Introduction
 
@@ -119,3 +120,17 @@ AuthorizationChannelInterceptor authorizationChannelInterceptor() {
     return new AuthorizationChannelInterceptor(AuthorityAuthorizationManager.hasAnyRole("ADMIN", "PRESIDENT"));
 }
 ````
+
+## No `#args` and `#gatewayMethod` for gateway expressions
+
+The `#args` and `#gatewayMethod` SpEL variables have been deprecated for a while for `@MessagingGateway` and `@Gateway` expressions.
+They have been removed in favor of `MethodArgsHolder` `root` of the evaluation context.
+This change optimize a gateway mapping logic the way that there is no need in evaluation context for every call: we can just reuse a global one.
+An old code like this:
+```
+@GatewayHeader(name = "calledMethod", expression = "#gatewayMethod.name")
+```
+has to be changed to this from now on:
+```
+ @GatewayHeader(name = "calledMethod", expression = "method.name")
+```
