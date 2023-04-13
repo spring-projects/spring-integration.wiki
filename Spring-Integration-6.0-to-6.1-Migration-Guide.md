@@ -1,6 +1,7 @@
 - [Removal of MQTT `ConsumerStopAction`](#removal-of-mqtt-consumerstopaction)
 - [Do Not Block By Default](#do-not-block-by-default)
 - [Filter WARN About Discarded Message](#filter-warn-about-discarded-message)
+- [No `IntegrationComponentSpec.get()` any more](#no-integrationcomponentspecget-any-more)
 
 ## Removal of MQTT `ConsumerStopAction`
 
@@ -20,3 +21,27 @@ Now with a `1` second of wait time we are able to switch to other scheduled task
 The `MessageFilter` now emits a WARN logging message when a `Message` is dropped: no `discardChannel` and `throwExceptionOnRejection` is `false`.
 Essentially, a default behavior of the filter is to not be silent, but rather WARN in the logs.
 If the previous behavior is acceptable, it is recommended to set a `nullChannel` as a `discardChannel` for filter endpoint.
+
+## No `IntegrationComponentSpec.get()` any more
+
+The `IntegrationComponentSpec` is a `FactoryBean` by itself and therefore it follows its lifecycle requirements when it is declared as a bean.
+In addition, the `IntegrationComponentSpec` might not only be a wrapper around one target object: it may manage and expose other supporting components for target Spring Integration endpoints.
+For this purpose a `ComponentsRegistration` contract can be implemented on the `IntegrationComponentSpec`.
+Spring Integration Java DSL and its supporting `BeanPostProcessor` handles an `IntegrationComponentSpec` and its `ComponentsRegistration` aspect, but for this task to be performed properly the `IntegrationComponentSpec` must be provided for the framework as is.
+Therefore we have deprecated a `get()` method with removal in the next version.
+
+Fir example, a bean definition like this:
+
+```
+@Bean(PollerMetadata.DEFAULT_POLLER)
+PollerMetadata defaultPoller() {
+    return Pollers.fixedDelay(100).get();
+}
+```
+Must migrate now to this:
+```
+@Bean(PollerMetadata.DEFAULT_POLLER)
+PollerSpec defaultPoller() {
+    return Pollers.fixedDelay(100);
+}
+```
