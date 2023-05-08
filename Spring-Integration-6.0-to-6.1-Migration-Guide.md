@@ -2,6 +2,7 @@
 - [Do Not Block By Default](#do-not-block-by-default)
 - [Filter WARN About Discarded Message](#filter-warn-about-discarded-message)
 - [No `IntegrationComponentSpec.get()` any more](#no-integrationcomponentspecget-any-more)
+- [Endpoint is async by default for output channel as `FluxMessageChannel`](#endpoint-is-async-by-default-for-output-channel-as-fluxmessagechannel)
 
 ## Removal of MQTT `ConsumerStopAction`
 
@@ -30,7 +31,7 @@ For this purpose a `ComponentsRegistration` contract can be implemented on the `
 Spring Integration Java DSL and its supporting `BeanPostProcessor` handles an `IntegrationComponentSpec` and its `ComponentsRegistration` aspect, but for this task to be performed properly the `IntegrationComponentSpec` must be provided for the framework as is.
 Therefore we have deprecated a `get()` method with removal in the next version.
 
-Fir example, a bean definition like this:
+For example, a bean definition like this:
 
 ```
 @Bean(PollerMetadata.DEFAULT_POLLER)
@@ -44,4 +45,20 @@ Must migrate now to this:
 PollerSpec defaultPoller() {
     return Pollers.fixedDelay(100);
 }
+```
+
+## Endpoint is async by default for output channel as `FluxMessageChannel` 
+
+If the output channel of the `AbstractMessageProducingHandler` is configured to a `ReactiveStreamsSubscribableChannel`, the `async` mode is turned on by default.
+If the handler result is not a reactive type or `CompletableFuture<?>`, then regular reply producing process happens despite the output channel type.
+
+This code:
+```
+.<Mono<?>>handle((p, h) -> p, e -> e.async(true))
+.channel(MessageChannels.flux())
+```
+now simply can be migrated to:
+```
+.handle((p, h) -> p)
+.channel(MessageChannels.flux())
 ```
