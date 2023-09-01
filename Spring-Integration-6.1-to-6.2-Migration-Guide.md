@@ -1,5 +1,6 @@
 - [Remove unused `ThreadLocal` from `RedisStoreMessageSource`](#remove-unused-threadlocal-from-redisstoremessagesource)
 - [Mail module is upgraded to `org.eclipse.angus:jakarta.mail-2.0.2`](#mail-module-is-upgraded-to-orgeclipseangusjakartamail-202)
+- [Deprecation of the `AbstractChannelMessageStoreQueryProvider](#deprecation-of-the-abstractchannelmessagestorequeryprovider)
 
 ## Remove unused `ThreadLocal` from `RedisStoreMessageSource`
 
@@ -11,3 +12,10 @@ See [Redis Store Inbound Channel Adapter](https://docs.spring.io/spring-integrat
 
 The IMAP functionality in Spring Integration has moved to the latest Java Mail implementation with [Eclipse Angus](https://eclipse-ee4j.github.io/angus-mail/).
 So, the `com.sun.mail.imap` package has been replaced with `org.eclipse.angus.mail.imap`.
+
+## Deprecation of the `AbstractChannelMessageStoreQueryProvider`
+
+Methods from the `AbstractChannelMessageStoreQueryProvider` have been moved to the super `ChannelMessageStoreQueryProvider` interface as `default`.
+Since there is no more functionality in the `AbstractChannelMessageStoreQueryProvider` class, it was deprecated (for removal) and its usage in the implementations was replaced with just the super `ChannelMessageStoreQueryProvider` interface.
+Therefore there might be some breaking change where this `AbstractChannelMessageStoreQueryProvider` is used directly in the target projects.
+Consider to migrate to the mentioned super `ChannelMessageStoreQueryProvider` interface.
