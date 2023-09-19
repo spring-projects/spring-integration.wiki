@@ -1,6 +1,7 @@
 - [Remove unused `ThreadLocal` from `RedisStoreMessageSource`](#remove-unused-threadlocal-from-redisstoremessagesource)
 - [Mail module is upgraded to `org.eclipse.angus:jakarta.mail-2.0.2`](#mail-module-is-upgraded-to-orgeclipseangusjakartamail-202)
 - [Deprecation of the `AbstractChannelMessageStoreQueryProvider](#deprecation-of-the-abstractchannelmessagestorequeryprovider)
+- [Key-Value Stores: Rename Message Group Prefix](#key-value-stores-rename-message-group-prefix)
 
 ## Remove unused `ThreadLocal` from `RedisStoreMessageSource`
 
@@ -19,3 +20,9 @@ Methods from the `AbstractChannelMessageStoreQueryProvider` have been moved to t
 Since there is no more functionality in the `AbstractChannelMessageStoreQueryProvider` class, it was deprecated (for removal) and its usage in the implementations was replaced with just the super `ChannelMessageStoreQueryProvider` interface.
 Therefore there might be some breaking change where this `AbstractChannelMessageStoreQueryProvider` is used directly in the target projects.
 Consider to migrate to the mentioned super `ChannelMessageStoreQueryProvider` interface.
+
+## Key-Value Stores: Rename Message Group Prefix
+
+The prefix for message group entries in key/value stores was `MESSAGE_GROUP_`, which really starts with the prefix for message entries - `MESSAGE_`.
+Therefore queries based on `MESSAGE_*` (`MESSAGE_%`) patterns returns message group entries as well.
+In this version the prefix for group entries has been changed to `GROUP_OF_MESSAGES_`, so pattern queries wouldn't conflict.
