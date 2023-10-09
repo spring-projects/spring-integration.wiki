@@ -26,3 +26,9 @@ Consider to migrate to the mentioned super `ChannelMessageStoreQueryProvider` in
 The prefix for message group entries in key/value stores was `MESSAGE_GROUP_`, which really starts with the prefix for message entries - `MESSAGE_`.
 Therefore queries based on `MESSAGE_*` (`MESSAGE_%`) patterns returns message group entries as well.
 In this version the prefix for group entries has been changed to `GROUP_OF_MESSAGES_`, so pattern queries wouldn't conflict.
+
+## Default Poller Trigger as 1 second
+
+The default `Trigger` for pollers (empty `<int:poller/>`, `@Poller` or `new PollerMetadata()`) is now a 1-second fixed delay period.
+This value is more reasonable than previous 10 milliseconds and reflects Spring Boot default behavior.
+Same 1-second period is also used by default in Spring Cloud Stream for polling endpoints.
