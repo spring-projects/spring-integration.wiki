@@ -2,6 +2,7 @@
 - [Mail module is upgraded to `org.eclipse.angus:jakarta.mail-2.0.2`](#mail-module-is-upgraded-to-orgeclipseangusjakartamail-202)
 - [Deprecation of the `AbstractChannelMessageStoreQueryProvider](#deprecation-of-the-abstractchannelmessagestorequeryprovider)
 - [Key-Value Stores: Rename Message Group Prefix](#key-value-stores-rename-message-group-prefix)
+- [Default Poller Trigger as 1 second](#default-poller-trigger-as-1-second)
 
 ## Remove unused `ThreadLocal` from `RedisStoreMessageSource`
 
