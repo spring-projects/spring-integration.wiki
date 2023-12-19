@@ -3,6 +3,7 @@
 - [Deprecation of the `AbstractChannelMessageStoreQueryProvider](#deprecation-of-the-abstractchannelmessagestorequeryprovider)
 - [Key-Value Stores: Rename Message Group Prefix](#key-value-stores-rename-message-group-prefix)
 - [Default Poller Trigger as 1 second](#default-poller-trigger-as-1-second)
+- [`SKIP LOCKED` and MySQL](#skip-locked-and-mysql)
 
 ## Remove unused `ThreadLocal` from `RedisStoreMessageSource`
 
@@ -33,3 +34,18 @@ In this version the prefix for group entries has been changed to `GROUP_OF_MESSA
 The default `Trigger` for pollers (empty `<int:poller/>`, `@Poller` or `new PollerMetadata()`) is now a 1-second fixed delay period.
 This value is more reasonable than previous 10 milliseconds and reflects Spring Boot default behavior.
 Same 1-second period is also used by default in Spring Cloud Stream for polling endpoints.
+
+## `SKIP LOCKED` and MySQL
+
+Some `ChannelMessageStoreQueryProvider` implementations are now adding a `SKIP LOCKED` hint for polling queries.
+The MySQL database might be configured for the `transaction-isolation = REPEATABLE-READ`.
+To avoid `Lock wait timeout exceeded; try restarting transaction` this property for MySQL has to be set to `READ-COMMITTED`.
+Or this can be configured from the Spring Integration poller perspective:
+```
+e.poller(poller ->
+	poller.fixedDelay(1000)
+		.transactional(
+				new TransactionInterceptorBuilder()
+					.isolation(Isolation.READ_COMMITTED)
+					.build())))
+```
