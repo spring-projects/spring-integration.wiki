@@ -1,7 +1,7 @@
 - [Control Bus Management](#control-bus-management)
 - [Paho MQTT as optional dependency](#paho-mqtt-as-optional-dependency)
 - [Removal of `PollerMetadata.sendTimeout`](#removal-of-pollermetadatasendtimeout)
-- [Deprecation of `spring-integration-hazelcast`](#deprecation-of-spring-integration-hazelcast)
+- [Deprecations in `spring-integration-hazelcast`](#deprecations-in-spring-integration-hazelcast)
 
 ## Control Bus Management
 
@@ -20,9 +20,10 @@ The `PollerMetadata.sendTimeout` was always out of use in the framework.
 It was deprecated in the previous `6.3.x` and `6.4.x`, so now it is removed altogether to avoid confusion.
 The `SourcePollingChannelAdapter.setSendTimeout()` has to be used instead.
 
-## Deprecation of `spring-integration-hazelcast`
+## Deprecations in `spring-integration-hazelcast`
 
-Due to migration of most Hazelcast features to [commercial support](https://hazelcast.com/blog/changes-to-community-edition/) starting with version `5.5`, we cannot provide an Open Source API in Spring Integration.
-Therefore, this module has been deprecated without any replacement.
-Will be removed in the next Spring Integration `7.0`.
+Due to migration of most Hazelcast features to [commercial support](https://hazelcast.com/blog/changes-to-community-edition/) starting with version `5.5`, we cannot provide an Open Source API in Spring Integration based on CP Subsystem.
+Therefore, the `HazelcastLockRegistry` and `LeaderInitiator` are deprecated for removal in next Spring Integration `7.0`.
 Consult with Hazelcast support for possible mitigation.
+
+The `HazelcastLocalInstanceRegistrar` and its `HazelcastMembershipListener` user have been also deprecated in favor of Hazelcast `Cluster` API for members management.
