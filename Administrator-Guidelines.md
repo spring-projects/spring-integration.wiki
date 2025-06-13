@@ -113,4 +113,4 @@ git push upstream main
 
 ## Release Process
 
-TBD
+Release instructions can be found [here](https://github.com/spring-projects/spring-release-checklist/blob/main/src/main/resources/templates/release-checklist/spring-integration.adoc).
