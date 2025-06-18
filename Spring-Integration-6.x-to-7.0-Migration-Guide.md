@@ -19,3 +19,10 @@ Therefore, for existing DB a DDL like the next one has to be performed to proper
 ```
 ALTER TABLE INT_LOCK ADD EXPIRED_AFTER TIMESTAMP NOT NULL;
 ```
+
+
+## Removal of deprecated classes from `spring-integraiton-hazelcast`
+
+Due to not supported anymore CP-subsystem in Open Source Hazelcast, so Spring Intergation classes were deprecated in `6.5` version.
+Now they are fully removed as out-dated API.
+More information in: [[Spring Integration 6.4 to 6.5 Migration Guide]].
