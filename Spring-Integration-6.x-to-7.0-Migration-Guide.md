@@ -1,5 +1,6 @@
 - [New `DistributedLock` API](#new-distributedlock-api)
 - [Removal of deprecated classes from `spring-integraiton-hazelcast`](#removal-of-deprecated-classes-from-spring-integraiton-hazelcast)
+- [Deprecated Junit 4 Based Components](#deprecated-junit-4-based-components)
 
 ## New `DistributedLock` API
 
@@ -26,3 +27,8 @@ ALTER TABLE INT_LOCK ADD EXPIRED_AFTER TIMESTAMP NOT NULL;
 Due to not supported anymore CP-subsystem in Open Source Hazelcast, so Spring Intergation classes were deprecated in `6.5` version.
 Now they are fully removed as out-dated API.
 More information in: [[Spring Integration 6.4 to 6.5 Migration Guide]].
+
+## Deprecated Junit 4 Based Components
+
+The classes in `spring-integration-test-support` module to support Junit 4 infrastructure, such as `Log4j2LevelAdjuster`, `AbstractRequestResponseScenarioTests`, `LongRunningIntegrationTest` and `SingleRequestResponseScenarioTests`, are now deprecated in favor of respective replacements for JUnit Jupiter.
+Their JavaDocs have references to replacements.
