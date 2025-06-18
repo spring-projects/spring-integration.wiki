@@ -25,9 +25,8 @@ ALTER TABLE INT_LOCK ADD EXPIRED_AFTER TIMESTAMP NOT NULL;
 
 ## Removal of deprecated classes from `spring-integraiton-hazelcast`
 
-Due to not supported anymore CP-subsystem in Open Source Hazelcast, so Spring Intergation classes were deprecated in `6.5` version.
-Now they are fully removed as out-dated API.
-More information in: [[Spring Integration 6.4 to 6.5 Migration Guide]].
+Due to the removal of the CP Subsystem from the open-source edition of Hazelcast, the related Spring Integration classes were deprecated in version 6.5. These classes are now fully removed as outdated APIs.
+For more information, see the  [[Spring Integration 6.4 to 6.5 Migration Guide]].
 
 ## Deprecated Junit 4 Based Components
 
