@@ -1,4 +1,5 @@
 - [New `DistributedLock` API](#new-distributedlock-api)
+- [Removal of deprecated classes from `spring-integraiton-hazelcast`](#removal-of-deprecated-classes-from-spring-integraiton-hazelcast)
 
 ## New `DistributedLock` API
 
@@ -19,7 +20,6 @@ Therefore, for existing DB a DDL like the next one has to be performed to proper
 ```
 ALTER TABLE INT_LOCK ADD EXPIRED_AFTER TIMESTAMP NOT NULL;
 ```
-
 
 ## Removal of deprecated classes from `spring-integraiton-hazelcast`
 
