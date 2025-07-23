@@ -1,11 +1,12 @@
 - [New `DistributedLock` API](#new-distributedlock-api)
-- [Removal of deprecated classes from `spring-integraiton-hazelcast`](#removal-of-deprecated-classes-from-spring-integraiton-hazelcast)
-- [Deprecated Junit 4 Based Components](#deprecated-junit-4-based-components)
+- [Removal of deprecated classes from `spring-integration-hazelcast`](#removal-of-deprecated-classes-from-spring-integration-hazelcast)
+- [Deprecated JUnit 4 Based Components](#deprecated-junit-4-based-components)
 - [Jackson 3 support](#jackson-3-support)
 
 ## New `DistributedLock` API
 
-Spring Integration 7.0 introduces a `DistributedLock` abstraction with a Time-To-Live (TTL) API (for now), allowing lock objects in the target persistent store to be marked as expired if the instances holding the lock become unresponsive. This enables other instances to acquire the lock.
+Spring Integration 7.0 introduces a `DistributedLock` abstraction with a Time-To-Live (TTL) API (for now), allowing lock objects in the target persistent store to be marked as expired if the instances holding the lock become unresponsive. 
+This enables other instances to acquire the lock.
 With this new abstraction, the `LockRegistry` interface—along with its extensions and implementations—now accepts a generic argument to specify the `Lock` implementation provided by that particular `LockRegistry`. 
 For example, the `DefaultLockRegistry` is now defined as:`public final class DefaultLockRegistry implements LockRegistry<Lock>`. 
 Similarly, `ZookeeperLockRegistry` is now:
@@ -24,14 +25,15 @@ As a result, for existing databases, the following DDL statement must be execute
 ALTER TABLE INT_LOCK ADD EXPIRED_AFTER TIMESTAMP NOT NULL;
 ```
 
-## Removal of deprecated classes from `spring-integraiton-hazelcast`
+## Removal of deprecated classes from `spring-integration-hazelcast`
 
-Due to the removal of the CP Subsystem from the open-source edition of Hazelcast, the related Spring Integration classes were deprecated in version 6.5. These classes are now fully removed as outdated APIs.
+Due to the removal of the CP Subsystem from the open-source edition of Hazelcast, the related Spring Integration classes were deprecated in version 6.5. 
+These classes are now fully removed as outdated APIs.
 For more information, see the  [[Spring Integration 6.4 to 6.5 Migration Guide]].
 
-## Deprecated Junit 4 Based Components
+## Deprecated JUnit 4 Based Components
 
-The classes in `spring-integration-test-support` module to support Junit 4 infrastructure, such as `Log4j2LevelAdjuster`, `AbstractRequestResponseScenarioTests`, `LongRunningIntegrationTest` and `SingleRequestResponseScenarioTests`, are now deprecated in favor of respective replacements for JUnit Jupiter.
+The classes in `spring-integration-test-support` module to support JUnit 4 infrastructure, such as `Log4j2LevelAdjuster`, `AbstractRequestResponseScenarioTests`, `LongRunningIntegrationTest` and `SingleRequestResponseScenarioTests`, are now deprecated in favor of respective replacements for JUnit Jupiter.
 Their JavaDocs have references to replacements.
 
 ## Jackson 3 support
