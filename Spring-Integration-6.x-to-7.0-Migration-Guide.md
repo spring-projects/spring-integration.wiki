@@ -42,8 +42,8 @@ Spring Integration now provides classes and injection points for Jackson 3 suppo
 Jackson 2 based classes have been deprecated for removal.
 See their JavaDocs for migration path.
 Some defaults in Jackson 3 are not compatible with Jackson 2.
-So, if you find your application not working, consider to inject custom Jackson 3 `ObjectMapper` with respective feature set/unset.
-For example, we have noticed so far these discrepancy:
+So, if you find your application not working, consider injecting custom Jackson 3 `ObjectMapper` with respective feature set/unset.
+For example, we have noticed so far these discrepancies:
 
 * `WRITE_DATES_AS_TIMESTAMPS(false)` // was true in 2.x
 * `WRITE_DURATIONS_AS_TIMESTAMPS(false)` // was true in 2.x
