@@ -2,6 +2,7 @@
 - [Removal of deprecated classes from `spring-integration-hazelcast`](#removal-of-deprecated-classes-from-spring-integration-hazelcast)
 - [Deprecated JUnit 4 Based Components](#deprecated-junit-4-based-components)
 - [Jackson 3 support](#jackson-3-support)
+- [`TcpListener.onMessage()` contract](#tcplisteneronmessage-contract)
 
 ## New `DistributedLock` API
 
@@ -48,3 +49,8 @@ For example, so far we have noticed these discrepancies:
 * `WRITE_DATES_AS_TIMESTAMPS(false)` // was true in 2.x
 * `WRITE_DURATIONS_AS_TIMESTAMPS(false)` // was true in 2.x
 * `ONE_BASED_MONTHS(true)` // was false in 2.x
+
+## `TcpListener.onMessage()` contract
+
+The `TcpListener.onMessage()` has been `boolean` return contract for many years without any use in the framework.
+Now the return type has been changed to `void` to simplify contract and all the logic in the framework where this method is involved.
