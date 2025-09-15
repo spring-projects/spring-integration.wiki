@@ -58,22 +58,22 @@ Now the return type has been changed to `void` to simplify contract and all the 
 
 ## Migration to Spring Core Retry
 
-The `spring-retry` dependency, together with all of its API usage have been replaced by retry API in https://docs.spring.io/spring-framework/reference/7.0/core/resilience.html#resilience-programmatic-retry[Spring Framework Core] module.
+The `spring-retry` dependency, together with all of its API usage have been replaced by retry API in [Spring Framework Core](https://docs.spring.io/spring-framework/reference/7.0/core/resilience.html#resilience-programmatic-retry) module.
 This breaking change is the natural evolution of the whole Spring portfolio.
-The Spring Retry project is in maintenance mode from now on without any further major/minor version plans.
+The [Spring Retry project](https://github.com/spring-projects/spring-retry) is in maintenance mode from now on without any further major/minor version plans.
 Everyone is encouraged to migrate for the retry API in Spring Framework. 
 In general, the following references have been migrated (and therefore, must be fixed in the target projects which uses Spring Integration):
 
-- `org.springframework.retry.support.RetryTemplate` -> `org.springframework.core.retry.RetryTemplate`;
-- `org.springframework.retry.RetryPolicy` -> `org.springframework.core.retry.RetryPolicy`;
-- `org.springframework.retry.RecoveryCallback` -> `org.springframework.integration.core.RecoveryCallback`.
+- `org.springframework.retry.support.RetryTemplate` -> `org.springframework.core.retry.RetryTemplate`
+- `org.springframework.retry.RetryPolicy` -> `org.springframework.core.retry.RetryPolicy`
+- `org.springframework.retry.RecoveryCallback` -> `org.springframework.integration.core.RecoveryCallback`
 There is no `RecoveryCallback` abstraction in the Spring Framework, since regular `try..catch` on the `RetryException` is enough.
-For Spring Integration, the `RecoveryCallback` makes sense as a dead-letter publisher to an error channel;
-- `org.springframework.retry.backoff.BackOffPolicy` -> `org.springframework.util.backoff.BackOff`.
-However, it is not exposed directly as a `RetryTemplate` options: rather as an internal API backed by the configuration via `RetryPolicy.Builder`;
+For Spring Integration, the `RecoveryCallback` makes sense as a dead-letter publisher to an error channel.
+- `org.springframework.retry.backoff.BackOffPolicy` -> `org.springframework.util.backoff.BackOff`
+However, it is not exposed directly as a `RetryTemplate` options: rather as an internal API backed by the configuration via `RetryPolicy.Builder`.
 - The `RetryContext` in AMPQ, JMS and Apache Kafka channel adapters is replaced with an internal `AttributeAccessor` implementation.
 
-Therefore, the following project classes have suffered breaking changes:
+Therefore, the following project classes have breaking changes:
 
 - `AmqpBaseInboundChannelAdapterSpec`
 - `AmqpBaseInboundGatewaySpec`
@@ -97,7 +97,7 @@ For the stateless retry logic, there is just enough to provide a `org.springfram
 The stateful retry logic is activated by the `Function<Message<?>, Object> stateKeyFunction`.
 The `RetryStateGenerator` abstraction and its `SpelExpressionRetryStateGenerator` implementation have been removed due to dependency on the `spring-retry` API.
 So, the `RequestHandlerRetryAdvice` in new incarnation does not expect a `RetryTemplate` and `RetryStateGenerator`.
-Instead, the `org.springframework.core.retry.RetryPolicy` can be set: buy default, 3 retry attempts with no delay in between.
+Instead, the `org.springframework.core.retry.RetryPolicy` can be set: by default, 3 retry attempts with no delay in between.
 This `RetryPolicy` is used internally by the `org.springframework.core.retry.RetryTemplate` for stateless logic, and directly with its `BackOff` API for stateful.
 The `stateKeyFunction` together with a `Predicate<Message<?>> newMessagePredicate` replaces `RetryStateGenerator`.
 In addition, the `stateCacheSize` (default `100`) can be modified to control the cache size for the stateful state objects.
