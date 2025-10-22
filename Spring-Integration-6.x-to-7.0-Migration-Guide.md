@@ -4,6 +4,8 @@
 - [Jackson 3 support](#jackson-3-support)
 - [`TcpListener.onMessage()` contract](#tcplisteneronmessage-contract)
 - [Migration to Spring Core Retry](#migration-to-spring-core-retry)
+- [Rename `MESSAGE_BYTES` SQL column to `MESSAGE_CONTENT`](#rename-message_bytes-sql-column-to-message_content)
+- [Module packages standardization](#module-packages-standardization)
 
 ## New `DistributedLock` API
 
@@ -102,3 +104,23 @@ This `RetryPolicy` is used internally by the `org.springframework.core.retry.Ret
 The `stateKeyFunction` together with a `Predicate<Message<?>> newMessagePredicate` replaces `RetryStateGenerator`.
 In addition, the `stateCacheSize` (default `100`) can be modified to control the cache size for the stateful state objects.
 Another new option is an `org.springframework.core.retry.RetryListener` injection.
+
+## Rename `MESSAGE_BYTES` SQL column to `MESSAGE_CONTENT`
+
+The `MESSAGE_BYTES` column in the `INT_MESSAGE` and `INT_CHANNEL_MESSAGE` tables of the SQL schemas for message stores has been been renames to the `MESSAGE_CONTENT` since the serialized message form might not always be just bytes array.
+Therefore, respective DDL has to be applied to existing database schemas:
+
+```sql
+ALTER TABLE INT_MESSAGE RENAME COLUMN MESSAGE_BYTES TO MESSAGE_CONTENT;
+ALTER TABLE INT_CHANNEL_MESSAGE RENAME COLUMN MESSAGE_BYTES TO MESSAGE_CONTENT;
+```
+
+## Module packages standardization
+
+All the modules in the project now follow the standard package structure.
+The components for inbound and interactions now have been moved to the `input` and `output` packages, respectively.
+For example, the `org.springframework.integration.file.FileWritingMessageHandler` class is now in the `org.springframework.integration.file.outbound.FileWritingMessageHandler`.
+The classes in previous locations are marked as deprecated for removal.
+The Java DSL and XML parsers now use new classes.
+An injection of those deprecated classes might cause "bean not found" error since Java DSL and XML now populate new classes.
+Therefore, target projects should react respectively for the deprecation warnings on compilation.
