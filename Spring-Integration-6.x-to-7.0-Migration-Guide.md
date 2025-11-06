@@ -6,6 +6,7 @@
 - [Migration to Spring Core Retry](#migration-to-spring-core-retry)
 - [Rename `MESSAGE_BYTES` SQL column to `MESSAGE_CONTENT`](#rename-message_bytes-sql-column-to-message_content)
 - [Module packages standardization](#module-packages-standardization)
+- [JCIFS 3.0](#jcifs-30)
 
 ## New `DistributedLock` API
 
@@ -124,3 +125,12 @@ The classes in previous locations are marked as deprecated for removal.
 The Java DSL and XML parsers now use new classes.
 An injection of those deprecated classes might cause "bean not found" error since Java DSL and XML now populate new classes.
 Therefore, target projects should respond respectively for the deprecation warnings on compilation.
+
+## JCIFS 3.0
+
+The JCIFS library behind the Spring Integration SMB support module has been upgraded to `3.0.0`.
+It is a major rewrite of the code base JCIFS and it implements a new package structure.
+The SMB module has been fixed for new packages respectively.
+And now it supports connection to SMB v3.
+The breaking change in the package structure may affect target projects, for example `SmbSessionFactory` now requires `org.codelibs.jcifs.smb.CIFSContext` in its constructor and expose contract based on the `org.codelibs.jcifs.smb.impl.SmbFile`.
+In other words, target projects have to change the old imports (in most cases) from the `jcifs.smb` to `org.codelibs.jcifs.smb`.
