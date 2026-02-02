@@ -1,12 +1,10 @@
 ## `TestUtils.getPropertyValue`
 Spring Integration 7.1 has updated the `TestUtils.getPropertyValue()` method to use generic type inference instead of requiring an explicit `Class<T>` parameter.
-## What Changed
+### What Changed
 The three-parameter method signature:
 `public static <T> @Nullable T getPropertyValue(Object root, String propertyPath, Class<T> type)`
 has been deprecated in favor of the two-parameter generic method:
 `public static <T> @Nullable T getPropertyValue(Object root, String propertyPath)`
-
-## Migration Path
 
 *Old code (deprecated):*
 ```
