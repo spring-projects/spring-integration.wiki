@@ -22,4 +22,7 @@ LoadBalancingStrategy strategy = TestUtils.getPropertyValue(channel, "dispatcher
 Option 2: Explicit generic type parameter (required in some contexts like assertions);
 ```
 assertThat(TestUtils.<LoadBalancingStrategy>getPropertyValue(channel, "dispatcher.loadBalancingStrategy")).isNotNull();
+// or if the type is object then you can AssertJ's `assertThatObject`.
+assertThatObject(TestUtils.getPropertyValue(adapter, "outputChannel")).isSameAs(autoChannel);
+
 ```
