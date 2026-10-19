@@ -26,4 +26,5 @@ Welcome to the spring-integration wiki!
 * [[Spring Integration 6.4 to 6.5 Migration Guide]]
 * [[Spring Integration 6.x to 7.0 Migration Guide]]
 * [[Spring Integration 7.0 to 7.1 Migration Guide]]
+* [[Spring Integration 7.1 to 7.2 Migration Guide]]
 * [[Advanced Configuration Techniques]]
