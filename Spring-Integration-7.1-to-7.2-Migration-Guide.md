@@ -1,3 +1,14 @@
+- [Paho-based MQTT support](#paho-based-mqtt-support)
+- [Error message headers](#error-message-headers)
+- [AMQP publisher confirms](#amqp-publisher-confirms)
+- [Feed entries without dates](#feed-entries-without-dates)
+- [JDBC](#jdbc)
+  - [Metadata store schema](#metadata-store-schema)
+  - [Apache Derby deprecation](#apache-derby-deprecation)
+- [HTTP](#http)
+  - [RestTemplate-based outbound configuration](#resttemplate-based-outbound-configuration)
+  - [SerializingHttpMessageConverter](#serializinghttpmessageconverter)
+- [JMS messages with no payload](#jms-messages-with-no-payload)
 
 ## Paho-based MQTT support
 
