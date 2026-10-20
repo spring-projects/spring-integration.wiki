@@ -10,6 +10,8 @@ For example, the new module provides `Mqtt3ClientManager` and `Mqtt5ClientManage
 It also provides `Mqtt3MessageDrivenChannelAdapter` and `Mqtt5MessageDrivenChannelAdapter` for inbound adapters.
 Paho connection options and callback implementations need to be adapted to the corresponding HiveMQ APIs.
 
+See [MQTT Support](https://docs.spring.io/spring-integration/reference/7.2/mqtt.html)
+
 ## Error message headers
 
 The `DefaultErrorMessageStrategy` now copies the original message headers into the `ErrorMessage` when an input message is available in the error context.
@@ -18,7 +20,7 @@ Previously, the original message was available through `ErrorMessage.getOriginal
 Review error-handling flows, header-based routers, and tests that assume error messages do not contain the original headers, including `replyChannel` and `errorChannel`.
 If an error flow must not propagate particular headers, remove them explicitly; use a custom `ErrorMessageStrategy` if the previous header behavior is required.
 
-See [Error Handling](https://docs.spring.io/spring-integration/reference/7.2-SNAPSHOT/error-handling.html).
+See [Error Handling](https://docs.spring.io/spring-integration/reference/7.2/error-handling.html).
 
 ## AMQP publisher confirms
 
@@ -29,7 +31,7 @@ If an existing adapter has this option enabled with simple confirms, sends that 
 Review the confirm timeout and error handling, or disable `wait-for-confirm` if waiting is not intended.
 The connection factory must support publisher confirms; otherwise, the option only produces a warning and no confirmations are awaited.
 
-See [AMQP Outbound Channel Adapter](https://docs.spring.io/spring-integration/reference/7.2-SNAPSHOT/amqp/outbound-channel-adapter.html).
+See [AMQP Outbound Channel Adapter](https://docs.spring.io/spring-integration/reference/7.2/amqp/outbound-channel-adapter.html).
 
 ## Feed entries without dates
 
@@ -39,7 +41,7 @@ In feeds containing both dated and undated entries, undated entries are sorted l
 
 If downstream processing requires each entry to be handled only once, add an Idempotent Receiver keyed by `SyndEntry.getUri()` or another stable entry identifier instead of relying only on timestamp-based duplicate detection.
 
-See [Duplicate Entries](https://docs.spring.io/spring-integration/reference/7.2-SNAPSHOT/feed.html#duplicate-entries).
+See [Duplicate Entries](https://docs.spring.io/spring-integration/reference/7.2/feed.html#duplicate-entries).
 
 ## JDBC
 
@@ -50,7 +52,7 @@ For an existing database, remove rows whose `METADATA_VALUE` is `NULL`, then alt
 The default table name is `INT_METADATA_STORE`; account for any configured table prefix.
 Updating the dependency does not alter an existing table, so include this change in the application's database migration.
 
-See [JDBC Metadata Store](https://docs.spring.io/spring-integration/reference/7.2-SNAPSHOT/jdbc/metadata-store.html).
+See [JDBC Metadata Store](https://docs.spring.io/spring-integration/reference/7.2/jdbc/metadata-store.html).
 
 ### Apache Derby deprecation
 
@@ -71,7 +73,7 @@ Replace the deprecated `ResponseErrorHandler`-based `setErrorHandler()` or Java 
 When supplying an external `RestClient`, configure status handlers on its builder rather than on the endpoint.
 The deprecated configuration remains available for backward compatibility in 7.2.
 
-See [HTTP Outbound Components](https://docs.spring.io/spring-integration/reference/7.2-SNAPSHOT/http/outbound.html).
+See [HTTP Outbound Components](https://docs.spring.io/spring-integration/reference/7.2/http/outbound.html).
 
 ### SerializingHttpMessageConverter
 
@@ -86,7 +88,7 @@ Use `addAllowedPatterns()` to extend the list if needed.
 Ensure the patterns cover the application types in the serialized object graph; classes outside the allow list are rejected, apart from the converter's always-allowed basic types.
 The deprecated no-argument constructor retains unrestricted deserialization when no patterns are configured, so the upgrade alone does not enable an allow list.
 
-See [HTTP Java Serialization](https://docs.spring.io/spring-integration/reference/7.2-SNAPSHOT/http/namespace.html#http-java-serialization).
+See [HTTP Java Serialization](https://docs.spring.io/spring-integration/reference/7.2/http/namespace.html#http-java-serialization).
 
 ## JMS messages with no payload
 
@@ -98,4 +100,4 @@ Review producers and custom converters to ensure messages intended for payload e
 If a flow intentionally handles the raw JMS message, disable payload extraction where supported: `extract-payload` for an inbound channel adapter, `extract-request-payload` for an inbound gateway, or `extract-reply-payload` for an outbound gateway.
 Downstream components must then handle a `jakarta.jms.Message` payload rather than its converted body.
 
-See [JMS Support](https://docs.spring.io/spring-integration/reference/7.2-SNAPSHOT/jms.html).
+See [JMS Support](https://docs.spring.io/spring-integration/reference/7.2/jms.html).
