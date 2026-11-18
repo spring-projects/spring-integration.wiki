@@ -1,13 +1,14 @@
 - [Paho-based MQTT support](#paho-based-mqtt-support)
+- [Java deserialization allow list](#java-deserialization-allow-list)
 - [Error message headers](#error-message-headers)
 - [AMQP publisher confirms](#amqp-publisher-confirms)
+- [AMQP delayed delivery](#amqp-delayed-delivery)
 - [Feed entries without dates](#feed-entries-without-dates)
 - [JDBC](#jdbc)
   - [Metadata store schema](#metadata-store-schema)
   - [Apache Derby deprecation](#apache-derby-deprecation)
 - [HTTP](#http)
   - [RestTemplate-based outbound configuration](#resttemplate-based-outbound-configuration)
-  - [SerializingHttpMessageConverter](#serializinghttpmessageconverter)
 - [JMS messages with no payload](#jms-messages-with-no-payload)
 
 ## Paho-based MQTT support
@@ -22,6 +23,27 @@ It also provides `Mqtt3MessageDrivenChannelAdapter` and `Mqtt5MessageDrivenChann
 Paho connection options and callback implementations need to be adapted to the corresponding HiveMQ APIs.
 
 See [MQTT Support](https://docs.spring.io/spring-integration/reference/7.2/mqtt.html)
+
+## Java deserialization allow list
+
+The `AllowListDeserializingConverter` no longer allows all classes when no patterns are configured.
+By default, it now allows only the framework and JDK types listed in `AllowListDeserializingConverter.DEFAULT_ALLOWED_PATTERNS`.
+Arrays are checked by their component type, and `Number` subclasses are no longer allowed implicitly: only the listed number types are.
+This affects every component built on this converter, including the `PayloadDeserializingTransformer`, the `JdbcMessageStore`, the `JdbcChannelMessageStore`, the MongoDB message stores and the `SerializingHttpMessageConverter`.
+
+Applications that deserialize their own types (payloads, header values or custom exception types in stored `ErrorMessage` instances), including messages already in a store, get a `SecurityException` on read until those types are allowed.
+Use `addAllowedPatterns()` to allow them in addition to the defaults, for example:
+
+```java
+JdbcMessageStore store = new JdbcMessageStore(dataSource);
+store.addAllowedPatterns("com.example.orders.*");
+```
+
+Use `setAllowedPatterns()` to replace the defaults with your own list.
+With XML configuration, the `<int-jdbc:message-store>` element provides the mutually exclusive `allowed-patterns` (extends the defaults) and `allowed-patterns-override` (replaces them) attributes.
+The `"*"` pattern restores the previous unrestricted behavior; use it only when all sources are trusted.
+
+See [Java Deserialization](https://docs.spring.io/spring-integration/reference/7.2/security.html#java-deserialization).
 
 ## Error message headers
 
@@ -43,6 +65,19 @@ Review the confirm timeout and error handling, or disable `wait-for-confirm` if 
 The connection factory must support publisher confirms; otherwise, the option only produces a warning and no confirmations are awaited.
 
 See [AMQP Outbound Channel Adapter](https://docs.spring.io/spring-integration/reference/7.2/amqp/outbound-channel-adapter.html).
+
+## AMQP delayed delivery
+
+Support for the RabbitMQ Delayed Message Exchange Plugin is deprecated for removal, aligned with Spring AMQP 4.2.
+The `delay` and `delayExpression` options on the AMQP outbound endpoints (`delay-expression` in XML) and the Java DSL are deprecated for removal.
+Migrate to the RabbitMQ 4.4 native delayed delivery for quorum queues via the new `deliveryTimeExpression` option (`delivery-time-expression` in XML), which must evaluate to an absolute `Instant`, `Date` or epoch milliseconds, not a relative delay.
+
+The `DefaultAmqpHeaderMapper` no longer maps the `AmqpHeaders.DELAY` and `AmqpHeaders.RECEIVED_DELAY` headers by default.
+Flows that set the `AmqpHeaders.DELAY` message header to delay an outbound message must use the `delayExpression` option instead (for example, `headers['amqp_delay']`), otherwise the message is sent without a delay.
+Inbound flows that rely on the `AmqpHeaders.RECEIVED_DELAY` header no longer receive it.
+The `x-opt-delivery-time` header is mapped by default, even though other `x-*` headers are not.
+
+See [Delayed Message Delivery](https://docs.spring.io/spring-integration/reference/7.2/amqp/delay.html).
 
 ## Feed entries without dates
 
@@ -81,25 +116,11 @@ Replace the XML `rest-template` attribute with `rest-client`, and replace the co
 Existing `RestTemplate` customizations can be carried over with `RestClient.create(restTemplate)` while migrating to direct `RestClient` configuration.
 
 Replace the deprecated `ResponseErrorHandler`-based `setErrorHandler()` or Java DSL `errorHandler()` configuration with `RestClient.ResponseSpec.ErrorHandler` via `setDefaultStatusHandler()` or the Java DSL `defaultStatusHandler()` methods.
+With XML configuration, the `error-handler` attribute (a `ResponseErrorHandler` reference) is deprecated; use the new `default-status-handler` attribute with a `RestClient.ResponseSpec.ErrorHandler` bean instead.
 When supplying an external `RestClient`, configure status handlers on its builder rather than on the endpoint.
 The deprecated configuration remains available for backward compatibility in 7.2.
 
 See [HTTP Outbound Components](https://docs.spring.io/spring-integration/reference/7.2/http/outbound.html).
-
-### SerializingHttpMessageConverter
-
-The no-argument constructor and `setAllowedPatterns()` method of `SerializingHttpMessageConverter` are deprecated for removal.
-Pass a non-empty list of trusted class or package patterns to the constructor instead, for example:
-
-```java
-new SerializingHttpMessageConverter("com.example.orders.*");
-```
-
-Use `addAllowedPatterns()` to extend the list if needed.
-Ensure the patterns cover the application types in the serialized object graph; classes outside the allow list are rejected, apart from the converter's always-allowed basic types.
-The deprecated no-argument constructor retains unrestricted deserialization when no patterns are configured, so the upgrade alone does not enable an allow list.
-
-See [HTTP Java Serialization](https://docs.spring.io/spring-integration/reference/7.2/http/namespace.html#http-java-serialization).
 
 ## JMS messages with no payload
 
